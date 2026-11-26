@@ -10,7 +10,7 @@ status: accepted
 
 要给 dsh 加一个手调 skill：用户给素材，产出排版美观、语言直白的文档。可选形态有三类：Markdown + SVG、独立 HTML、飞书文档。前两类便于本地保存，但 callout / 分栏 / 表格等版式要么没有，要么需要另做一套渲染；用户已明确选择飞书文档。
 
-画板也有三条路：Mermaid、diagram-design 的 HTML/SVG、截图。Mermaid 在飞书画板里可用，但 diagram-design 的编辑式布局和几何细节用不上；截图不可编辑。选 diagram-design 的 SVG，但实测飞书画板不执行 SVG 的 `<style>` / class：类样式驱动的图会变成黑块、文字消失（[question 020](questions/020-飞书画板忽略svg类样式.md)）。
+画板也有三条路：Mermaid、diagram-design 的 HTML/SVG、截图。Mermaid 在飞书画板里可用，但 diagram-design 的编辑式布局和几何细节用不上；截图不可编辑。选 diagram-design 的 SVG，但实测飞书画板不执行 SVG 的 `<style>` / class：类样式驱动的图会变成黑块、文字消失（[question 020](../questions/020-飞书画板忽略svg类样式.md)）。
 
 ## 决策
 
