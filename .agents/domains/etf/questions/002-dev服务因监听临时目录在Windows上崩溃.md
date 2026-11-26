@@ -31,4 +31,4 @@ server: { watch: { ignored: ["**/.*.tmpdir/**", "**/*.tmp"] } },
 
 ## 来源
 
-Plan `2026-11-16-证券估值看板`（session-b2019a1f-db96-4212-a7ee-b51e4a5adcb4 turn 11、12）；`repos/etf/vite.config.ts:15`。
+Plan `2026-11-16-证券估值看板`（session-b2019a1f-db96-4212-a7ee-b51e4a5adcb4 turn 11、12）；`repos/etf/vite.config.ts:16`（`server.watch.ignored`）。

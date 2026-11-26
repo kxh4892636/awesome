@@ -1,6 +1,6 @@
 ---
 name: 'ETF'
-description: 'ETF 行情产品：证券目录、日线缓存、图表与虚拟均线。'
+description: 'ETF 行情产品：证券目录、日线缓存、K 线与虚拟均线、估值看板。'
 relations: []
 ---
 
