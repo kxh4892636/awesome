@@ -66,7 +66,7 @@ status: completed
 
 - [spec](spec.md)
 - note 02「取证与兼容性比对」
-- 前序 Plan：[dsh 插件适配 0.2.1-rc.2](../../reference/2026-10-26-dsh插件适配0.2.1-rc.2/spec.md)
+- 前序 Plan：[dsh 插件适配 0.2.1-rc.2](../2026-10-26-dsh插件适配0.2.1-rc.2/spec.md)
 - [领域语言](../../../CONTEXT.md)、[ADR-0001 嵌套 skill 任意深度发现](../../../adr/001-嵌套skill任意深度发现.md)、ADR-0003 内容搜索交付口径
 - package.json
 
@@ -151,7 +151,7 @@ status: completed
 
 - 故事、note 02「取证与兼容性比对」
 - [领域语言](../../../CONTEXT.md)、[ADR-0001](../../../adr/001-嵌套skill任意深度发现.md)、ADR-0003
-- 前序 Plan：[dsh 插件适配 0.2.1-rc.2](../../reference/2026-10-26-dsh插件适配0.2.1-rc.2/spec.md)（安装链路与兼容性校验的第一手结论）
+- 前序 Plan：[dsh 插件适配 0.2.1-rc.2](../2026-10-26-dsh插件适配0.2.1-rc.2/spec.md)（安装链路与兼容性校验的第一手结论）
 - 上游证据：`resources\app.asar` 内 `dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js`（252–336 行）、`dsh-skill/lib/index.js`、`dsh-skill-filesystem/lib/index.js`、`dsh-home-paths/lib/index.js`
 
 ## 当前进度
