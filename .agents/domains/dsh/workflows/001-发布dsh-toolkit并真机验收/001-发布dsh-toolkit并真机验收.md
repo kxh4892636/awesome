@@ -1,51 +1,64 @@
 ---
 name: '001-发布dsh-toolkit并真机验收'
-description: '改动 repos/dsh-toolkit 后要装进本机宿主时：先 check/test/build，再打包安装到 desktop 与 web profile，重启后做真机验收。'
+description: '将已审dsh-toolkit改动提交、打包并安装到当前实际profile，分别验证源码、包、磁盘与宿主进程生效。'
 ---
 
-# 001-发布dsh-toolkit并真机验收
+# 发布 dsh-toolkit 并真机验收
 
-## 触发条件
+修改插件后需要本机生效时，按一个交付循环执行；只要求commit的任务不自动安装或重启。
 
-改了 `repos/dsh-toolkit` 的宿主半或客户端半（含 `src/nano-flow` 的提示词、skill 与 check 脚本），要让本机宿主真正用上新行为时。
+## 1. 确认边界与版本
 
-## 步骤
+确认当前宿主真实CLI、进程与profile，不能凭操作系统或历史默认猜desktop/web。桌面CLI与PATH上的npx CLI发现根不同；当前运行profile以实际进程为准。保存原安装版本、file tgz路径/字节/hash及profile package、lock、配置备份，旧包在交付完成前不删除。
 
-1. **静态门禁**：`pnpm --filter @kxh4892636/dsh-toolkit check`（即 `vp check`：格式 + lint + 类型）。
-2. **单测**：`pnpm --filter @kxh4892636/dsh-toolkit test`（即 `vp test src`）；只改 nano-flow 时可先 `vp test src/nano-flow` 快跑。
-3. **构建**：`pnpm --filter @kxh4892636/dsh-toolkit build`（`vp pack` + 复制 nano-flow 资产 + 包客户端半）；产出 `dist/index.mjs`、客户端 bundle 与 `dist/nano-flow/`。
-4. **打包**：先涨 `package.json` 的版本号——仓库惯例是只涨 patch，新增功能与破坏性改动都走 `0.5.x → 0.5.x+1`（minor 位历史上从未因功能涨过；nano-flow 的输出契约只在包内消费，没有外部消费者）。再在 `repos/dsh-toolkit` 执行 `pnpm pack`；`prepack` 会再跑一次 `vp run --no-cache build`。构建必须挂在 `prepack` 而不是 `prepublishOnly`——后者本地打包时不执行，tarball 会带陈旧 `dist`，装进去 `locateAssetsRoot()` 直接抛错。
-5. **安装到 profile**：用桌面版自带 CLI，不要用 `PATH` 上的 `dsh`（它认不到 desktop profile）：
+完成条件：目标唯一、修改和安装获明确授权、旧包可恢复；未获重启授权不终止当前会话或启动替代GUI。
 
-   ```powershell
-   & "$env:LOCALAPPDATA\Programs\DeepSeek Harness\resources\runtime\cli\bin\dsh.cmd" `
-     plugin --profile desktop add <absolute path to the packed .tgz>
-   ```
+## 2. 审查、验证与提交
 
-   web profile 同样一条，换 `--profile web`。本机没有桌面版时（2026-11-25 核对：只有 npx 版 `dsh`，desktop profile 停在 0.5.51）web profile 直接用 `PATH` 上的 `dsh` 装。
-6. **重启宿主**：bundle 在启动时组合，装完必须重启（或至少新建会话）才生效；重启前宿主仍跑旧版本，别把旧行为当成新版本的证据。
-7. **验收**：核对两个 profile 的安装版本（`node_modules/@kxh4892636/dsh-toolkit/package.json`）与 `dist` 资产是否齐全；再按本次改动做真机观察，把版本与观察结果写进 note。nano-flow 侧的常规走查项：
-   - 注入段仍是「system + GUIDE + 篇幅限制」，`user.md` 每轮以卡片出现；
-   - skill 目录与随包列表一致（现为 ad / ap / backup-plan / code-spec / dream / hallmark / learning / ponytail / ponytail-audit / ponytail-review / pretty-doc / to-skill，不含 ask、do）；手调 skill 要能在斜杠菜单里出现，而这取决于 frontmatter 的 `description` 非空；
-   - `nano_flow_check` 在故意写坏的文件上输出「已自动修复 N 项」，再跑一次为 0；
-   - Note 面板已绑定 Plan 时常驻、默认展开，未完成列表为空显示「全部完成」；
-   - 工具仍以 `run_code` + 生成 SDK 呈现（PTC 执行器生效）。
+在子仓执行，容器status不反映子仓。先读真实脚本配置、最终diff和新增文件，核对身份、写域、调用者及故障回归；所有Must-fix关闭后才提交。
 
-## 已知坑
+- 全根回归：`pnpm exec vp test src scripts`，不能只跑默认src漏掉scripts新增测试。
+- 类型与lint使用现有type-aware/type-check配置。审查临时脚本不提交时，可明确完整正式source范围 `pnpm exec vp lint --type-aware --type-check src scripts vite.config.ts`；保留全root诊断及scope差异，不修改规则或ignore遮蔽失败。既有vendor压缩资源未被工具选择时单列原hash与分发验收，不虚称所有文件均lint。
+- 格式只处理本次明确变更与新增，第三方原文/pin/许可不动。全部命令与退出码、实际源码/产物hash及未验边界落工作note。
+- 审查后按精确改动清单stage并核staged内容/身份，不git add -A夹带tmp、日志、产物或他人改动；正常commit不绕hooks。版本沿仓库现有patch惯例更新，manifest变化也须验收。
 
-- 版本不兼容会被 `dsh plugin add` 拦下，按声明下限对齐。
-- desktop profile 跑 boot 类命令报独占托管错误时，先确认宿主没在占用该 profile。
-- 客户端半必须把 `react` / `react-dom` 与 UI 基座保持为外部依赖，自带一份会拆开 hook 上下文。
-- 预设挂的是 PTC 执行器：宿主 bundle 没挂 `code-runtime`（`dsh-ptc-runtime-node`）时，预设激活会直接失败（旧选型器是回退继承）。装前先确认宿主有这个运行时。
-- profile 的依赖是 `file:` 指向具体 tgz（如 `…-0.5.65.tgz`）：换版本必须 `dsh plugin --profile web remove @kxh4892636/dsh-toolkit` 再 `add` 新 tgz。直接 `add` 新版本时 pnpm 会先解析旧 spec，旧 tgz 已被删就报 `ENOENT` 并连带失败（2026-11-18 实测）。
-- 提示词与 client bundle 都随宿主启动读入：只装包不重启，看到的是旧行为。
-- 两个 profile 的安装版本会分叉（2026-11-13：desktop 0.5.51、web 0.5.52）：验收按实际跑宿主的那个 profile 核对版本，另一边的版本不能当证据。
-- 单测在 Windows 上跑：断言里的路径必须用 `fileURLToPath` 与 `join` 构造，写 POSIX 字面量会假红（[015](../../questions/015-Windows上单测假红的两处平台假设.md)）。
+完成条件：测试及正式source静态/格式通过、独立审查覆盖最终版本、提交只有获准源码改动。
+
+## 3. 打包并验证真实制品
+
+在dsh-toolkit执行 `pnpm pack`；prepack必须重新跑build，不能只靠prepublishOnly或旧dist。库编译的vp pack不等于已经制作tgz。
+
+核包内manifest name/version/main/exports/dsh声明、README/cordis配置、完整dist集合及每项字节/hash、技能provider和所有相对import/reference路径。程序化验收只能用独立自建Git fixture、合成证据和隔离HOME/XDG/DSH_HOME及Git变量/空template/hooks；验证目标根、元数据和index都在fixture，不让临时工作区探到真实父仓。fixture内commit只用于验证正式bundle与真实checker，不能运行真实dream技能或读取/消费真实轨迹。记录原始命令/exit并清理自有fixture；程序化通过不等于实际模型/GUI已验。
+
+完成条件：包内版本与已审提交一致，prepack没有改变已审源码/lock，实际产物与验收hash一致；tarball路径保留供profile file依赖使用。
+
+## 4. 官方CLI安装并核磁盘
+
+使用已确认当前宿主的CLI，示例：
+
+```sh
+dsh plugin --profile web add <absolute-packed-tgz>
+```
+
+desktop需使用桌面程序实际CLI，不盲装两个profile。先确保旧file依赖的tgz仍存在；直接add可成功更新时不先remove。确需remove/add须先核当前CLI能力、备份和回退步骤，失败如实诊断并通过已知旧包官方路径恢复，不手改node_modules。
+
+安装后核官方plugin list、磁盘manifest/version、全部dist bytes/hash、配置与provider/技能目录；peer诊断与宿主实际SDK加载路径分开核对，不盲增profile依赖或隐瞒warning。保存旧包与备份，不能把CLI exit0当所有加载检查都成功。
+
+完成条件：安装目标准确、磁盘制品和已验包一致、安装/诊断结果及回退状态完整记录。
+
+## 5. 核进程生效与验收
+
+bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘版本、动态skill可读、已有进程已加载模块是不同证据；不因刷新页面或新文件出现就宣称全链生效。需要重启时明确报告待重启，获授权后再执行；无dev watcher时不承诺client自动更新，也不启动替代服务器冒充当前GUI更新。
+
+Nano Flow重点：四工具仍以PTC呈现；check缺省零写、apply:true显式修复生成；writing-for-agents/dream可发现且AP/AD/to-skill不存在；dream每次先调用写作技能；v2绑定固定真实根/身份，note进度与关闭裁定分开；log.v2路径和只读窗口有真实边界证明。验证使用隔离fixture，不能为验收自动迁移历史Plan或消费真实轨迹。
+
+完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 
 ## 相关
 
-- [002-PATH上的dsh不能装desktop插件](../../questions/002-PATH上的dsh不能装desktop插件.md) — 同一条安装命令必须用桌面包内 CLI。
-- [004-插件被判定incompatible](../../questions/004-插件被判定incompatible.md) — 安装前的版本声明门禁。
-- [001-desktop-dump-config报错](../../questions/001-desktop-dump-config报错.md) — 装完跑 boot 类命令前先看宿主占用。
-- [011-预设挂PTC执行器](../../adr/011-预设挂PTC执行器.md) — 预设行为什么要求宿主先有 code-runtime。
-- [015-Windows上单测假红的两处平台假设](../../questions/015-Windows上单测假红的两处平台假设.md) — test 门禁在 Windows 上假红时的两处来源。
+- [002-PATH上的dsh不能装desktop插件](../../questions/002-PATH上的dsh不能装desktop插件.md) — CLI发现根决定可操作profile。
+- [004-插件被判定incompatible](../../questions/004-插件被判定incompatible.md) — 安装前核宿主与包的版本声明。
+- [001-desktop-dump-config报错](../../questions/001-desktop-dump-config报错.md) — 占用状态不明时不贸然重启。
+- [011-预设挂PTC执行器](../../adr/011-预设挂PTC执行器.md) — 工具形态依赖宿主运行时，不靠提示词保证。
+- [015-Windows上单测假红的两处平台假设](../../questions/015-Windows上单测假红的两处平台假设.md) — 路径断言应使用平台API。
+- [NanoFlow破坏性重构](../../plans/active/2026-11-27-NanoFlow破坏性重构/spec.md) — 0.5.91真实提交、包验与本机安装记录。

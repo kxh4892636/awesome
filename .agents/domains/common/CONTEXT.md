@@ -16,6 +16,7 @@ _Avoid_：公共工具、杂项
 
 **同源实现**：
 同一份规则在两个包里各带一份副本（pi-toolkit 与 dsh-toolkit 的 nano-flow 校验脚本即此例）：规则逻辑必须逐字一致，改规则时两包同改；允许的差异只有入口壳、模块注释，以及按宿主而定的默认上限（见 [004](questions/004-两包校验规则是否同源.md)）。
+0.5.91 DSH重构实证：共享 documents/lib 与既有HEAD零差异，新增DSH执行/IO壳和参数副作用边界不代表已经修改pi宿主。共享规则后续修改仍须两包同改，禁止因一包未检出而静默改单份。
 _Avoid_：重复代码、共享包
 
 ### 受管 skill（由 Nano Flow 贡献）
@@ -45,7 +46,7 @@ _Avoid_：模拟执行、试跑、只读模式
 _Avoid_：monorepo、主仓、根包
 
 **子仓**：
-`repos/<名>` 下各自带 `.git`、`pnpm-lock.yaml` 与工具链的独立仓，共九个；每个都能单独 `pnpm install` 与构建，版本各自演进。
+工作区清单列出的独立 Git 仓，按需检出在 repos/<名>，各自有锁文件与工具链、版本独立演进。清单数量不是本机已检出量：改代码前核实际目录与.git，不能因容器仓status干净推定子仓干净。
 _Avoid_：submodule、子包、workspace 包
 
 **目录历史**：
@@ -59,3 +60,7 @@ _Avoid_：monorepo 残留、根工作区、workspace 配置
 **工作区清单**：
 根 `workspace.yaml`，逐个登记子仓的 `name` / `url` / `branch` / `path`；新机器克隆与新增子仓都以它为唯一索引。
 _Avoid_：pnpm workspace、仓库列表、submodule 清单
+
+## 相关
+
+- [NanoFlow破坏性重构](../dsh/plans/active/2026-11-27-NanoFlow破坏性重构/spec.md) — DSH执行适配不单改共享lib，源码/安装边界分别核对。
