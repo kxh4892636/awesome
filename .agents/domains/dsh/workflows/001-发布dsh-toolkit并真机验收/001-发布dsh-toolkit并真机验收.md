@@ -61,4 +61,3 @@ Nano Flow重点：四工具仍以PTC呈现；check缺省零写、apply:true显�
 - [001-desktop-dump-config报错](../../questions/001-desktop-dump-config报错.md) — 占用状态不明时不贸然重启。
 - [011-预设挂PTC执行器](../../adr/011-预设挂PTC执行器.md) — 工具形态依赖宿主运行时，不靠提示词保证。
 - [015-Windows上单测假红的两处平台假设](../../questions/015-Windows上单测假红的两处平台假设.md) — 路径断言应使用平台API。
-- [NanoFlow破坏性重构](../../plans/active/2026-11-27-NanoFlow破坏性重构/spec.md) — 0.5.91真实提交、包验与本机安装记录。

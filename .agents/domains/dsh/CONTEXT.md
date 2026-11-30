@@ -122,7 +122,7 @@ _Avoid_：记忆库、知识图谱、第五层
 
 **dream**：
 
-[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/dream/SKILL.md)每次先实际调用 writing-for-agents，再 scan 建证据集、形成可审更新、验收提交；无候选允许保持正文，不为跑 pass 制造改动。知识、提示词及无变更复核都必须经过写作技能，调用失败停止，不以文件 read 冒充调用。提示词维护覆盖固定 repos/dsh-toolkit/src/nano-flow/session/prompts 全部内容，按证据和许可收窄精确文件，不自动扩到其他源码或技能；只 commit 不安装/发布。多写者分配不重叠范围、一个集成者审最终版本。Plan 归档/删除/重命名仅报告候选，另行明确授权处理，不塞入知识消费提交。任务的实时事实/证据和安装进度见本[重构 Plan](plans/active/2026-11-27-NanoFlow破坏性重构/spec.md)。
+[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/dream/SKILL.md)每次先实际调用 writing-for-agents，再 scan 建证据集、形成可审更新、验收提交；无候选允许保持正文，不为跑 pass 制造改动。知识、提示词及无变更复核都必须经过写作技能，调用失败停止，不以文件 read 冒充调用。提示词维护覆盖固定 repos/dsh-toolkit/src/nano-flow/session/prompts 全部内容，按证据和许可收窄精确文件，不自动扩到其他源码或技能；只 commit 不安装/发布。多写者分配不重叠范围、一个集成者审最终版本。Plan 归档/删除/重命名仅报告候选，另行明确授权处理，不塞入知识消费提交。
 _Avoid_：自动复盘、kaizen、离线批处理
 
 > 纠正（2026-11-19，[001-新增backup-plan手工技能](plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)、[004-单测与发布验收](plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md)）：原写「只能人工或定时任务点名调用」——定时那条不成立。投递消息 `source.kind` 是 `schedule`，技能手势扫描只认 `user`，`skill` 工具又拒 `disable-model-invocation`，所以定时轮取不到技能，只有人工 `/dream` 生效（[question 017](questions/017-定时投递的dream取不到技能.md)）。2026-11-26 改走该条的第一条候选：去掉 `disable-model-invocation` 与 `agents/openai.yaml`，dream 重新可被模型选中。
@@ -144,5 +144,4 @@ _Avoid_：skills 根、扫描目录
 
 ## 相关
 
-- [NanoFlow破坏性重构](plans/active/2026-11-27-NanoFlow破坏性重构/spec.md) — 0.5.91真实提交、独立复验及当前安装结果权威记录。
 - [001-发布dsh-toolkit并真机验收](workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md) — 区分源码、tarball、磁盘安装与宿主进程生效。

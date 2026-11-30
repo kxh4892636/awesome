@@ -60,7 +60,3 @@ _Avoid_：monorepo 残留、根工作区、workspace 配置
 **工作区清单**：
 根 `workspace.yaml`，逐个登记子仓的 `name` / `url` / `branch` / `path`；新机器克隆与新增子仓都以它为唯一索引。
 _Avoid_：pnpm workspace、仓库列表、submodule 清单
-
-## 相关
-
-- [NanoFlow破坏性重构](../dsh/plans/active/2026-11-27-NanoFlow破坏性重构/spec.md) — DSH执行适配不单改共享lib，源码/安装边界分别核对。
