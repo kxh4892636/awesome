@@ -50,7 +50,7 @@ _Avoid_：删除 office 技能、卸载 office 插件
 
 **nano-flow 预设**：
 
-本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（见[ADR 011](adr/011-预设挂PTC执行器.md)）。0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.90 已移除 ap/ad，to-skill 仍在随包技能中；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 原样导入 Matt Pocock skills 固定版本，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 与 learning 的飞书文档/速查卡能力未撤，详见[ADR 017](adr/017-pretty-doc产出飞书文档并走svg画板.md)、[ADR 018](adr/018-cheatsheet用html分栏经chrome出png.md)。
+本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（见[ADR 011](adr/011-预设挂PTC执行器.md)）。0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 与 learning 的飞书文档/速查卡能力未撤，详见[ADR 017](adr/017-pretty-doc产出飞书文档并走svg画板.md)、[ADR 018](adr/018-cheatsheet用html分栏经chrome出png.md)。
 _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
@@ -92,6 +92,8 @@ _Avoid_：当前 Plan、任务上下文
 toolkit 面板「Nano Flow 设置」维护的数值来源，持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
 
 面板支持整组「恢复默认」与单字段复位图标，两者都只改表单草稿、仍由「保存」落盘（2026-11-19 用户选定）。出厂值 spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / GUIDE 34 KB / rotateAt 0.55——描述字数、GUIDE 上限与轮转阈值曾同日从 233 字、13 KB、0.618 调整，GUIDE 于 2026-11-30 再提到 34 KB。只改默认值，已保存的 `nano-flow.json` 不动。
+
+note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
 _Avoid_：魔法数字、硬编码阈值
 
 **上下文重置**：

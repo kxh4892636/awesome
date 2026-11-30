@@ -22,6 +22,8 @@ status: in_progress
 1. 删除整个「篇幅限制」注入：删掉 `limit.md`、模板读取与拼接逻辑；提示词只留 `system.md` 与 `GUIDE.md`。上限只由面板设置与 `nano_flow_check` 生效。
 2. GUIDE 默认上限从 21 KB 提到 34 KB，面板、checker 默认与测试同步；本机已保存值在发布验收时更新，确保实际生效。
 3. 新增设置 `planMaxNotes`，默认 89，面板可调；单个 `active` Plan 的 note 超过上限时 `nano_flow_check` 报错阻断，要求先对 Plan 保鲜。
+4. 用上游 `writing-for-agents` 替换自写的 `to-skill`，原样导入并保留 MIT 许可与来源。
+5. 新增 `compress-notes` 技能，把 note 超限后的压缩写成可复用循环；目标远低于上限，避免频繁触发。
 
 ## 非目标
 
@@ -59,7 +61,14 @@ status: in_progress
 - reference / archived 的 Plan 有 90 条 note 不报该错误。
 - 面板保存新值后，checker 使用新值而不是写死 89。
 
-### 4. 文档与发布
+### 4. 技能替换与 compress-notes
+
+- `skills/` 下没有 `to-skill`，有 `writing-for-agents` 的 `SKILL.md`、`SKILL-MECHANICS.md`、`agents/openai.yaml`、`SOURCE.md` 与 `LICENSE`。
+- `writing-for-agents`、`compress-notes` 都在 provider 清单中，且模型可调用。
+- `compress-notes` 覆盖盘点、合并、删除、重编号、复核五步；check 的超限错误直接点名该技能。
+- 活跃源码与文档不再引用 `to-skill`（历史 Plan 除外）。
+
+### 5. 文档与发布
 
 - dsh `CONTEXT.md`、ADR 004、ADR 012、README 的上限说明与代码一致；新增一条 note 数量上限的 ADR。
 - 全量测试、类型检查、lint、build、pack 通过；按 workflow 001 安装并验收；安装/重启前取得用户授权。
@@ -72,6 +81,9 @@ status: in_progress
 3. [003-Plan-note数量上限89](003-Plan-note数量上限89.md)：加设置、面板与 checker 规则。
 4. [004-同步dsh文档与README](004-同步dsh文档与README.md)：代码定稿后对齐文档，新增 ADR。
 5. [005-发布并真机验收](005-发布并真机验收.md)：升版本、打包、安装、更新本机设置并验三项行为。
+6. [006-替换to-skill为writing-for-agents](006-替换to-skill为writing-for-agents.md)：先导入上游技能，替掉旧技能。
+7. [007-新增compress-notes技能](007-新增compress-notes技能.md)：再写压缩技能，并把 check 文案指过去。
+8. [008-发布0.5.92并安装](008-发布0.5.92并安装.md)：发布 0.5.92，核技能清单与安装。
 
 ## 追踪 Note
 
@@ -84,3 +96,6 @@ status: in_progress
 | [003-Plan-note数量上限89](003-Plan-note数量上限89.md) | 新增 planMaxNotes=89，面板可调，active Plan 的 note 超限时 check 报错并要求先保鲜。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
 | [004-同步dsh文档与README](004-同步dsh文档与README.md) | 同步 CONTEXT、ADR 004/012 与 README 的上限说明，新增 note 数量上限决策记录。 | blocked | 文档已同步，等待用户验收 | 用户验收后置 completed | — |
 | [005-发布并真机验收](005-发布并真机验收.md) | 升版本、全量测试、打包安装到当前 profile，核提示词、面板与本机 nano-flow.json 生效。 | blocked | 0.5.91 已安装，等待宿主重启与用户验收 | 重启宿主后核提示词、面板与 check | — |
+| [006-替换to-skill为writing-for-agents](006-替换to-skill为writing-for-agents.md) | 删除 to-skill，原样导入 Matt Pocock 的 writing-for-agents，附 SOURCE/LICENSE 并更新技能清单。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
+| [007-新增compress-notes技能](007-新增compress-notes技能.md) | 按 writing-for-agents 撰写 compress-notes，check 超限时指向它，压缩目标远低于 89。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
+| [008-发布0.5.92并安装](008-发布0.5.92并安装.md) | 升版本、全量测试、打包安装到 web profile，核技能清单与 check 文案。 | blocked | 0.5.92 已安装，等待宿主重启与用户验收 | 重启宿主后核技能清单与 check 文案 | — |

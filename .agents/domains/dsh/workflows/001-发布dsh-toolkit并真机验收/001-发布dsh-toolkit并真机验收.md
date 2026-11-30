@@ -50,7 +50,7 @@ desktop需使用桌面程序实际CLI，不盲装两个profile。先确保旧fil
 
 bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘版本、动态skill可读、已有进程已加载模块是不同证据；不因刷新页面或新文件出现就宣称全链生效。需要重启时明确报告待重启，获授权后再执行；无dev watcher时不承诺client自动更新，也不启动替代服务器冒充当前GUI更新。
 
-Nano Flow重点：四工具仍以PTC呈现；check缺省零写、apply:true显式修复生成；writing-for-agents/dream可发现且AP/AD/to-skill不存在；dream每次先调用写作技能；v2绑定固定真实根/身份，note进度与关闭裁定分开；log.v2路径和只读窗口有真实边界证明。验证使用隔离fixture，不能为验收自动迁移历史Plan或消费真实轨迹。
+Nano Flow重点：四工具仍以PTC呈现；check缺省零写、apply:true显式修复生成；writing-for-agents/compress-notes/dream可发现且AP/AD/to-skill不存在；dream每次先调用写作技能；v2绑定固定真实根/身份，note进度与关闭裁定分开；log.v2路径和只读窗口有真实边界证明。验证使用隔离fixture，不能为验收自动迁移历史Plan或消费真实轨迹。
 
 完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 
