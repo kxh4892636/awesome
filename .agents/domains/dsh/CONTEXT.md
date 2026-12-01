@@ -50,7 +50,7 @@ _Avoid_：删除 office 技能、卸载 office 插件
 
 **nano-flow 预设**：
 
-本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（见[ADR 011](adr/011-预设挂PTC执行器.md)）。0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 与 learning 的飞书文档/速查卡能力未撤，详见[ADR 017](adr/017-pretty-doc产出飞书文档并走svg画板.md)、[ADR 018](adr/018-cheatsheet用html分栏经chrome出png.md)。
+本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（见[ADR 011](adr/011-预设挂PTC执行器.md)）。0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。0.5.94 删除 backup-plan（Plan 归档不再由它推进），原样导入设计技能 hallmark：固定 Nutlope/hallmark 提交 04977e1（MIT），只去掉 5 个只认 `node --test` 的用例，夹具留给 refcheck；该目录不按本仓 lint/fmt 规则改写，包体因此从 0.93 MB 涨到 6.1 MB（主题预览图占 5.5 MB）。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 与 learning 的飞书文档/速查卡能力未撤，详见[ADR 017](adr/017-pretty-doc产出飞书文档并走svg画板.md)、[ADR 018](adr/018-cheatsheet用html分栏经chrome出png.md)。
 _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
