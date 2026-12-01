@@ -1,10 +1,8 @@
 ---
 name: "006-替换to-skill为writing-for-agents"
 description: "删除 to-skill，原样导入 Matt Pocock 的 writing-for-agents，附 SOURCE/LICENSE 并更新技能清单。"
-status: blocked
-reason: "实现、测试、提交已完成，等待用户验收"
+status: completed
 related_noted: []
-next_step: "用户验收后置 completed"
 ---
 
 # 006-替换to-skill为writing-for-agents

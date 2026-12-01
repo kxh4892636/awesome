@@ -1,10 +1,8 @@
 ---
 name: "004-同步dsh文档与README"
 description: "同步 CONTEXT、ADR 004/012 与 README 的上限说明，新增 note 数量上限决策记录。"
-status: blocked
-reason: "文档已同步，等待用户验收"
+status: completed
 related_noted: []
-next_step: "用户验收后置 completed"
 ---
 
 # 004-同步dsh文档与README

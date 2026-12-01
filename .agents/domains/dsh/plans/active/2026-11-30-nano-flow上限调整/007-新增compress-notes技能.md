@@ -1,10 +1,8 @@
 ---
 name: "007-新增compress-notes技能"
 description: "按 writing-for-agents 撰写 compress-notes，check 超限时指向它，压缩目标远低于 89。"
-status: blocked
-reason: "第 4 步重排流程已实现并安装 0.5.93，等待用户验收"
+status: completed
 related_noted: []
-next_step: "用户验收后置 completed"
 ---
 
 # 007-新增compress-notes技能

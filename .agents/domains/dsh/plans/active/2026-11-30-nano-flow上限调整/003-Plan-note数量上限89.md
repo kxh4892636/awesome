@@ -1,10 +1,8 @@
 ---
 name: "003-Plan-note数量上限89"
 description: "新增 planMaxNotes=89，面板可调，active Plan 的 note 超限时 check 报错并要求先保鲜。"
-status: blocked
-reason: "实现、测试、提交已完成，等待用户验收"
+status: completed
 related_noted: []
-next_step: "用户验收后置 completed"
 ---
 
 # 003-Plan-note数量上限89

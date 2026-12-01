@@ -1,10 +1,8 @@
 ---
 name: "002-GUIDE默认上限提到34KB"
 description: "把 GUIDE 默认上限从 21 KB 提到 34 KB，同步面板、checker 默认与边界测试。"
-status: blocked
-reason: "实现、测试、提交已完成，等待用户验收"
+status: completed
 related_noted: []
-next_step: "用户验收后置 completed"
 ---
 
 # 002-GUIDE默认上限提到34KB

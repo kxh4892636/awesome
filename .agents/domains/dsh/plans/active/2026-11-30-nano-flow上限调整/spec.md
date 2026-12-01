@@ -1,7 +1,7 @@
 ---
 name: "nano-flow上限调整"
 description: "删除篇幅限制注入，GUIDE 默认上限提到 34 KB，并给单个 active Plan 增加 89 条 note 的数量上限。"
-status: in_progress
+status: completed
 ---
 
 # nano-flow上限调整
@@ -91,11 +91,3 @@ status: in_progress
 
 | Name | Description | Status | Reason | Next Step | Related Note |
 | --- | --- | --- | --- | --- | --- |
-| [001-删除篇幅限制注入](001-删除篇幅限制注入.md) | 删除 limit.md、limits.ts 与模板读取，提示词只留 system.md 与 GUIDE；测试与 README 同步。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
-| [002-GUIDE默认上限提到34KB](002-GUIDE默认上限提到34KB.md) | 把 GUIDE 默认上限从 21 KB 提到 34 KB，同步面板、checker 默认与边界测试。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
-| [003-Plan-note数量上限89](003-Plan-note数量上限89.md) | 新增 planMaxNotes=89，面板可调，active Plan 的 note 超限时 check 报错并要求先保鲜。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
-| [004-同步dsh文档与README](004-同步dsh文档与README.md) | 同步 CONTEXT、ADR 004/012 与 README 的上限说明，新增 note 数量上限决策记录。 | blocked | 文档已同步，等待用户验收 | 用户验收后置 completed | — |
-| [005-发布并真机验收](005-发布并真机验收.md) | 升版本、全量测试、打包安装到当前 profile，核提示词、面板与本机 nano-flow.json 生效。 | blocked | 0.5.91 已安装，等待宿主重启与用户验收 | 重启宿主后核提示词、面板与 check | — |
-| [006-替换to-skill为writing-for-agents](006-替换to-skill为writing-for-agents.md) | 删除 to-skill，原样导入 Matt Pocock 的 writing-for-agents，附 SOURCE/LICENSE 并更新技能清单。 | blocked | 实现、测试、提交已完成，等待用户验收 | 用户验收后置 completed | — |
-| [007-新增compress-notes技能](007-新增compress-notes技能.md) | 按 writing-for-agents 撰写 compress-notes，check 超限时指向它，压缩目标远低于 89。 | blocked | 第 4 步重排流程已实现并安装 0.5.93，等待用户验收 | 用户验收后置 completed | — |
-| [008-发布0.5.92并安装](008-发布0.5.92并安装.md) | 升版本、全量测试、打包安装到 web profile，核技能清单与 check 文案。 | blocked | 0.5.92 已安装，等待宿主重启与用户验收 | 重启宿主后核技能清单与 check 文案 | — |
