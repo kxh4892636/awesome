@@ -61,7 +61,7 @@ _Avoid_：persona、系统提示
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
 
 **领域文档**：
-`.agents/domains/{domain}/` 下的 CONTEXT、questions、adr、workflows 与 plans；文档以 YAML 头声明 `name` / `description`，索引由 `nano_flow_check` 生成，模型不改生成物。
+`.agents/domains/{domain}/` 下的 CONTEXT、questions、adr、workflows 与 plans；文档以 YAML 头声明 `name` / `description`，索引由 `nano_flow_check` 生成，模型不改生成物。workflow 是目录，入口 `<名>/<名>.md` 是唯一被校验的文档，同级可带 `reference/` 细节文档、`scripts/` 脚本与静态文件，由入口用相对路径引用。
 _Avoid_：wiki、知识库、notes.json
 
 **文档校验**：
