@@ -55,7 +55,7 @@ _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
 
-[system](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/system.md)保留权威状态、许可上限和条件入口；文档契约、任务验收及超限整理位于其 reference，命中条件才读。[user](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/user.md)不再触发每轮强制维护或固定委派时长/模型。[装配](../../../repos/dsh-toolkit/src/nano-flow/assembly/plugin.ts)每步冻结 system/user 配对，下步重读提示词与资源，注入 v2 内容哈希；GUIDE 超出本包贡献预算时截断并保留只读指针，必要规则超限则拒绝静默截断。contextMaxBytes 只约束本包 UTF-8 贡献，不证明完整模型请求 token 准入。改源码、安装磁盘、已有宿主进程生效是三个状态。
+`session/prompts/` 只有 [system](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/system.md) 与 [user](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/user.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，没有 reference 子文档。[装配](../../../repos/dsh-toolkit/src/nano-flow/assembly/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
@@ -66,12 +66,12 @@ _Avoid_：wiki、知识库、notes.json
 
 **文档校验**：
 
-一个 nano_flow_check 工具，两种副作用边界：缺省 apply:false 在同步内存文件视图中扫描、计算确定性修复和派生视图，不写工作区；apply:true 才显式应用修复及生成物。ok 表示拟修视图无剩余错误，sourceOk 表示源文无待修复，needsApply 表示仍有未应用差异或无法完整裁定；fixed/updated 只计真实写入，planned 仅给诊断/路径/hash摘要。记忆提交必须严格 ok/sourceOk=true、needsApply=false，不把虚拟通过当源文有效。作用域过滤先于未选 Plan 校验，最终生成 spec 再验篇幅；合法修复不猜业务原因。原共享 documents/lib 规则未改，DSH 专属执行/IO适配见[checker](../../../repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs)。apply 预查内容/目录/真实路径漂移、暂存后复核，不是多文件事务或系统级 CAS；中途失败如实报告部分应用。
+一个 `nano_flow_check` 工具，调用即扫描并写：按 YAML 头、三位编号、篇幅、status/reason/related_noted 与 active Plan 的 note 上限校验，就地修确定性项（spec 状态派生、name 对齐文件名、非 blocked 的 reason、多行头折行、缺 questions 目录），并重建 CONTEXT-MAP.md、questions/adr/workflows 的 index.md、notes_index.md 与 spec 的「追踪 Note」。`domain` 只校验该域且不重写 CONTEXT-MAP，`plan` 只校验该 Plan；它不写 Plan 绑定。报告分错误 / 警告 / 已修复 / 已更新索引四段，提交前必须无错误。规则见[checker](../../../repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs)，执行与路径适配见[check.ts](../../../repos/dsh-toolkit/src/nano-flow/documents/check.ts)。
 _Avoid_：自动纠正、静默改写
 
 **Plan**：
 
-工作规格与若干可独立验收 note 的集合，spec/note 是工作状态权威，索引和面板为派生视图。新文档稳定身份放 metadata.nanoFlow.id UUID；工作区身份为 .agents/nano-flow/workspace.json，只有显式 create/bind 初始化，读接口不补写或迁移历史。status 沿用 note 四态与 spec 三态；blocked 必写原因，开工即 in_progress。关闭另记 metadata.nanoFlow.closeOutcome（verified/accepted_as_is/cancelled）及可选 closeReason/closeEvidence，缺席=未裁定；completed 不自动证明验收通过。生命周期仍以 active/reference/archived 目录为唯一约定，不新增元数据副本或自动迁移。格式与字段细节见[文档契约](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/reference/documents.md)。
+工作规格与若干可独立验收 note 的集合，spec/note 是工作状态权威，索引与面板是派生视图。status 沿用 note 四态与 spec 三态；blocked 必写原因，开工即 in_progress；completed 只表示 note 状态，不等于验收通过。生命周期只由 active/reference/archived 目录表达，不另存元数据副本、不自动迁移，迁移时同步相对链接。格式与字段细节见固定提示词的「领域文档规则」与[checker 规则](../../../repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs)。
 _Avoid_：story、DAG、任务列表
 
 **交付单元**：
@@ -85,7 +85,7 @@ _Avoid_：状态先行、实时逐条写
 
 **会话↔Plan 绑定**：
 
-v2 表默认位于 $DSH_HOME/toolkit/nano-flow-plan-bindings.v2.json，按会话保存 workspaceId、固定 workspaceRoot realpath、planId、根内相对 planPath、boundAt；同会话只有一个绑定，旧表不读不迁移。只有显式 bind/rebind 写绑定，不由 create/check/dream 暗写。解析先核 workspace/Plan UUID 和全路径，缺失、损坏、重复身份或祖先/叶子软链拒绝，不退到工具 cwd 或 process.cwd 猜另一根。面板使用绑定根，无/无关 header cwd 不替代绑定；显式 config 根冲突仍拒绝。rebind 顺带按可取得的持久化列表及活会话清死条目，列表缺席/失败/空集合不猜删。入口见[绑定](../../../repos/dsh-toolkit/src/nano-flow/planning/bind.ts)和[解析](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts)。
+表在 `$DSH_HOME/toolkit/nano-flow-plan-bindings.json`，按会话记绑定的 Plan 目录；同会话只有一个绑定，再次调用 `nano_flow_bind` 即切换。只有显式 bind 写绑定，create/check/dream 都不暗写。绑定只决定 Note 看板与 `log.jsonl` 的落点，不改 Plan 内容与 note 状态。入口见[绑定](../../../repos/dsh-toolkit/src/nano-flow/planning/bind.ts)和[表读写](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts)。
 _Avoid_：当前 Plan、任务上下文
 
 **生效上限**：
@@ -107,31 +107,33 @@ _Avoid_：自动续跑、恢复即执行
 
 **note 面板**：
 
-nano-flow 会话输入框上方 dock，当前绑定有效时常驻/默认展开，客户端按 sessionId 每 5 秒请求只读快照。直接读编号 note，不依赖生成索引；完整根内正规 spec/note 路径与稳定身份先验，坏数据不跳过冒充完成。completed 但 closeOutcome 缺席仍显示“待裁定”；空列表不能证明验收通过，关闭裁定另外展示。面板读不初始化身份、不改日志。实现见[面板](../../../repos/dsh-toolkit/src/client/notes-dock.ts)和[快照](../../../repos/dsh-toolkit/src/nano-flow/planning/notes.ts)。
+nano-flow 会话输入框上方 dock，当前绑定有效时常驻/默认展开，客户端按 sessionId 每 5 秒请求只读快照。快照直接读 Plan 目录里编号 note 的 frontmatter，不依赖生成索引；坏数据不跳过冒充完成。面板只读，不初始化身份、不改日志。实现见[面板](../../../repos/dsh-toolkit/src/client/notes-dock.ts)和[快照](../../../repos/dsh-toolkit/src/nano-flow/planning/notes.ts)。
 _Avoid_：待办面板、todo 面板、任务列表
 
 **Plan 轨迹日志**：
 
-预设主会话的事件由[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log-service.ts)只读持久化窗口、按完整 turn 追加独立 log.v2.jsonl；旧 log.jsonl 保留且仅展示，不回填为新可消费证据。记录是摘要而非原始转录，保留真实 seq/time/hash 事件指针与原始窗口；PTC 子调用必须匹配实际父链、名称/参数和 start/settle，成功/错误都投影，native结果仅首次对应活跃调用。截断、冲突、缺段、附件/不支持块遗漏写 issues/payloadComplete=false，不能默默消费；不要求不同turn区间相邻或虚构EOF。每次读既存raw前和追加前核完整根内正规叶子，拒绝内外/dangling软链、目录/FIFO，追加前再核Plan身份；原始窗口/hash不使用合成摘要事件证明。显式 create/bind 为本仓本地 exclude 初始化既有raw排除规则，清继承GIT_*且全根/元数据/Plan前置校验，不改.gitignore/untrack，读/scan不初始化。
+预设主会话每个完整 turn 结束时，[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log-service.ts) 把一轮摘要追加到 Plan 目录下的 `log.jsonl`（与 spec.md 同级，一行一个 turn）：sessionId、turn、startedAt、user、assistant 与 tools 的 name/args/ok/result；user 与 assistant 各截 8 KB、工具参数与结果各截 4 KB 并标截断。绑定切换后新轮次写入新 Plan 的日志。dream 用 `nano_flow_dream` 按「Plan + 会话」游标读它，不自己扫。实现见[生产](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log-service.ts)与[表读写](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts)。
 _Avoid_：会话转录、原始事件日志、audit log
 
 ### 记忆维护（dream）
 
 **记忆分层**：
 
-L0 是本机轨迹及原事件指针，L1 是 spec/note 工作结论，L2 是领域知识与相关互链，L3 是 GUIDE 启动指针。工作状态不从摘要或游标派生；dream 可写许可 L2/L3 与固定 dsh-toolkit prompts 源码子树，Plan/原始轨迹不改写。GUIDE 正文只由 dream 维护；生成索引只由显式 check 应用生成。
+L0 是本机轨迹及原事件指针，L1 是 spec/note 工作结论，L2 是领域知识与相关互链，L3 是 GUIDE 启动指针。工作状态不从摘要或游标派生；dream 只写 L2/L3（归档时 `git mv` Plan 目录并修正指向它的链接），Plan 正文与原始轨迹不改写。GUIDE 正文只由 dream 维护；索引与面板是 check / 客户端的派生视图。
 _Avoid_：记忆库、知识图谱、第五层
 
 **dream**：
 
-[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/dream/SKILL.md)每次先实际调用 writing-for-agents，再 scan 建证据集、形成可审更新、验收提交；无候选允许保持正文，不为跑 pass 制造改动。知识、提示词及无变更复核都必须经过写作技能，调用失败停止，不以文件 read 冒充调用。提示词维护覆盖固定 repos/dsh-toolkit/src/nano-flow/session/prompts 全部内容，按证据和许可收窄精确文件，不自动扩到其他源码或技能；只 commit 不安装/发布。多写者分配不重叠范围、一个集成者审最终版本。Plan 归档/删除/重命名仅报告候选，另行明确授权处理，不塞入知识消费提交。
+[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/dream/SKILL.md)一次运行 = 一次维护循环：`nano_flow_dream` scan 取新证据 / 存量 Plan / 领域文档盘点，定范围，按五个 pass（纠错、提炼、建链、晋升、剪枝）维护，归档无用的 reference Plan，跑 `nano_flow_check`，一次 `git commit`（`docs(dream): …`），成功后 mark 推进游标。无增量轮次做复核 pass，不为跑 pass 制造改动。只写领域文档与 GUIDE；spec/note/生成物只读；`reference` 三条同时成立才迁 `archived`（单次最多 3 个），`active` 迁 `reference` 等用户确认。
 _Avoid_：自动复盘、kaizen、离线批处理
 
-> 纠正（2026-11-19，[001-新增backup-plan手工技能](plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)、[004-单测与发布验收](plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md)）：原写「只能人工或定时任务点名调用」——定时那条不成立。投递消息 `source.kind` 是 `schedule`，技能手势扫描只认 `user`，`skill` 工具又拒 `disable-model-invocation`，所以定时轮取不到技能，只有人工 `/dream` 生效（[question 017](questions/017-定时投递的dream取不到技能.md)）。2026-11-26 改走该条的第一条候选：去掉 `disable-model-invocation` 与 `agents/openai.yaml`，dream 重新可被模型选中。
+> 纠正（2026-11-19，[001-新增backup-plan手工技能](plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)、[004-单测与发布验收](plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md)）：原写「只能人工或定时任务点名调用」——定时那条不成立。投递消息 `source.kind` 是 `schedule`，技能手势扫描只认 `user`，`skill` 工具又拒 `disable-model-invocation`，所以定时轮取不到技能，只有人工 `/dream` 生效（[question 017](questions/017-定时投递的dream取不到技能.md)）。2026-12-03 复核：随包 SKILL.md 仍带 `disable-model-invocation: true`，dsh-toolkit 历史里没有去掉它的提交，定时轮仍只能按路径读文件、不在技能目录里。
 
 **dream 游标**：
 
-工具仅 scan/commit（无 mark/statePath/marks），返回 JSON string。scan 从已提交 HEAD 读取同工作区 .agents/nano-flow/dream-consumption.json v3，冻结身份/HEAD/源字节/hash及可消费范围，不读未提交游标；坏记录不当空状态。commit 核冻结来源、HEAD和精确路径，纯 check 原文有效后正文与消费同一 Git 树提交，锁/CAS失败不提前消费，普通异常同步默认 index 并清理独有临时索引。可选 promptPaths 只允许固定子仓 prompts 文件，提示词先独立提交、随后记忆提交；跨仓失败保留分仓结果，未完成不消费；重试核真实 parent/tree/diff/hash，不仅信提交说明。跨仓不原子，HEAD/index不硬崩原子，不保证任意并发文件替换。接口见[tool](../../../repos/dsh-toolkit/src/nano-flow/dream/tool.ts)、[提交](../../../repos/dsh-toolkit/src/nano-flow/dream/commit.ts)。
+`nano_flow_dream` 有 scan / mark 两个动作，返回文本。游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`（v2：`plans[planPath].sessions[sessionId].lastSeq`，按「Plan + 会话」记 turn 的 seq 上界）；scan 只把超过游标的 turn 当新证据，mark 在 `nano_flow_check` 与 `git commit` 成功后推进，只前进不后退。v1 只有 Plan 级 lastSeq，一律当空游标重扫（产物幂等）。PTC 会话里 `process.env` 为空，不传 `statePath` 会报找不到路径（[question 011](questions/011-dream找不到游标路径.md)）。接口见[tool](../../../repos/dsh-toolkit/src/nano-flow/dream/tool.ts)与[扫描](../../../repos/dsh-toolkit/src/nano-flow/dream/scan.mjs)。
+
+> 纠正（2026-12-03，源码与安装 dist 0.5.96）：本小节及上文「固定提示词 / 文档校验 / Plan / 会话↔Plan 绑定 / note 面板 / Plan 轨迹日志 / 记忆分层 / dream」中来自已废弃「NanoFlow 破坏性重构」Plan（2026-11-27，目录已删）的设计描述已按实际实现改回——check 没有 apply 两态，轨迹是 `log.jsonl`，绑定表不带 `.v2`，代码与 dist 里没有 `nanoFlow.id`、`workspace.json`、`closeOutcome`、`dream-consumption.json`、`log.v2.jsonl`，dream 也不强制先调 writing-for-agents。
 _Avoid_：进度条、checkpoint
 
 ### 插件交付
