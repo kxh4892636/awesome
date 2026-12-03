@@ -1,6 +1,6 @@
 ---
 name: "018-cheatsheet用html分栏经chrome出png"
-description: "cheatsheet 用 Markdown 作源、HTML/CSS 分栏、Chrome headless 截 300dpi PNG；随包 marked 解析富文本与 mermaid，固定 5 栏。"
+description: "cheatsheet 用 Markdown 作源、HTML/CSS 分栏、Chrome headless 截 300dpi PNG；随包 marked 解析富文本与 mermaid，固定 4 栏。"
 status: accepted
 ---
 

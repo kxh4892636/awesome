@@ -9,15 +9,17 @@ description: "在 wiki 的 docs markdown 里写一个 <Mindmap> 块的完整步�
 
 > 现状（2026-11-19）：站点已撤下 mindmap 插件（[ADR 007](../../adr/007-导图退出站点改用mermaid主题.md)），`<Mindmap>` 块不再有组件接收，tracked 文档里也没有这样的块。本文描述的是插件仓 `repos/docusaurus-plugin-mindmap` 0.1.0 的用法与验收；站点要做图写 mermaid 代码块。
 
+> 复核（2026-11-25，`repos/wiki` `1c2c15a` 时点）：`repos/wiki/package.json` 已无 mindmap 依赖，也没有 `prebuild`（脚本只剩 docusaurus 原生那几条）；`docs/000-中转/思维导图示例.md` 已删，`000-中转` 只剩 `README.md`。要照本文做，先把插件装回站点并注册 remark 入口（[ADR 007](../../adr/007-导图退出站点改用mermaid主题.md)）。
+
 ## 前置
 
 - 目标文档在 `repos/wiki/docs/` 下（插件只跑 docs 的 markdown；blog 已关闭）。
 - 要引用的文档有 front matter `id`：没有 id 的引用点开必 404（2026-11-19 实测：本地 `docs/` 1608 篇里 371 篇无 id，按 tracked 算是 1512 篇里 276 篇；数字随笔记增长，别再记死）。
-- 插件已构建：`repos/wiki` 的 `prebuild` 会先 build 该包，直接跑站点 build 即可。
+- 插件要自己装回站点并先构建：站点已不带它、`prebuild` 也已撤掉（见上），装好后照常跑 `pnpm --filter @kxh4892636/wiki build`。
 
 ## 步骤
 
-1. **选文件**。导图块可以和普通正文共存，也可以独占一篇（示例：`repos/wiki/docs/000-中转/思维导图示例.md`）。整段包在 `<Mindmap>…</Mindmap>` 里；标签外的标题照常是正文标题、照常进文档目录。
+1. **选文件**。导图块可以和普通正文共存，也可以独占一篇（示例曾放在 `repos/wiki/docs/000-中转/思维导图示例.md`，2026-11-21 已删）。整段包在 `<Mindmap>…</Mindmap>` 里；标签外的标题照常是正文标题、照常进文档目录。
 2. **一个根**。标签内恰好一个 `# 1 <根标题>`，其余全是它的后代。
 3. **编号写进标题**：`## 1.1 基础数据类型`、`### 1.1.1 如何为基础类型标注？`。编号同图唯一、标题层级不跳级（H2 不能直接挂 H4）；编号本身不要求连续。编号与标题之间留一个空格更好读（解析不强求）。
 4. **概述**：标题下普通段落，一行一句（`常见标量: boolean、number、string`）。浮窗按纯文本逐行显示，不渲染粗体/代码块/公式。

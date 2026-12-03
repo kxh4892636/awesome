@@ -27,6 +27,8 @@ status: accepted
 - 同一波决策的邻仓证据：`repos/dsh-toolkit` `1f930d4`（2026-11-19）「移除导图笔记支持」、`384edd8`「状态流转与时序图改用 mermaid」。
 - 撤下的理由没有写进本工作区任何 Plan 或轨迹：`6b2d31b` / `042ebb2` 都没有提交正文，wiki 域最新轨迹停在 2026-11-13，其他域文档也不提这次迁移。本页只固定可核对的事实，理由等用户补。
 
+> 纠正（2026-11-25，`repos/wiki` `1c2c15a` 时点核查）：上面「依据」里几条已滚动——`docs/000-中转/思维导图示例.md` 2026-11-21 已删（该目录只剩 `README.md`），所以「唯一带标签的本地文档」不复存在；mermaid 也不再只有 `004-TCP拥塞控制.md` 一处，仓内 56 篇笔记共 64 个 mermaid 代码块。`<Mindmap>` 块仍为 0，tracked `docs/*.md` 现为 1631 篇。
+
 ## 后果
 
 - ADR 001–006、[workflow 001](../workflows/001-在wiki文档里写一个导图块并验收/001-在wiki文档里写一个导图块并验收.md)、[question 001](../questions/001-MDX把doc后缀解析成textDirective.md) / [003](../questions/003-doc引用写错为什么build不报错.md) / [004](../questions/004-导图样式为什么以字符串注入.md) 描述的是插件 0.1.0 的行为，不再是站点现状。引用它们之前先看本页。
