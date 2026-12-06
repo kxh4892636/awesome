@@ -55,7 +55,7 @@ _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
 
-`session/prompts/` 只有 [system](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/system.md) 与 [user](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/user.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，没有 reference 子文档。[装配](../../../repos/dsh-toolkit/src/nano-flow/assembly/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
+`session/prompts/` 只有 [system](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/system.md) 与 [user](../../../repos/dsh-toolkit/src/nano-flow/session/prompts/user.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，没有 reference 子文档。0.5.97 把 user 的团队协作段改为：主会话只拆分、发消息、汇总与验收，发起 subagent 后立即结束本回合（结果由它完成时的新一轮带回），转向用 `send_message`，不用 `wait_agent`；发布到宿主并重启才生效。[装配](../../../repos/dsh-toolkit/src/nano-flow/assembly/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
@@ -133,7 +133,7 @@ _Avoid_：自动复盘、kaizen、离线批处理
 
 `nano_flow_dream` 有 scan / mark 两个动作，返回文本。游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`（v2：`plans[planPath].sessions[sessionId].lastSeq`，按「Plan + 会话」记 turn 的 seq 上界）；scan 只把超过游标的 turn 当新证据，mark 在 `nano_flow_check` 与 `git commit` 成功后推进，只前进不后退。v1 只有 Plan 级 lastSeq，一律当空游标重扫（产物幂等）。PTC 会话里 `process.env` 为空，不传 `statePath` 会报找不到路径（[question 011](questions/011-dream找不到游标路径.md)）。接口见[tool](../../../repos/dsh-toolkit/src/nano-flow/dream/tool.ts)与[扫描](../../../repos/dsh-toolkit/src/nano-flow/dream/scan.mjs)。
 
-> 纠正（2026-12-03，源码与安装 dist 0.5.96）：本小节及上文「固定提示词 / 文档校验 / Plan / 会话↔Plan 绑定 / note 面板 / Plan 轨迹日志 / 记忆分层 / dream」中来自已废弃「NanoFlow 破坏性重构」Plan（2026-11-27，目录已删）的设计描述已按实际实现改回——check 没有 apply 两态，轨迹是 `log.jsonl`，绑定表不带 `.v2`，代码与 dist 里没有 `nanoFlow.id`、`workspace.json`、`closeOutcome`、`dream-consumption.json`、`log.v2.jsonl`，dream 也不强制先调 writing-for-agents。
+> 纠正（2026-12-03，源码与安装 dist 0.5.96）：本小节及上文「固定提示词 / 文档校验 / Plan / 会话↔Plan 绑定 / note 面板 / Plan 轨迹日志 / 记忆分层 / dream」中来自已废弃「NanoFlow 破坏性重构」Plan（2026-11-27，目录已删）的设计描述已按实际实现改回——check 没有 apply 两态，轨迹是 `log.jsonl`，绑定表不带 `.v2`，代码与 dist 里没有 `nanoFlow.id`、`workspace.json`、`closeOutcome`、`dream-consumption.json`、`log.v2.jsonl`；dream 先加载 writing-for-agents 是 0.5.96 起的真实要求（SKILL.md 正文），不属于上述废弃设计。
 _Avoid_：进度条、checkpoint
 
 ### 插件交付

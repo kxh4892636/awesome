@@ -31,11 +31,11 @@
 
 ## 记忆维护
 
-- 触发：DSH 每日 22:00 定时投递 `/dream …`；消息源不是 user、手势不注入，靠模型按名读 `skills/dream/SKILL.md`（[dsh 017](dsh/questions/017-定时投递的dream取不到技能.md)、[dsh 007](dsh/adr/007-dream由宿主定时任务投递新会话.md)）。人工 `/dream` 最稳。
-- 游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`，只在 commit 成功后推进；PTC 会话里 `run_code` 的 `process.env` 为空，不传 `statePath` 就报「找不到游标路径」（[dsh 011](dsh/questions/011-dream找不到游标路径.md)）。
+- 触发：DSH 每日 09:00 定时投递 `/dream …`；消息源不是 user、手势不注入，靠模型按名读 `skills/dream/SKILL.md`（[dsh 017](dsh/questions/017-定时投递的dream取不到技能.md)、[dsh 007](dsh/adr/007-dream由宿主定时任务投递新会话.md)）。人工 `/dream` 最稳。
+- 游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`，只在 commit 成功后推进；PTC 会话里 `run_code` 的 `process.env` 为空，不传 `statePath` 就报「找不到游标路径」（[dsh 011](dsh/questions/011-dream找不到游标路径.md)）。游标按 Plan 路径记账，Plan 迁 `reference` / `archived` 后旧条目不再命中，scan 会把该 Plan 整批 turn 重报——比对旧 seq 上界确认无增量，再按当前路径 mark 收口。
 - 五个 pass：纠错 → 提炼 → 建链 → 晋升 → 剪枝；只写本轮范围内的域与 `common`（新证据域 + 落后域），其他域只读；收尾跑 `nano_flow_check` 并 `git commit`（`docs(dream): …`），工作区不干净就拒绝。
 - 分层：L0 `<plan>/log.jsonl` 轨迹、L1 note、L2 领域文档 + `## 相关`、L3 本文件。读轨迹用 pwsh + `python3` 切片，别用 `read`（撞 50 KB 上限），dsh 的 `seq` 是区间二元组（[common 008](common/questions/008-本机没有bash怎么切片轨迹.md)）；scan 报「非 turn 记录」的处理口径见 [dsh 012](dsh/questions/012-dream扫描提示跳过的记录.md)。
-- 篇幅上限以面板设置为准（每轮注入的「篇幅限制」块）；数值不在本文件抄第二份，默认值与复位入口见 [dsh 生效上限](dsh/CONTEXT.md)。
+- 篇幅上限以面板设置为准（toolkit「Nano Flow 设置」，`nano_flow_check` 按它校验）；数值不在本文件抄第二份，默认值与复位入口见 [dsh 生效上限](dsh/CONTEXT.md)。
 
 ## 热点入口
 
