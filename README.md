@@ -14,7 +14,6 @@
 | `repos/dsh-infinite-story` | DSH 无限故事插件 | `kxh4892636/dsh-infinite-story`（private） |
 | `repos/dsh-toolkit` | DSH 工具集与 Nano Flow 预设 | `kxh4892636/dsh-toolkit`（private） |
 | `repos/nano-flow` | `nnf` CLI（Anki / 受管 skill） | `kxh4892636/nano-flow`（private） |
-| `repos/pi-toolkit` | pi 扩展（nested skills / 会话名 / 搜索 / ask / Nano Flow） | `kxh4892636/pi-toolkit`（private） |
 
 `repos/` 整体被忽略，容器仓不跟踪子仓内容。
 

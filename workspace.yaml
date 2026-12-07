@@ -33,7 +33,3 @@ repos:
     url: git@github.com:kxh4892636/nano-flow.git
     branch: main
     path: repos/nano-flow
-  - name: pi-toolkit
-    url: git@github.com:kxh4892636/pi-toolkit.git
-    branch: main
-    path: repos/pi-toolkit

@@ -1,6 +1,6 @@
 ---
 name: 'Nano Flow'
-description: 'Nano Flow 业务域：以单一 nnf CLI 提供 AnkiConnect 自动化与受管 skill 分发；文档流程已由 pi / dsh 域的 nano-flow 实现取代。'
+description: 'Nano Flow 业务域：以单一 nnf CLI 提供 AnkiConnect 自动化与受管 skill 分发；文档流程已由 dsh 域的 nano-flow 实现取代。'
 relations:
   - to: 'common'
     description: 'Nano Flow 将跨业务域共享的基础约定贡献到 Common，并使用 Common 维护的共享基础能力。'
@@ -10,14 +10,14 @@ relations:
 
 本域以单一 TypeScript CLI（`nnf`）提供两项能力：`nnf anki` 经 AnkiConnect 自动化本机 Anki，`nnf self` 分发与校验包内受管 skill。Anki 能力归属本域。
 
-文档流程（story/spec/notes、`manual`/`auto` 模式、逐轮拷问与门禁交付）不再由本域 CLI 承载：那套 `nano-flow` 流程 skill 与 `nnf workspace` 命令已下线，现行流程由 pi 与 dsh 域的 nano-flow 实现提供。
+文档流程（story/spec/notes、`manual`/`auto` 模式、逐轮拷问与门禁交付）不再由本域 CLI 承载：那套 `nano-flow` 流程 skill 与 `nnf workspace` 命令已下线，现行流程由 dsh 域的 nano-flow 实现提供。
 
 ## Language
 
 ### Plan 与 note
 
 **Plan**：
-承载一次工作的文档集合，由 spec 与 notes 组成，位于 `.agents/domains/{domain}/plans/{active|reference|archived}/`；生命周期表达工作阶段，note 状态表达子任务进度。本域不再定义这套模型，只沿用 pi / dsh 域 nano-flow 的实现。
+承载一次工作的文档集合，由 spec 与 notes 组成，位于 `.agents/domains/{domain}/plans/{active|reference|archived}/`；生命周期表达工作阶段，note 状态表达子任务进度。本域不再定义这套模型，只沿用 dsh 域 nano-flow 的实现。
 _Avoid_：flow、工作流实例、issue 图
 
 **note**：

@@ -7,7 +7,7 @@ description: "scan 只剥双引号，单引号 status（合法 YAML）与 comple
 
 ## 现象
 
-dream 的存量 Plan 清单一行为：`- .agents/domains/pi/plans/reference/2026-11-09-pi-toolkit插件｜reference｜spec 'completed'｜note 0/17`。该 Plan 的 17 条 note 其实全是 `status: 'completed'`，spec 同样是单引号写法。
+dream 的存量 Plan 清单出现类似行：`- <planPath>｜reference｜spec 'completed'｜note 0/17`。该 Plan 的 17 条 note 其实全是 `status: 'completed'`，spec 同样是单引号写法。
 
 ## 原因
 
@@ -23,11 +23,11 @@ scan 是盘点不是校验，所以不报错、只静默少算。dream 若据此
 
 ## 处理
 
-未修（dream 只写领域文档，不动代码）。修法：`statusOf` 的正则同时剥 `'` 与 `"`，或直接按 YAML 标量解析。
+已在 `@kxh4892636/dsh-toolkit@0.5.100`（`repos/dsh-toolkit@146fd49`）修复：`dream/scan.mjs` 的 `statusOf` 同时剥离成对单/双引号并补读文件 `try/catch` 兜底。
 
 ## 验证
 
-源码 `repos/dsh-toolkit/src/nano-flow/dream/scan.mjs:59-63`；实测 2026-11-20 本轮 scan（pi 2026-11-09-pi-toolkit插件）。
+源码 `repos/dsh-toolkit/src/nano-flow/dream/scan.mjs` 与单测 `scan.test.ts`（单/双引号 `status` 用例，`vp test src --run` 40 文件 331 用例全通过）。
 
 ## 相关
 

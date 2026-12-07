@@ -16,7 +16,7 @@ check 也不报：spec 状态由 note 派生，note 停在 `pending` 不违反�
 
 ## 决策
 
-主杠杆放固定提示词——dsh 与 pi 的 `system.md` note 段各一行、逐字一致：开工即 `in_progress`。
+主杠杆放固定提示词——dsh 的 `system.md` note 段一行：开工即 `in_progress`。
 
 `nano_flow_check` 只做旁证：`active` Plan 里 `pending` 的 note 若正文超过 120 字节、description 不以「占位」开头、且已跟踪但有未提交改动（`git status` 的 M/R），报一条 `pacing` 警告。不自动改状态、不从告警派生 spec 状态、不新增 spec 模板骨架。
 
@@ -31,5 +31,4 @@ check 也不报：spec 状态由 note 派生，note 停在 `pending` 不违反�
 
 - [001-固定提示词补note状态推进规则](../plans/reference/2026-11-24-note状态推进约束/001-固定提示词补note状态推进规则.md) — 两包 `system.md` 的一行与断言
 - [002-nano-flow-check增加pending未提交告警](../plans/reference/2026-11-24-note状态推进约束/002-nano-flow-check增加pending未提交告警.md) — `pacing.mjs` 的判定与两包接线
-- [004-两包校验规则是否同源](../../common/questions/004-两包校验规则是否同源.md) — 同源范围已纳入 `pacing.mjs`
 - [006-note阻塞态以reason表达](006-note阻塞态以reason表达.md) — 状态与 `reason` 口径

@@ -18,7 +18,7 @@ scan 一次给三类输入：
 2. **存量 Plan**：每域**全部** `active` + `reference` 的 Plan 目录，带 spec 状态、note 完成数、目录最近改动时间、`log.jsonl` 字节数。按目录枚举，不以 `log.jsonl` 为门槛。
 3. **领域文档盘点**：`CONTEXT.md` 规模与时间、`questions`/`adr`/`workflows` 条目数与最大编号、三份 `index.md` 是否齐备、`GUIDE.md` 时间，以及**「域文档可能落后」标记**（最新 Plan 的日期晚于 CONTEXT 的日期）。
 
-`archived` 不参与扫描；没有数量上限（不沿用 pi 的「每域最新 21 个」）。dream 在没有新证据的轮次里按标记复核该域，照样出结论；并可以把 `reference` 中确认无用的 Plan 迁 `archived`（三条判据同时成立：结论已上浮、note 全 completed 且 spec completed、无唯一出处）。
+`archived` 不参与扫描；没有数量上限。dream 在没有新证据的轮次里按标记复核该域，照样出结论；并可以把 `reference` 中确认无用的 Plan 迁 `archived`（三条判据同时成立：结论已上浮、note 全 completed 且 spec completed、无唯一出处）。
 
 ## 理由
 

@@ -20,7 +20,7 @@ status: accepted
 
 - **仓内 tgz + raw URL（选定）**：零交互、匿名可拉、单独 clone 也能装；代价是改插件要重新 pack 提交，版本号写在文件名里，升版就得改 URL。
 - **发 npm registry**：最标准，但要登录并占号，而本机从未发布过 `@kxh4892636/*`。
-- **GitHub Release 资产**：私有仓的资产与 raw 都要登录态，pnpm 匿名拉取 404（[007](../questions/007-私有仓的tgz制品为什么装不上.md)）；浏览器上传资产又被 bsk 的控制上下文拦下，跑不通。
+- **GitHub Release 资产**：私有仓的资产与 raw 都要登录态，pnpm 匿名拉取 404（[005](../questions/005-私有仓的tgz制品为什么装不上.md)）；浏览器上传资产又被 bsk 的控制上下文拦下，跑不通。
 - **git 源码依赖（`github:<owner>/<repo>`）**：pnpm 11 会给 git 依赖装 devDependencies 并跑 `prepare`，消费方还要在 `allowBuilds` 里写带 commit 的完整 spec，插件每提交一次就得改配置；两个插件当时也没有 devDependencies，装不起来。
 - **同级 `file:` 依赖**：只在 `repos/` 这套拓扑下成立，单独 clone wiki 就失败，只留作本地联调。
 
@@ -33,5 +33,5 @@ status: accepted
 ## 相关
 
 - [002-容器仓只做工作区管理](002-容器仓只做工作区管理.md) — 拆仓后为什么没有 workspace 链接
-- [007-私有仓的tgz制品为什么装不上](../questions/007-私有仓的tgz制品为什么装不上.md) — 选 public + raw 的直接原因
-- [008-用bsk操作GitHub时为什么会失败](../questions/008-用bsk操作GitHub时为什么会失败.md) — Release 资产上传跑不通的现场
+- [005-私有仓的tgz制品为什么装不上](../questions/005-私有仓的tgz制品为什么装不上.md) — 选 public + raw 的直接原因
+- [006-用bsk操作GitHub时为什么会失败](../questions/006-用bsk操作GitHub时为什么会失败.md) — Release 资产上传跑不通的现场
