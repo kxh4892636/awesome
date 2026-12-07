@@ -46,6 +46,12 @@ _Avoid_：配置项、feature flag
 把宿主机内置的 office 技能从技能注册表读取面（`list` / `snapshot` / `get`）过滤掉的开关效果；不注销 provider、不改技能文件，关闭即还原。
 _Avoid_：删除 office 技能、卸载 office 插件
 
+### 无限故事
+
+**无限故事插件**：
+独立仓 [`dsh-infinite-story`](../../../repos/dsh-infinite-story)（包名 `@kxh4892636/dsh-infinite-story`）的 DSH 插件：把长篇故事跑成持久状态机——规则进系统提示、状态落盘、写作时拦截漂移；故事模式默认关，一次只对一个会话生效。与 `dsh-toolkit` 分开发布，设计见 [2026-10-31-无限故事插件](plans/reference/2026-10-31-无限故事插件/spec.md)。
+_Avoid_：dsh-toolkit 的一个工具、story 插件
+
 ### Nano Flow 预设
 
 **nano-flow 预设**：
