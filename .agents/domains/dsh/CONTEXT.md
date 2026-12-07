@@ -149,3 +149,4 @@ _Avoid_：skills 根、扫描目录
 ## 相关
 
 - [001-发布dsh-toolkit并真机验收](workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md) — 区分源码、tarball、磁盘安装与宿主进程生效。
+- [002-更新随包远程skill](workflows/002-更新随包远程skill/002-更新随包远程skill.md) — 按 SOURCE.md 检查并同步随包第三方远程 skill 到上游新提交。
