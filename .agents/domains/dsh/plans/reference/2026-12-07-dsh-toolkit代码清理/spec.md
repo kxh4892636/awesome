@@ -1,7 +1,7 @@
 ---
 name: 2026-12-07-dsh-toolkit代码清理
 description: 清理 repos/dsh-toolkit/src 历次迭代残留，修复调研发现的隐性缺陷，收敛重复实现并达到 code-spec 规范。
-status: in_progress
+status: completed
 ---
 
 # 2026-12-07-dsh-toolkit代码清理
@@ -39,4 +39,3 @@ status: in_progress
 
 | Name | Description | Status | Reason | Next Step | Related Note |
 | --- | --- | --- | --- | --- | --- |
-| [008-提交pretty-doc并打包安装0.5.100到web-profile](008-提交pretty-doc并打包安装0.5.100到web-profile.md) | 按发布工作流提交 pretty-doc 改动与版本升级，执行 pnpm pack 与 dsh plugin --profile web add 安装并核验磁盘制品。 | blocked | 0.5.100 已打包安装到 web profile 且磁盘制品与 tarball hash 一致，待用户重启 dsh web 进程并完成真机验收后关闭。 | 待用户重启 dsh web --no-open 进程并在真机 Web GUI 验证 0.5.100 客户端与技能加载后关闭本 note | 005-ponytail审查全量验收与提交, 007-新增随包diagram-design技能 |

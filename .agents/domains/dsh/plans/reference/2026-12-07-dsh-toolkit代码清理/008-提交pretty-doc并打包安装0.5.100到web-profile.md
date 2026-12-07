@@ -1,12 +1,12 @@
 ---
 name: 008-提交pretty-doc并打包安装0.5.100到web-profile
 description: 按发布工作流提交 pretty-doc 改动与版本升级，执行 pnpm pack 与 dsh plugin --profile web add 安装并核验磁盘制品。
-status: blocked
-reason: 0.5.100 已打包安装到 web profile 且磁盘制品与 tarball hash 一致，待用户重启 dsh web 进程并完成真机验收后关闭。
+status: completed
+reason:
 related_noted:
   - 005-ponytail审查全量验收与提交
   - 007-新增随包diagram-design技能
-next_step: 待用户重启 dsh web --no-open 进程并在真机 Web GUI 验证 0.5.100 客户端与技能加载后关闭本 note
+next_step:
 ---
 
 # 008-提交pretty-doc并打包安装0.5.100到web-profile
