@@ -31,7 +31,7 @@ _Avoid_：task、ticket
 _Avoid_：nnf-cli、CLI 集合、命令集合器
 
 **内建子命令**：
-随 Nano Flow npm 包一起建立和分发的顶层命令能力，如 `self` 和 `anki`。MVP 不从运行时加载第三方插件。
+随 Nano Flow npm 包一起建立和分发的顶层命令能力，如 `self`、`anki` 与 `fixture`（CLI 契约自测组：`echo` / `mutate` / `stream` / `fail`，不承载业务）。MVP 不从运行时加载第三方插件。
 _Avoid_：独立 CLI、插件、tool
 
 ### Skill 管理

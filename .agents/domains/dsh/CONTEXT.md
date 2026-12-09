@@ -72,7 +72,7 @@ _Avoid_：wiki、知识库、notes.json
 
 **文档校验**：
 
-一个 `nano_flow_check` 工具，调用即扫描并写：按 YAML 头、三位编号、篇幅、status/reason/related_noted 与 active Plan 的 note 上限校验，就地修确定性项（spec 状态派生、name 对齐文件名、非 blocked 的 reason、多行头折行、缺 questions 目录），并重建 CONTEXT-MAP.md、questions/adr/workflows 的 index.md、notes_index.md 与 spec 的「追踪 Note」。`domain` 只校验该域且不重写 CONTEXT-MAP，`plan` 只校验该 Plan；它不写 Plan 绑定。报告分错误 / 警告 / 已修复 / 已更新索引四段，提交前必须无错误。规则见[checker](../../../repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs)，执行与路径适配见[check.ts](../../../repos/dsh-toolkit/src/nano-flow/documents/check.ts)。
+一个 `nano_flow_check` 工具，调用即扫描并写：按 YAML 头、三位编号、篇幅、status/reason/related_noted 与 active Plan 的 note 上限校验，就地修确定性项（spec 状态派生、name 对齐文件名、非 blocked 的 reason、多行头折行、缺 questions 目录），并重建 CONTEXT-MAP.md、questions/adr/workflows 的 index.md、notes_index.md 与 spec 的「追踪 Note」（只列未完成 note，completed 不进表）。`domain` 只校验该域且不重写 CONTEXT-MAP，`plan` 只校验该 Plan；它不写 Plan 绑定。报告分错误 / 警告 / 已修复 / 已更新索引四段，提交前必须无错误。规则见[checker](../../../repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs)，执行与路径适配见[check.ts](../../../repos/dsh-toolkit/src/nano-flow/documents/check.ts)。
 _Avoid_：自动纠正、静默改写
 
 **Plan**：
@@ -113,7 +113,7 @@ _Avoid_：自动续跑、恢复即执行
 
 **note 面板**：
 
-nano-flow 会话输入框上方 dock，当前绑定有效时常驻/默认展开，客户端按 sessionId 每 5 秒请求只读快照。快照直接读 Plan 目录里编号 note 的 frontmatter，不依赖生成索引；坏数据不跳过冒充完成。面板只读，不初始化身份、不改日志。实现见[面板](../../../repos/dsh-toolkit/src/client/notes-dock.ts)和[快照](../../../repos/dsh-toolkit/src/nano-flow/planning/notes.ts)。
+nano-flow 会话输入框上方 dock，当前绑定有效时常驻/默认展开，客户端按 sessionId 每 5 秒请求只读快照。快照直接读 Plan 目录里编号 note 的 frontmatter，不依赖生成索引；坏数据不跳过冒充完成。面板只读，不初始化身份、不改日志。实现见[面板](../../../repos/dsh-toolkit/src/client/notes/notes-dock.ts)和[快照](../../../repos/dsh-toolkit/src/nano-flow/planning/notes.ts)。
 _Avoid_：待办面板、todo 面板、任务列表
 
 **Plan 轨迹日志**：
