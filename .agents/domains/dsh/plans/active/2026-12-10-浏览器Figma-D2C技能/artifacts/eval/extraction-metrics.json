@@ -1,0 +1,106 @@
+{
+  "exports": [
+    {
+      "slug": "app-service",
+      "ok": false,
+      "ms": 4954,
+      "bytes": 0,
+      "error": "bsk press failed: error: the control context no longer belongs to the current document or control state\nhint: Wait for control if needed, synchronize and inspect the live result before deciding again. Never replay an uncertain action.\ndetails: The keyboard focus changed; synchronize before pressing a key"
+    },
+    {
+      "slug": "app-new-service",
+      "ok": true,
+      "ms": 14412,
+      "bytes": 708810,
+      "error": null
+    },
+    {
+      "slug": "detail-unsat",
+      "ok": false,
+      "ms": 3483,
+      "bytes": 0,
+      "error": "bsk press failed: error: the control context no longer belongs to the current document or control state\nhint: Wait for control if needed, synchronize and inspect the live result before deciding again. Never replay an uncertain action.\ndetails: The keyboard focus changed; synchronize before pressing a key"
+    },
+    {
+      "slug": "detail-resp",
+      "ok": true,
+      "ms": 10678,
+      "bytes": 302863,
+      "error": null
+    }
+  ],
+  "specs": [
+    {
+      "slug": "app-service",
+      "ok": true,
+      "ms": 7922,
+      "w": 375,
+      "h": 2601,
+      "paintsCount": 40,
+      "cssLines": 8,
+      "error": null
+    },
+    {
+      "slug": "app-new-service",
+      "ok": true,
+      "ms": 7483,
+      "w": 375,
+      "h": 2633,
+      "paintsCount": 40,
+      "cssLines": 8,
+      "error": null
+    },
+    {
+      "slug": "detail-unsat",
+      "ok": true,
+      "ms": 7508,
+      "w": 375,
+      "h": 1717,
+      "paintsCount": 14,
+      "cssLines": 8,
+      "error": null
+    },
+    {
+      "slug": "detail-resp",
+      "ok": true,
+      "ms": 7558,
+      "w": 375,
+      "h": 1857,
+      "paintsCount": 14,
+      "cssLines": 8,
+      "error": null
+    }
+  ],
+  "deepSpecs": [
+    {
+      "slug": "app-new-service",
+      "ok": true,
+      "ms": 38746,
+      "totalTreeNodes": 4,
+      "inspectedCount": 4,
+      "error": null
+    },
+    {
+      "slug": "detail-unsat",
+      "ok": true,
+      "ms": 31768,
+      "totalTreeNodes": 3,
+      "inspectedCount": 3,
+      "error": null
+    }
+  ],
+  "open": {
+    "ok": true,
+    "ms": 42360,
+    "sessionId": "oawq"
+  },
+  "tree": {
+    "ok": true,
+    "ms": 8498,
+    "count": 25
+  },
+  "close": {
+    "ok": true,
+    "ms": 256
+  }
+}
