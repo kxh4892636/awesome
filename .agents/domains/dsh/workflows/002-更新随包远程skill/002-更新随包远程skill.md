@@ -59,7 +59,7 @@ node .agents/domains/dsh/workflows/002-更新随包远程skill/scripts/check-rem
 1. 核对 `repos/dsh-toolkit/vite.config.ts` 的 `lint.ignorePatterns` 与 `fmt.ignorePatterns` 覆盖目标目录（仅目录新增或改名时补充；若 `.prettierignore` 已有对应项一并对齐）。
 2. 检查仓内耦合点：
    - `src/nano-flow/assembly/runtime.test.ts` 的随包技能清单与 `invocable(...)` 断言（仅在技能增删、改名或 `disable-model-invocation` 变化时同步）；
-   - 本仓其他 skill 对被更新 skill 的依赖契约（例如 `pretty-doc` 依赖 `diagram-design` 的输出或脚本约定）；
+   - 本仓其他 skill 或工作流对被更新 skill 的依赖契约（例如 `common/workflows/007-飞书美观文档编写` 依赖 `diagram-design` 的输出或脚本约定）；
    - `repos/dsh-toolkit/README.md` 的随包 skill 清单（增删或改名时同步）。
 
 完成条件：工具链忽略与仓内引用全部核对完毕，无遗漏的耦合破坏。

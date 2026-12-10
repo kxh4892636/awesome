@@ -43,5 +43,5 @@ status: accepted
 
 ## 相关
 
-- [../../../../repos/dsh-toolkit/src/nano-flow/skills/learning/NOTE.md](../../../../repos/dsh-toolkit/src/nano-flow/skills/learning/NOTE.md) — 速查卡正文所在（NOTE.md「速查卡」一节）
+- [006-知识笔记与Anki学习](../../common/workflows/006-知识笔记与Anki学习/006-知识笔记与Anki学习.md) — 迁移后的工作流入口（速查卡正文在同目录 `reference/NOTE.md`「速查卡」一节）
 - [017-pretty-doc产出飞书文档并走svg画板](017-pretty-doc产出飞书文档并走svg画板.md) — 另一条产出链，对比见决策
