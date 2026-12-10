@@ -1,7 +1,7 @@
 ---
 name: "Plan允许artifacts子目录"
 description: "允许 Plan 目录下保存 artifacts 子目录存放当前 Plan 独有的引用产物，同步校验、提示词、文档与测试。"
-status: completed
+status: in_progress
 ---
 
 # Plan允许artifacts子目录
@@ -31,3 +31,4 @@ status: completed
 
 | Name | Description | Status | Reason | Next Step | Related Note |
 | --- | --- | --- | --- | --- | --- |
+| [002-打包并本地安装0.5.106到web-profile](002-打包并本地安装0.5.106到web-profile.md) | 按发布工作流升版 0.5.106、备份 web profile、全根校验与隔离验包，并通过官方 CLI 安装到 web profile。 | blocked | 磁盘已安装 0.5.106，等待重启 dsh web --no-open 进程（PID 2781947）并完成真机验收 | 重启 dsh web --no-open 并在新会话验证 system.md 提示词与 nano_flow_check 对 artifacts/ 生效 | 001-Plan允许artifacts子目录 |
