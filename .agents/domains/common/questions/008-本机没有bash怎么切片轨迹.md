@@ -9,7 +9,7 @@ description: '随包 dream 文档让人用 bash + python3 切片 log.jsonl，本
 
 随包 dream 文档让人用 `bash` 切片轨迹：
 
-- dsh：`repos/dsh-toolkit/src/nano-flow/skills/dream/reference/轨迹.md`，给的是 `@bash … <<'PY'` 起手式。
+- dsh：`repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/reference/轨迹.md`，给的是 `@bash … <<'PY'` 起手式。
 
 本机（Windows）没有 `bash`：`Get-Command bash` 无结果，`@bash` 也不是本会话能用的工具。照抄示例会先卡在起手式，误判成「轨迹读不了」。
 

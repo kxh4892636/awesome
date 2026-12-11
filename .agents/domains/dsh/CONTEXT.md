@@ -99,7 +99,7 @@ toolkit 面板「Nano Flow 设置」维护的数值来源，持久化在 `$DSH_H
 
 面板支持整组「恢复默认」与单字段复位图标，两者都只改表单草稿、仍由「保存」落盘（2026-11-19 用户选定）。出厂值 spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / GUIDE 34 KB / rotateAt 0.55——描述字数、GUIDE 上限与轮转阈值曾同日从 233 字、13 KB、0.618 调整，GUIDE 于 2026-11-30 再提到 34 KB。只改默认值，已保存的 `nano-flow.json` 不动。
 
-note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
+note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
 _Avoid_：魔法数字、硬编码阈值
 
 **上下文重置**：
@@ -130,7 +130,7 @@ _Avoid_：记忆库、知识图谱、第五层
 
 **dream**：
 
-[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/dream/SKILL.md)一次运行 = 一次维护循环：`nano_flow_dream` scan 取新证据 / 存量 Plan / 领域文档盘点，定范围，按五个 pass（纠错、提炼、建链、晋升、剪枝）维护，归档无用的 reference Plan，跑 `nano_flow_check`，一次 `git commit`（`docs(dream): …`），成功后 mark 推进游标。无增量轮次做复核 pass，不为跑 pass 制造改动。只写领域文档与 GUIDE；spec/note/生成物只读；`reference` 三条同时成立才迁 `archived`（单次最多 3 个），`active` 迁 `reference` 等用户确认。
+[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/SKILL.md)一次运行 = 一次维护循环：`nano_flow_dream` scan 取新证据 / 存量 Plan / 领域文档盘点，定范围，按五个 pass（纠错、提炼、建链、晋升、剪枝）维护，归档无用的 reference Plan，跑 `nano_flow_check`，一次 `git commit`（`docs(dream): …`），成功后 mark 推进游标。无增量轮次做复核 pass，不为跑 pass 制造改动。只写领域文档与 GUIDE；spec/note/生成物只读；`reference` 三条同时成立才迁 `archived`（单次最多 3 个），`active` 迁 `reference` 等用户确认。
 _Avoid_：自动复盘、kaizen、离线批处理
 
 > 纠正（2026-11-19，[001-新增backup-plan手工技能](plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)、[004-单测与发布验收](plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md)）：原写「只能人工或定时任务点名调用」——定时那条不成立。投递消息 `source.kind` 是 `schedule`，技能手势扫描只认 `user`，`skill` 工具又拒 `disable-model-invocation`，所以定时轮取不到技能，只有人工 `/dream` 生效（[question 017](questions/017-定时投递的dream取不到技能.md)）。2026-12-03 复核：随包 SKILL.md 仍带 `disable-model-invocation: true`，dsh-toolkit 历史里没有去掉它的提交，定时轮仍只能按路径读文件、不在技能目录里。

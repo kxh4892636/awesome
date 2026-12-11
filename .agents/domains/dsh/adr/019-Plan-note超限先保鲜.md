@@ -24,7 +24,7 @@ status: accepted
 
 ## Consequences
 
-- 触顶的 Plan 必须先做一次收敛，才能继续通过 check；按随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/compress-notes/SKILL.md) 技能压缩，目标是证据允许的最小条数，不贴着上限停。
+- 触顶的 Plan 必须先做一次收敛，才能继续通过 check；按随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能压缩，目标是证据允许的最小条数，不贴着上限停。
 - 90 条 note 的 active Plan 在 check 中失败；同规模 reference / archived Plan 不受影响。
 - 数量上限与单条 note 的 13 KB 上限互补：一个防条数膨胀，一个防单条膨胀。
 
