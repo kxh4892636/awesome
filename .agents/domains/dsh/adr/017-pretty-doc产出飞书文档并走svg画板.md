@@ -26,13 +26,8 @@ status: accepted
 - 交付物是一个飞书链接，不是仓库里的文件；本地只留 `.temp/pretty-doc-<slug>/` 下的草稿与 SVG。
 - 回读是验收信号：`docs +fetch` 看结构，白板 `+export` 看文字 / 箭头 / 颜色；预览是方形画布，文档内的实际高度按 SVG 的 viewBox 走。
 
-## 更新
-
-- 2026-12-10：`pretty-doc` 从 `dsh-toolkit` 随包技能迁入 common 域工作流（`007-飞书美观文档编写`），不再作为斜杠技能注册；产出飞书 DocxXML 与 diagram-design SVG 画板的决策不变。
-
 ## 相关
 
-- [007-飞书美观文档编写](../../common/workflows/007-飞书美观文档编写/007-飞书美观文档编写.md) — 迁移后的现行工作流入口
 - [001-技能骨架与手调配置](../plans/reference/2026-11-24-美观文档技能/001-技能骨架与手调配置.md) — 循环与手调配置
 - [003-画板svg链路](../plans/reference/2026-11-24-美观文档技能/003-画板svg链路.md) — 转换器与实测
 - [020-飞书画板忽略svg类样式](../questions/020-飞书画板忽略svg类样式.md) — 黑块现象与判别

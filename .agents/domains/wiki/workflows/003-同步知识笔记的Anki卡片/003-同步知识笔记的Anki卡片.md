@@ -5,7 +5,7 @@ description: "笔记增删、改名、合并拆分或改 H1/目录后，把 020-
 
 # 003-同步知识笔记的Anki卡片
 
-适用：`docs/020-计算机` 里新增、删除、改名、合并或拆分笔记，或换了目录层级之后，让本机 Anki 与仓内笔记一致。制卡规则的规则源是 [common 工作流 006-知识笔记与Anki学习](../../../common/workflows/006-知识笔记与Anki学习/reference/ANKI.md)，AnkiConnect 侧能力走 `nnf anki`（见 nano-flow 域的 CLI 与 Anki 词条）；本文只写 wiki 这一侧的具体映射与验收。
+适用：`docs/020-计算机` 里新增、删除、改名、合并或拆分笔记，或换了目录层级之后，让本机 Anki 与仓内笔记一致。制卡规则的规则源是 `repos/dsh-toolkit/src/nano-flow/skills/learning/ANKI.md`，AnkiConnect 侧能力走 `nnf anki`（见 nano-flow 域的 CLI 与 Anki 词条）；本文只写 wiki 这一侧的具体映射与验收。
 
 ## 映射（2026-11-25 现状）
 
