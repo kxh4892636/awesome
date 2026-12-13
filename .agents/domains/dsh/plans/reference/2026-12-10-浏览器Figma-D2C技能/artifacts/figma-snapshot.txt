@@ -1,0 +1,146 @@
+@vom 1
+@view 2320x1292
+@layers 1 focus=L1
+L1 page
+  RootWebArea "【体验分】26H2（V10版） – Figma"
+    status
+    region "Comments on canvas"
+      @e1 button "Create new comment"
+    region "Left sidebar"
+      toolbar "Navigation Bar"
+        @e2 button "Main menu" [has-submenu]
+        @e3 button "File"
+      @e4 button "【体验分】26H2（V10版）, file name"
+      @e5 button "File name"
+      @e6 button "Edit file menu" [has-submenu]
+      @e7 button "Minimize UI"
+      @e8 link "治理体验"
+      @e9 slider [drag-handle] "Resize handle" [ctx: File name] ="240"
+    region "Right sidebar"
+      @e10 button "Multiplayer tools" [has-submenu]
+      group "Prototype view"
+        @e11 button "Present"
+        @e12 button "Prototype view" [has-submenu]
+      @e13 button "Share"
+      @e14 tab "Comments" [selected]
+      @e15 tab "Properties" [unselected]
+      @e16 button "4%, zoom and view options" [has-submenu]
+      dialog "Comments panel"
+        @e17 searchbox "Search for comments" [empty] placeholder="Search"
+        @e18 button "Sort/Filter" [has-submenu]
+        @e19 button "Settings" [has-submenu]
+        @e20 button "Select comment by 孙瑞含, 放成长分说明里, 0 replies"
+        @e21 button "More Actions" [ctx: #45 孙瑞含 1 month ago 放成长分说明里] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "放成长分说明里"
+        StaticText "#45"
+        @e22 button "Select comment by 孙瑞含, 等级强关联能否参加下一次大促，如果不能参加则没有单量。, 0 replies"
+        @e23 button "More Actions" [ctx: #42 孙瑞含 1 month ago 等级强关联能否参加下一次大促，如果不能参加则没有单量。] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "等级强关联能否参加下一次大促，如果不能参加则没有单量。"
+        StaticText "#42"
+        @e24 button "Select comment by 孙瑞含, 看的是下一个大促，还没来，给什么权益依据于过去的表现，所享受的权益只会在对应大促期间生效，其余时间只起到展示作用。商家一般先关注等级是什么，享有什么权益，然后在看分数是什么, 0 replies"
+        @e25 button "More Actions" [ctx: #41 孙瑞含 1 month ago 看的是下一个大促，还没来，给什么权益依据于过去的表现，所享受的权益只会在对应大促期间生效，其余时间只起到展示作用。商家一般先关注等级是什么，享有什么权益，然后在看分数是什么] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "看的是下一个大促，还没来，给什么权益依据于过去的表现，所享受的权益只会在对应大促期间生效，其余时间只起到展示作用。商家一般先关注等级是什么，享有什么权益，然后在看分数是什么"
+        StaticText "#41"
+        @e26 button "Select comment by 孙瑞含, 改成区间的, 0 replies"
+        @e27 button "More Actions" [ctx: #35 孙瑞含 1 month ago 改成区间的] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "改成区间的"
+        StaticText "#35"
+        @e28 button "Select comment by 孙瑞含, 长一点, 0 replies"
+        @e29 button "More Actions" [ctx: #34 孙瑞含 1 month ago 长一点] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "长一点"
+        StaticText "#34"
+        @e30 button "Select comment by 孙瑞含, 屏效, 0 replies"
+        @e31 button "More Actions" [ctx: #33 孙瑞含 1 month ago 屏效] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "屏效"
+        StaticText "#33"
+        @e32 button "Select comment by 孙瑞含, 等级显眼点, 0 replies"
+        @e33 button "More Actions" [ctx: #32 孙瑞含 1 month ago 等级显眼点] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "等级显眼点"
+        StaticText "#32"
+        @e34 button "Select comment by 孙瑞含, 改成蓝的, 0 replies"
+        @e35 button "More Actions" [ctx: #30 孙瑞含 1 month ago 改成蓝的] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "改成蓝的"
+        StaticText "#30"
+        @e36 button "Select comment by 孙瑞含, 趋势收起, 0 replies"
+        @e37 button "More Actions" [ctx: #29 孙瑞含 1 month ago 趋势收起] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "趋势收起"
+        StaticText "#29"
+        @e38 button "Select comment by 孙瑞含, 每月固定周期通过当前分数对应等级, 0 replies"
+        @e39 button "More Actions" [ctx: #26 孙瑞含 1 month ago 每月固定周期通过当前分数对应等级] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "每月固定周期通过当前分数对应等级"
+        StaticText "#26"
+        @e40 button "Select comment by 孙瑞含, 过往三次大促当天，送达单数/总单数, 0 replies"
+        @e41 button "More Actions" [ctx: #25 孙瑞含 1 month ago 过往三次大促当天，送达单数/总单数] [has-submenu]
+        StaticText "孙瑞含"
+        StaticText "1 month ago"
+        StaticText "过往三次大促当天，送达单数/总单数"
+        StaticText "#25"
+      @e42 slider [drag-handle] "Resize handle" [ctx: #45 孙瑞含 1 month ago 放成长分说明里 #42 孙瑞含 1 month ago 等级强关联能否参加下一次大促，如果不能参加则没有单量。 #41 孙瑞含 1 month ago 看的是下一个大促，还没来，给什么权益依据于过去的表现，所享受的权益只会在对应大促期间生效，其余时间只起到展示作用。商家一般先关注等级是什么，享有什么权益，然后在看分数是什么 #35 孙瑞含 1 month ago 改成区间的 #34 孙瑞含 1 month ago 长一点 #33 孙瑞含] ="241"
+    region "Help/zoom toolbar"
+      toolbar "Help/zoom toolbar"
+        @e43 button "Help" [has-submenu]
+    region "Application toolbar"
+      toolbar "Editor"
+        group "Move"
+          @e44 button "Move"
+          @e45 button "Move tools" [has-submenu]
+        group "Frame"
+          @e46 button "Frame"
+          @e47 button "Region tools" [has-submenu]
+        group "Rectangle"
+          @e48 button "Rectangle"
+          @e49 button "Shape tools" [has-submenu]
+        group "Pen"
+          @e50 button "Pen"
+          @e51 button "Creation tools" [has-submenu]
+        group "Text"
+          @e52 button "Text"
+          @e53 button "Type tools" [has-submenu]
+        group "Spec"
+          @e54 button "Spec"
+          @e55 button "Code tools" [has-submenu]
+        @e56 button "Comment"
+        @e57 button "Actions"
+        group "Frame"
+        group "Rectangle"
+        group "Pen"
+        radiogroup "Toolbelt Mode"
+          Legend "Toolbelt Mode"
+          @e58 radio "Draw" [ctx: Draw Design Motion Dev Mode] [unchecked] ="illustration"
+          @e59 button "Draw" [ctx: Draw Design Motion Dev Mode]
+          @e60 radio "Design" [ctx: Draw Design Motion Dev Mode] [checked] ="design"
+          @e61 button "Design" [ctx: Draw Design Motion Dev Mode]
+          @e62 radio "Motion" [ctx: Draw Design Motion Dev Mode] [unchecked] ="metronome"
+          @e63 button "Motion" [ctx: Draw Design Motion Dev Mode]
+          @e64 radio "Dev Mode" [ctx: Draw Design Motion Dev Mode] [unchecked] ="handoff"
+          @e65 button "Dev Mode" [ctx: Draw Design Motion Dev Mode]
+      StaticText "You can only view and comment on this file."
+      @e66 button "Ask to edit"
+      @e67 button "Close"
+    status
+    group
+      alert
+      alert
+    @e68 button "Notifications"
+    @e69 button "Notifications"
+@warning geometry incomplete: some page or frame content has no top-level coordinates.

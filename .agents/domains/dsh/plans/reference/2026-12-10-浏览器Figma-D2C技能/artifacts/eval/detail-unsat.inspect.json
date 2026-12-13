@@ -1,0 +1,264 @@
+{
+  "ok": true,
+  "node": {
+    "guid": "2236:237316",
+    "selectedGuids": [
+      "2236:237316"
+    ],
+    "url": "https://www.figma.com/design/G41o6A2Vcrmj48BIB8R9G2/%E3%80%90%E4%BD%93%E9%AA%8C%E5%88%86%E3%80%9126H2%EF%BC%88V10%E7%89%88%EF%BC%89?node-id=2236-237316&t=782x8dDSw0hYaX9l-0",
+    "name": "飞鸽会话不满意率",
+    "types": {
+      "FRAME": 1
+    },
+    "bounds": {
+      "height": 1717,
+      "width": 375,
+      "x": -10228,
+      "y": 2836
+    },
+    "layout": {
+      "height": 1717,
+      "width": 375,
+      "x": 13596,
+      "y": 2836
+    },
+    "typography": {
+      "inheritTextStyleName": "标题/H18"
+    },
+    "textContent": null,
+    "css": "/* 飞鸽会话不满意率 */\nposition: relative;\nwidth: 375px;\nheight: 1717px;\nleft: 13596px;\ntop: 2836px;\nbackground: #F8F9FA;\nborder-radius: 24px;",
+    "paints": [
+      {
+        "type": "SOLID",
+        "value": "#111111",
+        "opacity": 1,
+        "count": 15,
+        "direct": false,
+        "variableKey": "1b42d4b0e12068a5eeed60e753bfa1c085a7673f",
+        "nodeIds": [
+          "2236:237498",
+          "2236:237449",
+          "2584:28586",
+          "2584:30949",
+          "2584:30948",
+          "2584:28587",
+          "2236:237409",
+          "2584:48521",
+          "2584:30195",
+          "2584:19544"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#FFFFFF",
+        "opacity": 1,
+        "count": 13,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:237733",
+          "2236:237688",
+          "2584:10016",
+          "2236:237598",
+          "2236:237553",
+          "2236:237643",
+          "2236:237508",
+          "2236:237495",
+          "2236:237437",
+          "2236:237406"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#898B8F",
+        "opacity": 1,
+        "count": 12,
+        "direct": false,
+        "variableKey": "b04d2d1e8f27e6cd51223974244296e04fa582bf",
+        "nodeIds": [
+          "2236:237772",
+          "2236:237542",
+          "2236:237767",
+          "2236:237727",
+          "2236:237587",
+          "2236:237682",
+          "2236:237632",
+          "2236:237677",
+          "2236:237592",
+          "2236:237637"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#000000",
+        "opacity": 1,
+        "count": 6,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:10015",
+          "2584:10006",
+          "2584:10003",
+          "2584:10010",
+          "2584:10005",
+          "2584:10004"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#F8F9FA",
+        "opacity": 1,
+        "count": 6,
+        "direct": false,
+        "variableKey": "a3301656b51e0c4eec2a5e99018a0fe0fcaf17ee",
+        "nodeIds": [
+          "2236:237758",
+          "2236:237713",
+          "2236:237578",
+          "2236:237668",
+          "2236:237623",
+          "2236:237533"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#F7FAFF",
+        "opacity": 1,
+        "count": 4,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:237396",
+          "2236:237395",
+          "2236:237344"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#252931",
+        "opacity": 1,
+        "count": 3,
+        "direct": false,
+        "variableKey": "634b2fed6e395d22cfef3ee6cbf02550b79b22c3",
+        "nodeIds": [
+          "2584:10032",
+          "2584:10044",
+          "2584:10027"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(255, 255, 255, 0.7)",
+        "opacity": 0.699999988079071,
+        "count": 3,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:237425",
+          "2236:237430",
+          "2236:237419"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(80, 81, 87, 0.4)",
+        "opacity": 0.4000000059604645,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:10016"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#F8F9FA",
+        "opacity": 1,
+        "count": 1,
+        "direct": true,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:237316"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FBFCFC"
+          },
+          {
+            "offset": 1,
+            "color": "rgba(251, 252, 252, 0)"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:237492"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "rgba(255, 255, 255, 0.63)"
+          },
+          {
+            "offset": 1,
+            "color": "#A1B0FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:237488"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFFFFF"
+          },
+          {
+            "offset": 1,
+            "color": "#F8F9FA"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:237504"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFFFFF"
+          },
+          {
+            "offset": 0.148,
+            "color": "#FBFCFC"
+          },
+          {
+            "offset": 0.451,
+            "color": "#F8F9FA"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:237317"
+        ]
+      }
+    ],
+    "propertiesPanelText": "J\nK\nShare\nComments\nComments\nProperties\nProperties\n4%\n飞鸽会话不满意率\nLayout\nWidth\n375px\nHeight\n1,717px\nRadius\n24px\nColors\nColor format\nHex\n#F8F9FA\nExport\nExport file type\nPNG\nExport 飞鸽会话不满意率\nPreview"
+  },
+  "ms": 7508
+}

@@ -1,0 +1,681 @@
+{
+  "ok": true,
+  "node": {
+    "guid": "2236:235873",
+    "selectedGuids": [
+      "2236:235873"
+    ],
+    "url": "https://www.figma.com/design/G41o6A2Vcrmj48BIB8R9G2/%E3%80%90%E4%BD%93%E9%AA%8C%E5%88%86%E3%80%9126H2%EF%BC%88V10%E7%89%88%EF%BC%89?node-id=2236-279608&t=782x8dDSw0hYaX9l-0",
+    "name": "APP-服务体验",
+    "types": {
+      "FRAME": 1
+    },
+    "bounds": {
+      "height": 2601,
+      "width": 375,
+      "x": -16484,
+      "y": 2836
+    },
+    "layout": {
+      "height": 2601,
+      "width": 375,
+      "x": 7340,
+      "y": 2836
+    },
+    "typography": {
+      "inheritTextStyleName": "标题/H18"
+    },
+    "textContent": null,
+    "css": "/* APP-服务体验 */\nposition: relative;\nwidth: 375px;\nheight: 2601px;\nleft: 7340px;\ntop: 2836px;\nbackground: #F8F9FA;\nborder-radius: 24px;",
+    "paints": [
+      {
+        "type": "SOLID",
+        "value": "#FFFFFF",
+        "opacity": 1,
+        "count": 21,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:236116",
+          "2236:236113",
+          "2236:236111",
+          "2236:236236",
+          "2236:236109",
+          "2236:236089",
+          "2236:236086",
+          "2584:29046",
+          "2236:235895",
+          "2236:235881"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#111111",
+        "opacity": 1,
+        "count": 18,
+        "direct": false,
+        "variableKey": "1b42d4b0e12068a5eeed60e753bfa1c085a7673f",
+        "nodeIds": [
+          "2584:41227",
+          "2584:10740",
+          "2584:41891",
+          "2584:5219",
+          "2584:46169",
+          "2584:4777",
+          "2584:30281",
+          "2584:34826",
+          "2584:8824",
+          "2584:46124"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#666666",
+        "opacity": 1,
+        "count": 15,
+        "direct": false,
+        "variableKey": "25388aa8a8f4ab1b259298b8bca53203796529df",
+        "nodeIds": [
+          "2584:2732",
+          "2584:48115",
+          "2584:46458",
+          "2584:42529",
+          "2584:34816",
+          "2584:42048",
+          "2584:35953",
+          "2584:5204",
+          "2584:4767",
+          "2584:22989"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(17, 17, 17, 0.12)",
+        "opacity": 0.119999997317791,
+        "count": 8,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:5228",
+          "2584:34836",
+          "2236:235933",
+          "2584:4786",
+          "2236:236076",
+          "2236:236045",
+          "2584:35972",
+          "2236:236016"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#000000",
+        "opacity": 1,
+        "count": 6,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:29039",
+          "2584:29044",
+          "2584:29035",
+          "2584:29034",
+          "2584:29033",
+          "2584:29032"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(0, 85, 255, 0.1)",
+        "opacity": 0.10000000149011612,
+        "count": 4,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46238",
+          "2584:46220",
+          "2584:46210",
+          "2584:46204"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#212533",
+        "opacity": 1,
+        "count": 3,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:236277",
+          "2236:236296",
+          "2236:236257"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#252931",
+        "opacity": 1,
+        "count": 3,
+        "direct": false,
+        "variableKey": "634b2fed6e395d22cfef3ee6cbf02550b79b22c3",
+        "nodeIds": [
+          "2584:29067",
+          "2584:29057",
+          "2584:29052"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#4D4DFF",
+        "opacity": 1,
+        "count": 3,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:19017",
+          "2584:5267",
+          "2584:46251"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(217, 217, 217, 0)",
+        "opacity": 0,
+        "count": 3,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:4795",
+          "2584:30090",
+          "2584:16765"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#DAE9FF"
+          },
+          {
+            "offset": 1,
+            "color": "rgba(255, 255, 255, 0)"
+          }
+        ],
+        "count": 3,
+        "direct": false,
+        "nodeIds": [
+          "2236:236074",
+          "2236:236043",
+          "2236:235931"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#F0F0F0",
+        "opacity": 1,
+        "count": 3,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:236112",
+          "2236:236114",
+          "2236:236110"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0.748,
+            "color": "#337EFF"
+          },
+          {
+            "offset": 1,
+            "color": "#B2CCFF"
+          }
+        ],
+        "count": 2,
+        "direct": false,
+        "nodeIds": [
+          "2236:236075",
+          "2236:235932"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#554FFF"
+          },
+          {
+            "offset": 1,
+            "color": "#AE67FF"
+          }
+        ],
+        "count": 2,
+        "direct": false,
+        "nodeIds": [
+          "2584:5268",
+          "2236:235946"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 2,
+        "direct": false,
+        "nodeIds": [
+          "2584:5225",
+          "2236:236013"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#D9D9D9",
+        "opacity": 1,
+        "count": 2,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46238",
+          "2584:46233"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#DAE9FF"
+          },
+          {
+            "offset": 1,
+            "color": "rgba(255, 255, 255, 0)"
+          }
+        ],
+        "count": 2,
+        "direct": false,
+        "nodeIds": [
+          "2584:5224",
+          "2236:236012"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#ECE3FF",
+        "opacity": 1,
+        "count": 2,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46258",
+          "2584:46257"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#F8F9FA",
+        "opacity": 1,
+        "count": 2,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:235874",
+          "2236:235873"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#FFFFFF"
+          },
+          {
+            "offset": 1,
+            "color": "#F8F9FA"
+          }
+        ],
+        "count": 2,
+        "direct": false,
+        "nodeIds": [
+          "2236:235894",
+          "2584:8177"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(0, 85, 255, 0.12)",
+        "opacity": 0.119999997317791,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2236:236087"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(37, 41, 49, 0.12)",
+        "opacity": 0.119999997317791,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46197"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#3377FF"
+          },
+          {
+            "offset": 1,
+            "color": "#6699FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46210"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#3377FF",
+        "opacity": 1,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46204"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#3377FF"
+          },
+          {
+            "offset": 1,
+            "color": "#6699FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46063"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#3377FF"
+          },
+          {
+            "offset": 1,
+            "color": "#6699FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46221"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#4D4DFF"
+          },
+          {
+            "offset": 0.529,
+            "color": "#7959FF"
+          },
+          {
+            "offset": 1,
+            "color": "#C56EFE"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46255"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(80, 81, 87, 0.4)",
+        "opacity": 0.4000000059604645,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:29045"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#6699FF"
+          },
+          {
+            "offset": 1,
+            "color": "#3377FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46233"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "rgba(105, 235, 255, 0.7)",
+        "opacity": 0.699999988079071,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46064"
+        ]
+      },
+      {
+        "type": "SOLID",
+        "value": "#8AB2FF",
+        "opacity": 1,
+        "count": 1,
+        "direct": false,
+        "variableKey": null,
+        "nodeIds": [
+          "2584:46210"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#99BBFF"
+          },
+          {
+            "offset": 1,
+            "color": "#D8E5FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46220"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#99BBFF"
+          },
+          {
+            "offset": 1,
+            "color": "#D8E5FF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46204"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:4783"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:236044"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:35969"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2236:235966"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#B2CCFF"
+          },
+          {
+            "offset": 0.252,
+            "color": "#337EFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:34833"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#D8E5FF"
+          },
+          {
+            "offset": 1,
+            "color": "#99BBFF"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:46238"
+        ]
+      },
+      {
+        "type": "GRADIENT_LINEAR",
+        "stops": [
+          {
+            "offset": 0,
+            "color": "#DAE9FF"
+          },
+          {
+            "offset": 1,
+            "color": "rgba(255, 255, 255, 0)"
+          }
+        ],
+        "count": 1,
+        "direct": false,
+        "nodeIds": [
+          "2584:4782"
+        ]
+      }
+    ],
+    "propertiesPanelText": "J\nK\nShare\nComments\nComments\nProperties\nProperties\n4%\nAPP-服务体验\nLayout\nWidth\n375px\nHeight\n2,601px\nRadius\n24px\nColors\nColor format\nHex\n#F8F9FA\nExport"
+  },
+  "ms": 7922
+}

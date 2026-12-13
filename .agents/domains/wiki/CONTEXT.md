@@ -23,7 +23,7 @@ _Avoid_：题库、面经集合
 
 **知识笔记**：
 `020-计算机` 栏目下「一个问题一篇」的文档：H1 就是问题，第一条 H2 固定是「常见问题」（直接抄八股原文），之后是概念索引与逐个概念的正文。二级目录大体对齐 `090-归档` 的编号（例外与平铺见 [ADR 008](adr/008-知识笔记目录对齐归档编号.md)）：`010-理论基础/{030-计算机网络,040-设计模式,050-计算机系统}`、`020-编程语言/{010-HTML,020-CSS,030-JavaScript,040-Go}`、`030-工程化`（平铺，无二级目录）、`040-系统设计`（2026-11-24 起平铺成 `001`–`045`）、`050-客户端/010-React`；浏览器渲染与缓存不再单开子目录，平铺在 `030-计算机网络` 末尾。编号按「同一知识边界相邻」排：TCP 一组、UDP 一组、HTTP 一组、浏览器一组。
-写法规则不在本域：由 dsh-toolkit 的 learning skill 维护（`repos/dsh-toolkit/src/nano-flow/skills/learning/NOTE.md`），这里只认它是什么、放在哪。
+写法规则不在本域：由 dsh-toolkit 的 learning skill 维护（`repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/NOTE.md`），这里只认它是什么、放在哪。
 每篇一张 Anki 卡（front matter 标 `anki: false` 的跳过），牌组跟目录走；增删改名、合并拆分或改 H1 之后要同步，见 [workflow 003](workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md)。
 用户手改过的笔记以用户稿为准：不「补全」、不重排、不把删掉的小节加回来，要动先问。
 _Avoid_：学习笔记、knowledge note
