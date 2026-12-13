@@ -43,5 +43,5 @@ status: accepted
 
 ## 相关
 
-- [../../../../repos/dsh-toolkit/src/nano-flow/skills/learning/NOTE.md](../../../../repos/dsh-toolkit/src/nano-flow/skills/learning/NOTE.md) — 速查卡正文所在（NOTE.md「速查卡」一节）
+- [../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/NOTE.md](../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/NOTE.md) — 速查卡正文所在（NOTE.md「速查卡」一节）
 - [017-pretty-doc产出飞书文档并走svg画板](017-pretty-doc产出飞书文档并走svg画板.md) — 另一条产出链，对比见决策
