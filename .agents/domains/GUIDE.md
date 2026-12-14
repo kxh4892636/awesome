@@ -27,24 +27,25 @@
 - 恢复已有 Plan 的那一轮只读：先 `nano_flow_bind`，再只报告，等用户第一条后续消息放行。
 - Plan 绑定只由 `nano_flow_bind` 与轮转过继写（[009](dsh/adr/009-Plan绑定只经bind工具.md)、[013](dsh/adr/013-轮转把Plan绑定过继给新会话.md)）；过继只按「目录存在」判断，Plan 迁 reference 后的空壳目录照样被继承（[014](dsh/questions/014-轮转为何绑定到已归档Plan.md)）。`GUIDE.md` 正文只由 dream 重写。
 - 上下文续接：DSH 侧在同会话内通过 `rotate.ts` 协调上下文重置（原历史新会话轮转已废弃）；每轮结束前仍需把检查点写回 spec 与 note。
-- 领域文档的校验规则由 `repos/dsh-toolkit/src/nano-flow/documents/check-domain.mjs` 执行（YAML 头 + 小写 `questions/` + 三位编号，上限数值以面板为准，见 [dsh 生效上限](dsh/CONTEXT.md)）。随包旧 skill 的布局（`story.md`、`QUESTIONS.md`、四位编号）不适用于本工作区。
+- 领域文档的校验规则由 `repos/dsh-toolkit/src/nano-flow/documents/rules.ts` 与 `validate.ts` 执行（YAML 头 + 小写 `questions/` + 三位编号，上限数值以面板为准，见 [dsh 生效上限](dsh/CONTEXT.md)）。随包旧 skill 的布局（`story.md`、`QUESTIONS.md`、四位编号）不适用于本工作区。
 
 ## 记忆维护
 
-- 触发：DSH 每日 09:00 定时投递 `/dream …`；消息源不是 user、手势不注入，靠模型按名读 `skills/dream/SKILL.md`（[dsh 017](dsh/questions/017-定时投递的dream取不到技能.md)、[dsh 007](dsh/adr/007-dream由宿主定时任务投递新会话.md)）。人工 `/dream` 最稳。
-- 游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`，只在 commit 成功后推进；PTC 会话里 `run_code` 的 `process.env` 为空，不传 `statePath` 就报「找不到游标路径」（[dsh 011](dsh/questions/011-dream找不到游标路径.md)）。游标按 Plan 路径记账，Plan 迁 `reference` / `archived` 后旧条目不再命中，scan 会把该 Plan 整批 turn 重报——比对旧 seq 上界确认无增量，再按当前路径 mark 收口。
+- 触发：DSH 每日 09:00 定时投递 `/dream …`；消息源不是 user、手势不注入，靠模型按路径读 `repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/SKILL.md`（注册名 `dream`）（[dsh 017](dsh/questions/017-定时投递的dream取不到技能.md)、[dsh 007](dsh/adr/007-dream由宿主定时任务投递新会话.md)）。人工 `/dream` 最稳。
+- 游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`，只在 commit 成功后推进；PTC 会话里 `run_code` 的 `process.env` 为空，不传 `statePath` 就报「找不到游标路径」（[dsh 011](dsh/questions/011-dream找不到游标路径.md)）。游标按「Plan 路径 + 会话」记 `lastTurn`，Plan 迁 `reference` / `archived` 后旧条目不再命中，scan 会把该 Plan 整批 turn 重报——比对旧 turn 上界确认无增量，再按当前路径 mark 收口。
 - 五个 pass：纠错 → 提炼 → 建链 → 晋升 → 剪枝；只写本轮范围内的域与 `common`（新证据域 + 落后域），其他域只读；收尾跑 `nano_flow_check` 并 `git commit`（`docs(dream): …`），工作区不干净就拒绝。
 - 同步领域 skill：`.agents/domains/` 每个业务域一个 `.agents/skills/domain-{domain}/SKILL.md`，缺则建、与域文档漂移则改、域删则删。
-- 分层：L0 `<plan>/log.jsonl` 轨迹、L1 note、L2 领域文档 + `## 相关`、L3 本文件。读轨迹用 pwsh + `python3` 切片，别用 `read`（撞 50 KB 上限），dsh 的 `seq` 是区间二元组（[common 008](common/questions/008-本机没有bash怎么切片轨迹.md)）；scan 报「非 turn 记录」的处理口径见 [dsh 012](dsh/questions/012-dream扫描提示跳过的记录.md)。
+- 分层：L0 `<plan>/log.jsonl` 轨迹、L1 note、L2 领域文档 + `## 相关`、L3 本文件。读轨迹用 pwsh + `python3` 切片，别用 `read`（撞 50 KB 上限，[common 008](common/questions/008-本机没有bash怎么切片轨迹.md)）；`log.jsonl` 已是 v2，`turn` 是整数游标，旧 v1 记录被 scan 跳过（[dsh 012](dsh/questions/012-dream扫描提示跳过的记录.md)）。
 - 篇幅上限以面板设置为准（toolkit「Nano Flow 设置」，`nano_flow_check` 按它校验）；数值不在本文件抄第二份，默认值与复位入口见 [dsh 生效上限](dsh/CONTEXT.md)。
 
 ## 热点入口
 
-- 最近迁到 `reference` 的 Plan：dsh [2026-12-07-dsh-toolkit代码清理](dsh/plans/reference/2026-12-07-dsh-toolkit代码清理/spec.md)（8 条全 completed，约 110 个代码文件过 `code-spec` 审计后打包 0.5.100）、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/reference/2026-12-07-按常见问题更新知识笔记/spec.md)（126 篇逐篇对齐「常见问题」，构建零断链）。当前没有 `active` Plan。
+- 最近迁到 `reference` 的 Plan：dsh [2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)、[2026-12-07-dsh-toolkit代码清理](dsh/plans/reference/2026-12-07-dsh-toolkit代码清理/spec.md)、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/reference/2026-12-07-按常见问题更新知识笔记/spec.md)。
+- 进行中（`active`，全部在 dsh）：[2026-12-10-dsh-toolkit极简重写](dsh/plans/active/2026-12-10-dsh-toolkit极简重写/spec.md)（note 全 completed，等确认迁 `reference`）、[2026-12-10-Plan允许artifacts子目录](dsh/plans/active/2026-12-10-Plan允许artifacts子目录/spec.md) 与 [2026-12-11-通用日志格式v2重写](dsh/plans/active/2026-12-11-通用日志格式v2重写/spec.md)（都卡在重启宿主后真机验收）。
 - 本工作区形态的来源：[common 2026-11-14-拆分单仓为多仓库](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)（9 条 note 全 completed，拆出独立子仓并推到 public，容器仓改名 awesome）。
-- 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 012](dsh/adr/012-源码按能力分层.md) 与 CONTEXT 承接）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）。
+- 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接；原 012 已被 020 取代）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）。
 - 更早的 dsh Plan：[2026-11-09-nano-flow优化迭代](dsh/plans/reference/2026-11-09-nano-flow优化迭代/spec.md)（16 条，收口在 [源码按能力分层](dsh/adr/012-源码按能力分层.md)）。
-- 源码：dsh 侧 `repos/dsh-toolkit/src/nano-flow/` 按能力分六目录（assembly / session / documents / planning / dream / skills），预设挂 `dsh-tool-executor-ptc`（[011](dsh/adr/011-预设挂PTC执行器.md)）。
+- 源码：dsh 侧 `repos/dsh-toolkit/src/` 按宿主面分 `host` / `client` / `nested-skill` / `shared`，`nano-flow/` 内按能力分 `documents` / `dream` / `planning` / `prompts` / `skills`（1.0.0 重写后的布局，[020](dsh/adr/020-源码与校验扁平化重写.md)）；预设挂 `tool-registry-ptc`（[011](dsh/adr/011-预设挂PTC执行器.md)）。
 - 交付工作流：[dsh 001 发布并真机验收](dsh/workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md)（含 nano-flow 侧走查清单）、[etf 002 估值数据接入](etf/workflows/002-估值数据接入/002-估值数据接入.md)、[music 001 部署曲库与站点](music/workflows/001-部署曲库与站点到服务器/001-部署曲库与站点到服务器.md)、[common 001 Vite+ 大版本升级](common/workflows/001-vite-plus大版本升级/001-vite-plus大版本升级.md)、[common 002 拆分单仓为多个独立仓](common/workflows/002-拆分单仓为多个独立仓/002-拆分单仓为多个独立仓.md)。
 - 常见坑：各域问题索引——[dsh](dsh/questions/index.md)（恢复只读、预设缺工具、悬浮提示锚点、Windows 假红）、[etf](etf/questions/index.md)（上游 `count` 截断、Windows 监听临时目录、E2E 连带假红）、[wiki](wiki/questions/index.md)（MDX 吃 `doc:` 后缀、本地只监听 `::1`、导图样式副本）、[common](common/questions/index.md)（私有仓制品装不上、bsk 操作 GitHub、发布包依赖、覆盖率门槛、没有 `bash` 怎么切片轨迹）、[music](music/questions/index.md)（音频 e2e 墙钟、zustand 持久化断言）、[nano-flow](nano-flow/questions/index.md)（受管 skill 不更新、`nnf` 找不到）。
 
