@@ -1,10 +1,12 @@
 ---
 name: "2026-12-11-通用日志格式v2重写"
 description: "将 Plan log.jsonl 破坏性升级为跨 Agent 通用 v2 格式（含子代理同文件落盘与无截断），适配 nano-flow 并迁移双工作区全量历史日志。"
-status: in_progress
+status: completed
 ---
 
 # 通用日志格式 v2 重写
+
+2026-12-14 在后续版本 0.6.1 验收通过，按用户要求归档。第 3 轮实测同一日志 4 条均为 v2，主、子各一条 session 和整数 turn，parent.sessionId 匹配，输入输出及工具字段齐全。17 个技能目录与 26be77d 一致，7 项可见，10 项禁止模型调用。
 
 ## 背景与目标
 
@@ -36,4 +38,3 @@ status: in_progress
 
 | Name | Description | Status | Reason | Next Step | Related Note |
 | --- | --- | --- | --- | --- | --- |
-| [004-ponytail-review审查修复与本地提交](004-ponytail-review审查修复与本地提交.md) | 执行完整 ponytail-review 并自动修复全部有效问题，跑齐 dsh-toolkit 门禁与构建并完成本地 commit。 | blocked | 已完成代码审查修复、1.0.5 打包安装到 web profile、双仓提交与 push；等待用户重启宿主进程并验收 1.0.5 运行态 | 用户重启 dsh web 宿主进程后验证 1.0.5 写入纯 v2 log.jsonl 与新技能列表，通过后关闭本 note | 001-定义v2契约并重写plan-log生产者, 002-适配dream游标扫描与技能文档为纯v2, 003-迁移双工作区全量log.jsonl为v2并验证 |
