@@ -118,7 +118,7 @@ _Avoid_：待办面板、todo 面板、任务列表
 
 **Plan 轨迹日志**：
 
-预设主会话每个完整 turn 结束时，[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts) 按 [log-schema.ts](../../../repos/dsh-toolkit/src/nano-flow/log-schema.ts) 的契约向 Plan 目录下的 `log.jsonl`（与 spec.md 同级）追加 `v: 2` 的 `session` / `turn` / `event` 记录：turn 带 sessionId、整数 turn、输入输出与 tools 的 name/args/ok/result，全量落盘不截断；子代理沿 parentSession 写同一份日志。绑定切换后新轮次写入新 Plan 的日志。dream 用 `nano_flow_dream` 按「Plan + 会话」游标读它，不自己扫。运行态改写 v2 要宿主重启装载新版本，验收见 [note 004](plans/active/2026-12-11-通用日志格式v2重写/004-ponytail-review审查修复与本地提交.md)。
+预设主会话每个完整 turn 结束时，[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts) 按 [log-schema.ts](../../../repos/dsh-toolkit/src/nano-flow/log-schema.ts) 的契约向 Plan 目录下的 `log.jsonl`（与 spec.md 同级）追加 `v: 2` 的 `session` / `turn` / `event` 记录：turn 带 sessionId、整数 turn、输入输出与 tools 的 name/args/ok/result，全量落盘不截断；子代理沿 parentSession 写同一份日志。绑定切换后新轮次写入新 Plan 的日志。dream 用 `nano_flow_dream` 按「Plan + 会话」游标读它，不自己扫。运行态改写 v2 要宿主重启装载新版本，验收见 [note 004](plans/archived/2026-12-11-通用日志格式v2重写/004-ponytail-review审查修复与本地提交.md)。
 _Avoid_：会话转录、原始事件日志、audit log
 
 ### 记忆维护（dream）
