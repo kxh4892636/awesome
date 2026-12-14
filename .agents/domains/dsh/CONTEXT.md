@@ -104,7 +104,7 @@ _Avoid_：魔法数字、硬编码阈值
 
 **上下文重置**：
 
-0.5.91 保持同一会话和活体句柄，通过[controller 包装](../../../repos/dsh-toolkit/src/nano-flow/rotate.ts)协调 queue/steer；删掉两条伪用户维护轮及内存后台提前 accepted。running 时保留原投递、跳过压缩；idle 才尝试压缩，compactNow 内部已有 maintenance，外层不嵌套。同步准入拒绝与异步任务失败区分，压缩 null/异常不当成功放行。真实 persistence 能力具备时，原 prompt 后同实例 flush，再读取原始 prefix 核自有 requestId 回执，才声明该 controller 路径持久受理；失败为 delivery_uncertain，保留 requestId 重试，不谎称未投递。缺接缝仅保宿主原回执，不伪造持久证明。tokenMeter pressure 是错时观测，不是完整请求硬预算；direct followup、最终执行/恰好一次和 SIGKILL 不在本包保证范围。旧新会话过继 ADR 只作历史，不代表现行链路。
+保持同一会话和活体 agent，经[压力监听与 controller 包装](../../../repos/dsh-toolkit/src/nano-flow/rotate.ts)自动轮转：订阅 `sessionProjections.onChanged` 的 `contextPressure`，挂载时扫描一次 live sessions，设置面板更新（订阅设置存储）时复查全部 live sessions；只处理主会话（非 subagent、delegationDepth 为 0）、实际组合预设为 `nano-flow`、有活体 agent 且能取到 `compaction.compactNow` 的会话，按 `projectedTokens ?? pressureTokens >= contextWindow * rotateAt` 判越线。agent 或预设暂不匹配不写锁存，后续高压事件可重试；缺压缩服务按高压期去重 warn 一次。越线确认目标后登记 pending 并按存活会话对象写入高水位锁存（WeakSet，不设淘汰容量），不等下一条用户请求，也不打断正在执行的 turn：先等 `agent.whenIdle`（10 分钟超时，含此前已入队消息）再注入轮转前检查点 turn 并等 `turn/end`，随后等空闲调 `compactNow`，再注入轮转后恢复 turn。登记起同会话新到的 queue 请求延后确认并保留各自 `AbortSignal`：入队前已中止直接拒绝，等待中取消移出 FIFO 并拒绝原 Promise 且不再投递；收尾用各调用者原 receiver 与原信号调用真实 `prompt` 准入，以宿主结果（含拒绝）结算原 Promise，失败只 warn 后继续结算其他项。自动路径没有原始用户请求可补投，steer 与其他会话不截。轮转期间的低压读数不解除锁存；收尾读取当前压力，仍高就保持该会话锁存，低于阈值才清理，之后观测到低压再越线才重触发。检查点/恢复拒绝或超时、压缩异常只 warn 并走原有收尾；关闭开关中止后续注入并按调用顺序结算仍有效的暂存请求。压力是错时观测，不是完整请求硬预算；轮转不换会话，子 agent 与后台 job 原样存活。
 _Avoid_：建新会话、归档、删除会话日志、改 `session.v4.jsonl.zstd`
 
 **恢复只读**：
