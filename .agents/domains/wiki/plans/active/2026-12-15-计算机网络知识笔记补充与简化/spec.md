@@ -23,6 +23,13 @@ status: completed
 - 已完成 note 006：更新术语索引规范，按段落字数限制重写知识笔记，术语索引改为 NNN-xxx 编号知识笔记并同步 Anki（127 条）。
 - 已完成 note 007：按 learning 风格重写 12 篇术语索引笔记，去掉逐术语固定模板，wiki 构建通过。
 
+## 当前状态与下一步
+
+- 本 Plan 全部 7 条 note 已 `completed`，没有进行中的任务；
+- 工作区 `awesome`、`repos/wiki`、`repos/dsh-toolkit`、`repos/nano-flow` 已提交并推送，工作区干净；
+- dsh-toolkit 已发布并本地安装 `0.6.10`，web 进程已于 19:46 重启并加载生效；
+- 下一步：等待用户验收；若需要继续修改，沿用本 Plan 新增或更新 note。
+
 ## 追踪 Note
 
 <!-- 由 nano_flow_check 生成，请勿手改 -->
