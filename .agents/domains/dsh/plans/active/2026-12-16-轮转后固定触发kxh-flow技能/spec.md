@@ -22,10 +22,11 @@ status: completed
 - 工具仓改动：`src/nano-flow/rotate.ts`（`POST_PROMPT` 开头 `/kxh-flow\n`）、`src/nano-flow/rotate-queue.test.ts`（断言开头手势与标签匹配）、`src/nano-flow/rotate.test-support.ts`（`promptLabel` 改用包含匹配）、`README.md` 轮转流程说明。
 - dsh/CONTEXT.md「上下文重置」补充后置恢复开头固定带 `/kxh-flow` 手势与 `source.kind === "user"` 依据。
 - 验证：全量测试 14 文件 166 通过；`vp check` 0 错误 0 警告；`pnpm run build` 通过；`nano_flow_check` 通过。
+- 2026-12-16 本地安装：版本 `0.6.10`（提交 `1f71b48`），tgz `.temp/release-0.6.10/kxh4892636-dsh-toolkit-0.6.10.tgz`（SHA-256 `f5b976942430b16fa6fb6729ef44d8fa7c1ded0bd2353eea55619036cca62437`），官方 CLI 装到 `web` profile，586 个文件与包内逐项哈希 0 差异；详见 [002](002-本地打包安装并核对磁盘制品.md)。
 
 ## 残余与未验
 
-- 未重启宿主做真机轮转验收；安装磁盘与宿主进程未更新，本地提交后需另行发布安装并重启才生效。
+- `0.6.10` 已安装到 `web` profile 磁盘，但当前运行宿主未重启（仍加载旧 0.6.9 模块）；重启后才生效，未做真机轮转验收。
 
 ## 追踪 Note
 
