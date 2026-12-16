@@ -16,6 +16,12 @@ status: completed
 - 已完成 SACK、ECN、FEC、OSPF 与 BGP、进程与线程、IPC 等知识点的问答与格式化整理；
 - 已将前 11 轮历史会话转换为本 Plan 的 `log.jsonl`（v2，含 session 与 turn 记录）。
 - 已完成 note 001：移除 `repos/wiki/docs/020-计算机` 125 篇知识笔记的「概念索引」章节，概念已并入或新建 H2，站点构建通过。
+- 已完成 note 002：更新 learning 技能 NOTE.md 的 AI 时代学习原则与术语索引，移除 cheatsheet 论述，门禁与测试通过。
+- 已完成 note 003：重写 114 篇知识笔记，删除 12 篇低价值笔记并建立 7 份目录级术语索引，同步 README 与 Anki（删 12 张卡及空牌组）。
+- 已完成 note 004：NOTE.md 单条段落字数改为归档语料参考分布（均值 33.1、P50 30、P90 54）。
+- 已完成 note 005：note-metrics.py 增加单条段落字数统计（均值/P50/P90），参考值对齐归档语料 33.1/30/54。
+- 已完成 note 006：更新术语索引规范，按段落字数限制重写知识笔记，术语索引改为 NNN-xxx 编号知识笔记并同步 Anki（127 条）。
+- 已完成 note 007：按 learning 风格重写 12 篇术语索引笔记，去掉逐术语固定模板，wiki 构建通过。
 
 ## 追踪 Note
 
