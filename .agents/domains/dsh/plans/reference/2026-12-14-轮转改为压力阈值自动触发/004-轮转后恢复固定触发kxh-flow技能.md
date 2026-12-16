@@ -1,5 +1,5 @@
 ---
-name: "001-轮转后恢复固定触发kxh-flow技能"
+name: "004-轮转后恢复固定触发kxh-flow技能"
 description: "在轮转后恢复提示中固定触发 /kxh-flow 技能，并补齐单测与文档。"
 status: completed
 reason:
@@ -7,7 +7,7 @@ related_noted: []
 next_step: "无；发布安装并重启宿主后可真机验证"
 ---
 
-# 001-轮转后恢复固定触发kxh-flow技能
+# 004-轮转后恢复固定触发kxh-flow技能
 
 ## 交付
 

@@ -2,9 +2,9 @@
 name: "003-运行中turn触发轮转与恢复续跑"
 description: "允许在 turn 执行过程中通过 steer 检查点介入轮转，压缩后由后置提示词恢复并继续执行未完成任务。"
 status: blocked
-reason: "等待用户重启宿主并完成真机实测验收（0.6.5 已打包安装到 web profile）"
-related_noted: ["001-压力阈值自动触发轮转", "002-自动轮转验收与文档收口"]
-next_step: "重启当前 web 宿主使 0.6.5 生效，在真实模型会话中验证运行中 turn 越线 steer 轮转与恢复续跑"
+reason: "等待用户重启宿主并完成真机实测验收（0.6.10 已打包安装到 web profile）"
+related_noted: ["001-压力阈值自动触发轮转", "002-自动轮转验收与文档收口", "004-轮转后恢复固定触发kxh-flow技能"]
+next_step: "重启当前 web 宿主使 0.6.10 生效，在真实模型会话中验证运行中 turn 越线 steer 轮转、恢复续跑与 /kxh-flow 触发"
 ---
 
 # 003-运行中turn触发轮转与恢复续跑
