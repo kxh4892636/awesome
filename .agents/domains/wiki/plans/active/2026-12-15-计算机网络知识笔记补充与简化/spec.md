@@ -22,13 +22,16 @@ status: completed
 - 已完成 note 005：note-metrics.py 增加单条段落字数统计（均值/P50/P90），参考值对齐归档语料 33.1/30/54。
 - 已完成 note 006：更新术语索引规范，按段落字数限制重写知识笔记，术语索引改为 NNN-xxx 编号知识笔记并同步 Anki（127 条）。
 - 已完成 note 007：按 learning 风格重写 12 篇术语索引笔记，去掉逐术语固定模板，wiki 构建通过。
+- 已完成 note 008：按评审优化 learning 技能 NOTE.md 的选材判据、模板示例、内容验收与术语索引边界，dsh-toolkit 门禁与 166 个测试通过。
+- 已完成 note 009：拓展 INTERVIEW.md 为学习与复习共用的一问一答流程；学习卡用户问 Agent 答并渐进覆盖全部知识点，复习卡 Agent 问用户答，门禁与 166 个测试通过。
+- 已完成 note 010：提交 learning 技能改动并打包安装 dsh-toolkit 0.6.12 到 web profile，门禁与 166 个测试通过，磁盘制品已核对。
 
 ## 当前状态与下一步
 
-- 本 Plan 全部 7 条 note 已 `completed`，没有进行中的任务；
-- 工作区 `awesome`、`repos/wiki`、`repos/dsh-toolkit`、`repos/nano-flow` 已提交并推送，工作区干净；
-- dsh-toolkit 已发布并本地安装 `0.6.10`，web 进程已于 19:46 重启并加载生效；
-- 下一步：等待用户验收；若需要继续修改，沿用本 Plan 新增或更新 note。
+- 本 Plan 10 条 note 全部 `completed`；
+- 容器仓 Plan 文档本轮提交；`repos/dsh-toolkit` 已提交 `1779c73`、`315f51d`，未 push；
+- dsh-toolkit `0.6.12` 已安装到 `web` profile 磁盘，旧包 0.6.11 保留；当前 web 进程（19:48 启动）待重启加载；
+- 下一步：等待用户验收；需要完整生效时重启 `dsh web`。
 
 ## 追踪 Note
 
