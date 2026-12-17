@@ -25,13 +25,14 @@ status: completed
 - 已完成 note 008：按评审优化 learning 技能 NOTE.md 的选材判据、模板示例、内容验收与术语索引边界，dsh-toolkit 门禁与 166 个测试通过。
 - 已完成 note 009：拓展 INTERVIEW.md 为学习与复习共用的一问一答流程；学习卡用户问 Agent 答并渐进覆盖全部知识点，复习卡 Agent 问用户答，门禁与 166 个测试通过。
 - 已完成 note 010：提交 learning 技能改动并打包安装 dsh-toolkit 0.6.12 到 web profile，门禁与 166 个测试通过，磁盘制品已核对。
+- 已完成 note 003 第二轮：按最新 learning 技能重写 `repos/wiki/docs/020-计算机` 126 篇笔记（改 119 篇、保留 7 篇），构建与形态校验通过，Anki 126 张卡与磁盘一一对应并同步 AnkiWeb。
 
 ## 当前状态与下一步
 
 - 本 Plan 10 条 note 全部 `completed`；
-- 容器仓 Plan 文档本轮提交；`repos/dsh-toolkit` 已提交 `1779c73`、`315f51d`，未 push；
+- `repos/wiki`（119 篇笔记）与容器仓 Plan 文档有未提交改动；`repos/dsh-toolkit` 已提交 `1779c73`、`315f51d`，未 push；
 - dsh-toolkit `0.6.12` 已安装到 `web` profile 磁盘，旧包 0.6.11 保留；当前 web 进程（19:48 启动）待重启加载；
-- 下一步：等待用户验收；需要完整生效时重启 `dsh web`。
+- 下一步：等待用户验收；如需保存本轮改动，再提交 `repos/wiki` 与 Plan 文档。
 
 ## 追踪 Note
 
