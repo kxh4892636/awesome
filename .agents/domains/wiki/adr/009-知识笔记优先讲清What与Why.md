@@ -31,6 +31,8 @@ status: accepted
 - 精简已制卡笔记时，保留原有写作规范与结构，只调整 Wiki 正文的内容重心；具体到这批笔记，范围含手改稿，Anki 卡片与复习记录不在写入范围内。
 - 本 ADR 只记录已定下的内容优先级，不代表这批笔记已经完成精简。
 
+> 纠正（2026-12-20，`2026-12-15-计算机网络知识笔记补充与简化` note 002、003；现行 `repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md`）：learning skill 之后移除了 cheatsheet 与速查卡支持，站点侧速查卡也于 2026-12-01 删除；上文「不改速查卡」只表示本决策当时的排除范围，现在没有现行速查卡需要维护。2026-12-19 的 `repos/wiki` `e6f0492` 已重写 126 篇知识笔记，内容仍以 What/Why 优先。
+
 ## 相关
 
 - [Wiki](../CONTEXT.md) — 本决策补充「知识笔记」词条的内容优先级；写作规范、模板与结构仍归 learning skill。

@@ -40,8 +40,8 @@
 
 ## 热点入口
 
-- 最近迁到 `reference` 的 Plan：dsh [2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)、[2026-12-07-dsh-toolkit代码清理](dsh/plans/reference/2026-12-07-dsh-toolkit代码清理/spec.md)、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/reference/2026-12-07-按常见问题更新知识笔记/spec.md)。
-- 进行中（`active`）：只有 wiki 的 `2026-12-14-精简知识笔记的操作细节` 目录，且盘上仅 `log.jsonl`，`spec.md` 与 note 缺失（scan 报 spec —、note 0/0）；dsh 的极简重写、artifacts 子目录、通用日志 v2 三个原 active Plan 已迁 `archived`。
+- 最近迁到 `reference` 的 Plan：wiki [2026-12-15-计算机网络知识笔记补充与简化](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)（10 条 note 全 completed）、dsh [2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)、[2026-12-07-dsh-toolkit代码清理](dsh/plans/reference/2026-12-07-dsh-toolkit代码清理/spec.md)、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/reference/2026-12-07-按常见问题更新知识笔记/spec.md)。
+- 进行中（`active`）：当前没有 `active` Plan，各域 `plans/active/` 都为空。
 - 本工作区形态的来源：[common 2026-11-14-拆分单仓为多仓库](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)（9 条 note 全 completed，拆出独立子仓并推到 public，容器仓改名 awesome）。
 - 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接；原 012 已被 020 取代）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）。
 - 更早的 dsh Plan：[2026-11-09-nano-flow优化迭代](dsh/plans/reference/2026-11-09-nano-flow优化迭代/spec.md)（16 条，收口在 [源码按能力分层](dsh/adr/012-源码按能力分层.md)）。
