@@ -1,7 +1,7 @@
 ---
 name: "kaizen迭代个人指令与技能"
 description: "按 kaizen 流程迭代工作区 AGENTS.md、nano-flow 提示词与 kxh-* 个人 skill，含两份 .agents 日志挖掘与领域文档基线核对"
-status: in_progress
+status: completed
 ---
 
 # kaizen迭代个人指令与技能
@@ -25,4 +25,3 @@ status: in_progress
 
 | Name | Description | Status | Reason | Next Step | Related Note |
 | --- | --- | --- | --- | --- | --- |
-| [004-校验构建与本地提交](004-校验构建与本地提交.md) | dsh-toolkit 门禁/测试/构建/实物解析与两仓本地提交 | in_progress | — | 执行分仓提交 | — |
