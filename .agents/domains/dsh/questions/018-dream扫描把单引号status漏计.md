@@ -29,6 +29,8 @@ scan 是盘点不是校验，所以不报错、只静默少算。dream 若据此
 
 源码 `repos/dsh-toolkit/src/nano-flow/dream/scan.mjs` 与单测 `scan.test.ts`（单/双引号 `status` 用例，`vp test src --run` 40 文件 331 用例全通过）。
 
+> 纠正（2026-12-22，dream 复核，ADR 020 与现行 `dream/scan.ts`、`dream/dream.test.ts`）：1.0.0 起源码重写后旧 `scan.mjs` 与 `scan.test.ts` 已不存在，现行 `statusOf` 在 `repos/dsh-toolkit/src/nano-flow/dream/scan.ts`，仍剥离成对单/双引号并带读取兜底；上文 `.mjs` 路径是修复当时的历史文件。
+
 ## 相关
 
 - [012-dream扫描提示跳过的记录](012-dream扫描提示跳过的记录.md) — 同一段盘点输出里的另一类静默差异
