@@ -17,13 +17,15 @@ nano-flow 会话按提示词调 `nano_flow_dream({ action: "scan" })` 直接失�
 
 ## 原因
 
-游标默认路径是 `$DSH_HOME/toolkit/nano-flow-dream.json`，由 `scan.mjs` 的 `defaultStatePath()` 读 `process.env.DSH_HOME` 得到。PTC 会话里工具绑定在 `run_code` 的程序进程内执行，那里 `process.env` 是空的；`bash` 是另一个进程，环境变量照常继承。所以同一个会话里「bash 有、工具没有」。
+游标默认路径是 `$DSH_HOME/toolkit/nano-flow-dream.json`，由扫描模块的 `defaultStatePath()`（现行 `repos/dsh-toolkit/src/nano-flow/dream/scan.ts`）读 `process.env.DSH_HOME` 得到。PTC 会话里工具绑定在 `run_code` 的程序进程内执行，那里 `process.env` 是空的；`bash` 是另一个进程，环境变量照常继承。所以同一个会话里「bash 有、工具没有」。
 
 ## 解决
 
 1. 用能继承环境变量的 shell 确认宿主 home：本机是 pwsh，读 `$env:DSH_HOME`（`C:\Users\kxh\.dsh`）；本机 PATH 上没有 `bash`，`echo $DSH_HOME` 那条抄不动。
 2. `scan` 与 `mark` 都显式传绝对路径：`statePath: "<home>/.dsh/toolkit/nano-flow-dream.json"`。
 3. 不要在提示词里写死 profile 路径——工具参数化就是为此。
+
+> 纠正（2026-12-22，dream 复核，ADR 020）：1.0.0 起源码与校验扁平化重写后，扫描已从 `dream/scan.mjs` 搬进 `dream/scan.ts`，`defaultStatePath()` 仍读 `DSH_HOME`，现象与解法不变。
 
 ## 验证
 
