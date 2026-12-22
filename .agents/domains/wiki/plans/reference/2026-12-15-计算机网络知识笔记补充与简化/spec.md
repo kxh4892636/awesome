@@ -26,13 +26,19 @@ status: completed
 - 已完成 note 009：拓展 INTERVIEW.md 为学习与复习共用的一问一答流程；学习卡用户问 Agent 答并渐进覆盖全部知识点，复习卡 Agent 问用户答，门禁与 166 个测试通过。
 - 已完成 note 010：提交 learning 技能改动并打包安装 dsh-toolkit 0.6.12 到 web profile，门禁与 166 个测试通过，磁盘制品已核对。
 - 已完成 note 003 第二轮：按最新 learning 技能重写 `repos/wiki/docs/020-计算机` 126 篇笔记（改 119 篇、保留 7 篇），构建与形态校验通过，Anki 126 张卡与磁盘一一对应并同步 AnkiWeb。
+- 已开始 note 011：补充 learning 技能的关键概念示例与图解规范，随后跑门禁、打包并安装到 web profile。
+- 已开始 note 012：为 `repos/wiki/docs/020-计算机` 全部知识笔记的关键概念补充最小示例或图解，并做形态校验与站点构建。
+- 已完成 note 011：learning NOTE.md 补充「示例与图解」规范；dsh-toolkit 门禁通过（16 个测试文件 / 179 个测试通过，lint 0 warnings/0 errors，check 通过），本地提交 `0c62707` 与 `a94d63e`（未 push）；打包 0.6.23 tgz 并安装到 web profile，磁盘版本 `0.6.23` 与 NOTE.md sha256 `3d015f6a…` 核对一致，备份在 `.temp/backup-web-profile-20261222-151000/`；宿主进程未重启。
+- 已完成 note 012：126 篇知识笔记全部补充最小示例/图解（+1237 / -2 行），最终审查修复 006 隔离级别表限定与读已提交表述两处；`note-metrics.py` 实测 126 篇、最长 114 行、超限 0、单节最多 8 条、超 8 条占比 0.0%；`pnpm build` 通过；frontmatter/UUID/H1/常见问题未变，Anki 映射不受影响；wiki 本地提交 `79ed778`（未 push）。
 
 ## 当前状态与下一步
 
-- 本 Plan 10 条 note 全部 `completed`；
-- `repos/wiki`（119 篇笔记）与容器仓 Plan 文档有未提交改动；`repos/dsh-toolkit` 已提交 `1779c73`、`315f51d`，未 push；
-- dsh-toolkit `0.6.12` 已安装到 `web` profile 磁盘，旧包 0.6.11 保留；当前 web 进程（19:48 启动）待重启加载；
-- 下一步：等待用户验收；如需保存本轮改动，再提交 `repos/wiki` 与 Plan 文档。
+- 本 Plan 12 条 note 全部 `completed`（含新增 note 011、012）；
+- 最终验证：126 篇笔记 metrics 无超限（最长 114 行、单节最多 8 条、超 8 条占比 0.0%），`repos/wiki` 仅 `docs/020-计算机` 126 篇改动且 `git diff --check` 通过，`pnpm build` 成功（仅既有 blogDir 警告）；
+- `repos/dsh-toolkit` 已提交 `0c62707`、`a94d63e`，未 push；0.6.23 安装包 sha256 `a033b1b6…`，已安装到 `web` profile 磁盘（0.6.23、NOTE.md sha256 `3d015f6a…`），备份在 `.temp/backup-web-profile-20261222-151000/`；
+- `repos/wiki` 已本地提交 `79ed778`，未 push；容器仓 Plan 文档本地提交，未 push；
+- 当前宿主 web 进程启动于 12:25，早于本次安装，需用户重启宿主后才加载 dsh-toolkit 0.6.23；
+- 下一步：剩余仅为用户验收（重启宿主确认新技能生效）。
 
 ## 追踪 Note
 
