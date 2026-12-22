@@ -24,7 +24,7 @@
 - Plan 是唯一权威状态；note 四态 `pending / in_progress / blocked / completed`，`blocked` 必带 `reason` 写清在等什么（[006](dsh/adr/006-note阻塞态以reason表达.md)）；开工即 `in_progress`，check 只对 `active` 下 `pending` 且有未提交改动告警（[016](dsh/adr/016-note状态推进以提示词为主.md)）。
 - 一条 note = 一个可独立验收的交付单元，同单元返工并入、不新开（[010](dsh/adr/010-note按交付单元划分.md)）。
 - 每轮最多两次批量写（轮首记方向、轮末补进度与证据），每批之后跑一次 `nano_flow_check`；面板与索引一轮之内允许滞后。
-- 恢复已有 Plan 的那一轮只读：先 `nano_flow_bind`，再只报告，等用户第一条后续消息放行。
+- 恢复已有 Plan 时先 `nano_flow_bind`，再只读汇报，等用户第一条后续消息放行；用户已在恢复消息里给出具体任务时直接执行该任务。
 - Plan 绑定只由 `nano_flow_bind` 与轮转过继写（[009](dsh/adr/009-Plan绑定只经bind工具.md)、[013](dsh/adr/013-轮转把Plan绑定过继给新会话.md)）；过继只按「目录存在」判断，Plan 迁 reference 后的空壳目录照样被继承（[014](dsh/questions/014-轮转为何绑定到已归档Plan.md)）。`GUIDE.md` 正文只由 dream 重写。
 - 上下文续接：DSH 侧在同会话内通过 `rotate.ts` 协调上下文重置（原历史新会话轮转已废弃）；每轮结束前仍需把检查点写回 spec 与 note。
 - 领域文档的校验规则由 `repos/dsh-toolkit/src/nano-flow/documents/rules.ts` 与 `validate.ts` 执行（YAML 头 + 小写 `questions/` + 三位编号，上限数值以面板为准，见 [dsh 生效上限](dsh/CONTEXT.md)）。随包旧 skill 的布局（`story.md`、`QUESTIONS.md`、四位编号）不适用于本工作区。
@@ -40,10 +40,10 @@
 
 ## 热点入口
 
-- 最近迁到 `reference` 的 Plan：wiki [2026-12-15-计算机网络知识笔记补充与简化](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)（10 条 note 全 completed）、dsh [2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)、[2026-12-07-dsh-toolkit代码清理](dsh/plans/reference/2026-12-07-dsh-toolkit代码清理/spec.md)、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/reference/2026-12-07-按常见问题更新知识笔记/spec.md)。
-- 进行中（`active`）：当前没有 `active` Plan，各域 `plans/active/` 都为空。
+- 最近迁到 `reference` 的 Plan：wiki [2026-12-15-计算机网络知识笔记补充与简化](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)（12 条 note 全 completed，2026-12-22 补充示例与图解）、dsh [2026-12-21-subagent支持轮转阈值压缩](dsh/plans/reference/2026-12-21-subagent支持轮转阈值压缩/spec.md)（2 条全 completed）、[2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)。
+- 进行中（`active`）：dsh [2026-12-21-kaizen迭代个人指令与技能](dsh/plans/active/2026-12-21-kaizen迭代个人指令与技能/spec.md)（4 条 note 全 completed，等用户确认迁 `reference`）；其余域为空。
 - 本工作区形态的来源：[common 2026-11-14-拆分单仓为多仓库](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)（9 条 note 全 completed，拆出独立子仓并推到 public，容器仓改名 awesome）。
-- 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接；原 012 已被 020 取代）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）。
+- 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接；原 012 已被 020 取代）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）、dsh [2026-12-07-dsh-toolkit代码清理](dsh/plans/archived/2026-12-07-dsh-toolkit代码清理/spec.md)（结论由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接）、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/archived/2026-12-07-按常见问题更新知识笔记/spec.md)（现行形态见 [wiki/CONTEXT.md](wiki/CONTEXT.md)，同步口径见 [workflow 003](wiki/workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md)）。
 - 更早的 dsh Plan：[2026-11-09-nano-flow优化迭代](dsh/plans/reference/2026-11-09-nano-flow优化迭代/spec.md)（16 条，收口在 [源码按能力分层](dsh/adr/012-源码按能力分层.md)）。
 - 源码：dsh 侧 `repos/dsh-toolkit/src/` 按宿主面分 `host` / `client` / `nested-skill` / `shared`，`nano-flow/` 内按能力分 `documents` / `dream` / `planning` / `prompts` / `skills`（1.0.0 重写后的布局，[020](dsh/adr/020-源码与校验扁平化重写.md)）；预设挂 `tool-registry-ptc`（[011](dsh/adr/011-预设挂PTC执行器.md)）。
 - 交付工作流：[dsh 001 发布并真机验收](dsh/workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md)（含 nano-flow 侧走查清单）、[etf 002 估值数据接入](etf/workflows/002-估值数据接入/002-估值数据接入.md)、[music 001 部署曲库与站点](music/workflows/001-部署曲库与站点到服务器/001-部署曲库与站点到服务器.md)、[common 001 Vite+ 大版本升级](common/workflows/001-vite-plus大版本升级/001-vite-plus大版本升级.md)、[common 002 拆分单仓为多个独立仓](common/workflows/002-拆分单仓为多个独立仓/002-拆分单仓为多个独立仓.md)。
