@@ -1,10 +1,10 @@
 ---
-name: "subagent支持轮转阈值压缩"
-description: "让 DSH 创建的 subagent 在 step 边界执行原生压力压缩，同时保持主会话原生自动压缩关闭与既有轮转不变。"
+name: "subagent轮转阈值压缩与并行调度"
+description: "为 subagent 增加定向 pre-step 原生压力压缩并优化并行调度提示词，保持主会话自动压缩关闭与既有轮转不变，完成提交、安装与验证。"
 status: completed
 ---
 
-# subagent支持轮转阈值压缩
+# subagent轮转阈值压缩与并行调度
 
 ## 目标
 
@@ -80,6 +80,21 @@ status: completed
 - 重启后 live 验收（`.temp/verify-live-0.6.24/evidence.json`，2026-12-22T22:01:31+08:00）：用户已重启，127.0.0.1:3080 PID 34256（`node.exe`，21:54:41 启动，`dsh web --no-open`）加载 0.6.24 安装件；live bundle 200、4,565,658 bytes，served toolkit 切片 SHA-256 `06f963c66bfe355b09bf8f4f6879d02fe58443d02a9cd8b66dd11d840a4acfce` 与安装件一致。真实后端随机临时会话 ID 接口矩阵 19/19 通过：全局设置 GET 200 仅 10 个键且无 `schedulingMode`，缺 sessionId 返回 400，新 ID 默认 false，A/B 独立开关互不影响，清理后回读 false，原 UI 会话只读回显 true。调度状态文件验收前后均 1 个开启会话、条目摘要 `f84ac484780d2ef0bbee52619a71309c9b90be32543d408da66779943fe544db` 一致、无临时 ID 残留；全局设置磁盘文件未改，旧全局 `schedulingMode:true` 仍留原文件但被忽略且不出现在 GET。
 - 真实 UI 验收：隔离已认证 Agent Window 刷新后复选框选中 true 与 session API 回显一致（只读）。点击仅在页内 fetch 包装层把 scheduling 端点 query/body `sessionId` 改写为随机临时 UI ID，所有请求仍达真实后端、无响应 mock，其他请求不改写；两次真实点击临时 ID false→true，原 UI 会话 API 始终 true；移除包装刷新仍 true 且页面健康；清理临时 ID 回读 false、原会话保持 true，恢复验收前基线。未跑真实模型，模型侧 orchestration 注入未做 live 生成验证。
 - 交付状态：0.6.24 安装、磁盘、隔离运行件、live 接口与真实 UI 验收完成；未 push、未跑真实模型。note 002 复用同单元收口为 completed，Plan 保持 active；领域 CONTEXT 已同步会话级口径，GUIDE 只读未改（仍列旧 reference 路径，待 dream 维护）。
+
+## 并行调度提示词优化（2026-12-22）
+
+- 用户指定本 Plan 由 `2026-12-21-subagent支持轮转阈值压缩` 整目录更名为 `2026-12-21-subagent轮转阈值压缩与并行调度`；先按要求并入 `reference`，随后按用户最新要求整目录迁回 `active`（见下节「生命周期变更」）。原 note 001、002、历史 `log.jsonl`（5,475,275 字节，SHA-256 `4b7d1a4c032527277ab755080c1367da5f5f3cef2f6c17044dc00b9e5f11fe1d`）与全部内容保留，原两条 note 仍 completed。
+- 新增 note 003（completed）：优化 `repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md`，明确并行委派、主会话统筹依赖分工与写入边界、子代理按需直接 `send_message` 交换必要信息并回报、避免重复与空转，保留原约束。dispatch-test 复测 3 个相关测试文件 32/32 通过；dispatch-review 两条有效发现修订复核消除，无新阻断。
+- 本地提交 `68e057a docs(nano-flow): 明确并行调度与子代理协作规则`（仅该提示词 +3/-2，未推送）；全仓门禁 `pnpm exec vp test run src scripts`（16 文件 188 passed / 2 skipped）、`pnpm exec vp lint --type-aware --type-check src scripts vite.config.ts`（52 文件 0 warning/0 error）、`pnpm run check`（86 文件格式通过、52 文件无错）均 exit 0。
+- 打包与安装：备份在 `.temp/dsh-toolkit-install-2026-12-22/`；`pnpm pack` exit 0 生成 `repos/dsh-toolkit/kxh4892636-dsh-toolkit-0.6.24.tgz`（6,354,216 字节，SHA-256 `a468ff816f13974f333b25ee6eab58b80c1b92613b478f00b4f5dd784052c9e8`）；官方 `dsh plugin --profile web add` exit 0，web profile 已安装 585 文件与解包内容逐一 SHA-256 一致，提示词 1,320 字节 3 行、SHA-256 `7a8ccceb780dd095d3112858f1e5bd019c1b54583f2aaf46649504c967ac44b7`、git blob `7ef457daa5f3d2be3e2d3a7289ed032077080562` 与 HEAD 一致；WARN 同路径源替换、5 个 peer dependencies 提示，未增依赖。install-check 独立复核通过：仓库 src、仓库 dist、新 tgz 成员、安装文件提示词均 1,320 字节且 SHA-256 `7a8ccceb780dd095d3112858f1e5bd019c1b54583f2aaf46649504c967ac44b7`，blob 均 `7ef457daa5f3d2be3e2d3a7289ed032077080562`；Python tarfile 内存逐文件比对 585/585 匹配、bad=[]、额外 0；旧包备份可回退。
+- 生效边界：未推送、发布或重启宿主；运行中宿主 PID 34256 仍缓存旧提示词，刷新无效，需后续获授权重启（或新进程）才加载新文本；仅 nano-flow preset 且该会话开启调度模式时注入，新会话默认关闭。ETF 侧跨域追踪已清理，ETF note 001 与历史日志保留。
+- note 003 已收尾为 completed，本 Plan 三条 note 全部 completed；已按用户后续要求整目录迁回 `active`、未迁 reference 归档，不再自动迁移。GUIDE 按要求只读未改，仍指旧路径待 dream 维护。
+
+## 生命周期变更（2026-12-22）
+
+按用户要求从 reference 整目录迁回 active 并重新绑定。迁移前后 6 个文件哈希一致，001 至 003 均为 completed，暂无待推进的 Note。
+
+2026-12-22 已推送调度提示词提交 `68e057a`，核对 dsh-toolkit 远程 main 与本地一致。本次未重启宿主。
 
 ## 追踪 Note
 
