@@ -52,7 +52,7 @@ status: completed
 
 - 两条 note 的原始 0.6.21 交付均已完成并推送。
 - 未覆盖小项：加载失败仅有组件测试；fork 子代理真实启动完成但未单独推至 400k 触发压缩，spawn 与 nested 已有真实触发证据。
-- 2026-12-22 调度模式会话级返工：note 002 复用同单元完成，两条 note 再次全 completed，Plan 保持 active；子仓本地提交 `d4ac78c0503ae636097a01c6b3a5114a0b26052d`，用户已新增本地安装，安装与 live 验收待回填；未 push。
+- 2026-12-22 调度模式会话级返工：note 002 复用同单元完成，两条 note 再次全 completed，Plan 保持 active；特性提交 `d4ac78c0503ae636097a01c6b3a5114a0b26052d`、版本提交 `82244ae2faea4979b30f1856f65a9868cceaedd0`（0.6.24）已本地提交并安装到 web profile，用户已重启完成 0.6.24 的 live 接口与真实 UI 验收；未跑真实模型，未 push。
 
 ## 追加迭代
 
@@ -75,7 +75,11 @@ status: completed
 - 返工已完成并本地提交 `d4ac78c0503ae636097a01c6b3a5114a0b26052d`（子仓 main，`feat(nano-flow): 调度模式按会话隔离`，仅本次审过的 15 文件；提交后子仓 clean，未 push、安装或发布）。`schedulingMode` 移出全局设置，新增按 sessionId 存储的独立状态与 API；新代码忽略旧全局值，新会话默认关闭。
 - 最终 ponytail-review 发现 A→B→A 在途保存竞态；修复为切回等待同会话保存落定、保存不随离场中止、迟到响应不改写其他会话，3 红转绿后复审 Ship。全量测试 188 通过、2 条因 Windows 软链权限跳过，check、build、diff check 通过。
 - 实测证据：`.temp/verify-scheduling-rc4/result.json` 17/17、0 失败（真实 `dsh-system-prompt` 0.3.0-rc.4、cordis 4.2.1，4 个源文件哈希与提交内容一致），覆盖会话级注入、磁盘持久化、刷新/重载、fiber 清理与旧全局对象不参与；`.temp/verify-scheduling-browser/evidence.json` ok=true、22 步全过（Chrome 内真实 React 开关，模拟 fetch + 替代 Checkbox），覆盖独立选中、刷新回显与保存竞态，不等同于安装后 GUI 实测。
-- 交付状态：3080 仍运行旧 0.6.23，未安装、未重启，新代码的会话级语义未在 live 宿主加载；用户新增 commit & 本地安装，安装及生效待验，结果待通知后回填，禁止 push。note 002 复用同单元收口为 completed，Plan 保持 active；领域 CONTEXT 已同步会话级口径，GUIDE 只读未改（仍列旧 reference 路径，待 dream 维护）。
+- 发布与本地安装（`.temp/release-0.6.24/release-report.json`）：在已审特性提交 `d4ac78c` 之上生成版本提交 `82244ae2faea4979b30f1856f65a9868cceaedd0`（`chore(release): 0.6.24`，仅 `package.json`，分支 main，未 push）；`pnpm pack` 的 prepack 重新 build，tarball `repos/dsh-toolkit/kxh4892636-dsh-toolkit-0.6.24.tgz` 6,353,924 bytes、SHA-256 `401d56466ca4f50b065870ca583c409104b7de08f317a5c135823dea26b41cb9`。报告门禁：测试 16 文件 188 通过、2 条因 Windows 软链权限跳过；lint 52 文件 0 warnings/0 errors；check 86 formatted、52 lint/typecheck；build exit 0。官方 `dsh 0.3.0-rc.4` 对 web profile `plugin add` exit 0，manifest/list 为 0.6.24；`installed-verification.json` 核对安装件 585 文件、13,505,042 bytes、tree SHA-256 `108b343a38c9dc0548f346c5a169c9455d5f41d682ec7e7c97f8c6cb2b9399ca` 与解包 tarball 一致；`installed-runtime-result.json` 直接加载安装件 `dist/index.mjs`，隔离安装件 11/11 通过、0 失败、0 warnings。peers check exit 1 为本地 profile 缺 5 个宿主 SDK peer、未改 profile，宿主供应 SDK。
+- 重启前快照与边界：发布报告的 runtime 段记录旧服务 PID 40928（0.6.23 服务端对新 `/api/toolkit/nano-flow/scheduling` 返回 404，而 3080 已下发 0.6.24 新客户端）；当时为保护会话未重启，live 验收留待重启后，不把磁盘安装与运行态生效混同。
+- 重启后 live 验收（`.temp/verify-live-0.6.24/evidence.json`，2026-12-22T22:01:31+08:00）：用户已重启，127.0.0.1:3080 PID 34256（`node.exe`，21:54:41 启动，`dsh web --no-open`）加载 0.6.24 安装件；live bundle 200、4,565,658 bytes，served toolkit 切片 SHA-256 `06f963c66bfe355b09bf8f4f6879d02fe58443d02a9cd8b66dd11d840a4acfce` 与安装件一致。真实后端随机临时会话 ID 接口矩阵 19/19 通过：全局设置 GET 200 仅 10 个键且无 `schedulingMode`，缺 sessionId 返回 400，新 ID 默认 false，A/B 独立开关互不影响，清理后回读 false，原 UI 会话只读回显 true。调度状态文件验收前后均 1 个开启会话、条目摘要 `f84ac484780d2ef0bbee52619a71309c9b90be32543d408da66779943fe544db` 一致、无临时 ID 残留；全局设置磁盘文件未改，旧全局 `schedulingMode:true` 仍留原文件但被忽略且不出现在 GET。
+- 真实 UI 验收：隔离已认证 Agent Window 刷新后复选框选中 true 与 session API 回显一致（只读）。点击仅在页内 fetch 包装层把 scheduling 端点 query/body `sessionId` 改写为随机临时 UI ID，所有请求仍达真实后端、无响应 mock，其他请求不改写；两次真实点击临时 ID false→true，原 UI 会话 API 始终 true；移除包装刷新仍 true 且页面健康；清理临时 ID 回读 false、原会话保持 true，恢复验收前基线。未跑真实模型，模型侧 orchestration 注入未做 live 生成验证。
+- 交付状态：0.6.24 安装、磁盘、隔离运行件、live 接口与真实 UI 验收完成；未 push、未跑真实模型。note 002 复用同单元收口为 completed，Plan 保持 active；领域 CONTEXT 已同步会话级口径，GUIDE 只读未改（仍列旧 reference 路径，待 dream 维护）。
 
 ## 追踪 Note
 
