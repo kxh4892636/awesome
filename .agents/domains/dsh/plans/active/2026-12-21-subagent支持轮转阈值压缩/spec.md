@@ -36,9 +36,9 @@ status: completed
 ## 并行交付：调度模式
 
 - 在本页输入框左下工具区、模型选择器左侧增加一个布尔复选控件，名称为“调度模式”。
-- 默认关闭；开启时注入 `repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md`，关闭时不注入。
+- 选中状态按会话隔离：新会话默认关闭，仅对应会话开启时注入 `repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md`，关闭时不注入，不影响其他会话或全局设置；旧全局 `schedulingMode` 值不参与。
 - 用户已把 `user.md` 的部分提示词移动到 `orchestration.md`，必须保留这些人工改动，不回移、不覆盖。
-- 状态沿用 nano-flow 现有设置持久化机制；开启/关闭都要做提示词语义验证，并在现有 GUI 做真实点击与刷新后的状态核对。
+- 会话选中态独立持久化到 `$DSH_HOME/toolkit/nano-flow-scheduling.json`；开启/关闭、会话切换与刷新竞态要做单测、真实 rc.4 模块验证和浏览器复核，未安装前不声称 3080 live 生效。
 - 在 `src/nano-flow/skills/kxh-kaizen/SKILL.md` 同步说明 `orchestration.md` 的用途、与“调度模式”开关的关系及开启后的注入行为，保持 skill 简洁、不复制整份提示词。
 - 调度实现与 kaizen 文档已完成：全量 180/180、86 个文件格式、52 个文件 lint/typecheck、build 和 diff check 通过；用户两份 prompt 正文保持不变，产物包含 orchestration 与 kaizen 新说明。安装前 GUI 实测待做，现进入独立审查。
 - 独立调度审查发现两项需修复：refreshContext 会重算 `nano-flow:input` 并覆盖已改写的 orchestration；加载/保存失败仅用 title 提示无法由键盘/读屏感知。其余无阻塞发现，方向改为新增无 provider 的 waterfall-only context，并用真实 refreshContext 测试；同时补可见失败反馈、非法 API 值测试与 README/CONTEXT 事实同步。
@@ -50,8 +50,9 @@ status: completed
 
 ## 交付结果
 
-- 两条 note 均已完成并推送 dsh-toolkit 0.6.21。
+- 两条 note 的原始 0.6.21 交付均已完成并推送。
 - 未覆盖小项：加载失败仅有组件测试；fork 子代理真实启动完成但未单独推至 400k 触发压缩，spawn 与 nested 已有真实触发证据。
+- 2026-12-22 调度模式会话级返工：note 002 复用同单元完成，两条 note 再次全 completed，Plan 保持 active；子仓本地提交 `d4ac78c0503ae636097a01c6b3a5114a0b26052d`，用户已新增本地安装，安装与 live 验收待回填；未 push。
 
 ## 追加迭代
 
@@ -70,6 +71,11 @@ status: completed
 - 0.6.22安装dist的0.13真实引擎验收通过：200k窗口保留5条/30040，主会话pre-step0调用、compactNow仍仅留1条6008，warnings0。宿主内存仍为0.6.21服务端模块，0.13 live待用户重启。
 - 调度样式已通过页面刷新真实生效：浅蓝#4176e6、深#7aaaff，check对比4.23:1/8.12:1，focus、保存disabled=0.5、错误aria-live与无横滚均实测；主题与schedulingMode=true均已恢复证据初值。
 - 调度选中色修复经独立审查零发现并本地提交 `947c62d86c30351026270120e5ebfe4c525bd332`。当前 main 比 origin 多两个本地提交（0.13与样式）；尚未安装或push，GUI仍加载0.6.21旧包。
+- 追加返工（2026-12-22）：用户要求把“调度模式”选中状态改为会话级；原实现从全局 nano-flow 设置读取 `schedulingMode`，各会话共用。Plan 已从 `reference` 整目录迁回 `active`，复用 note 002 置为 `in_progress`；GUIDE 只读暂仍指向旧路径，领域 CONTEXT 的会话级口径随后按实施结果同步。
+- 返工已完成并本地提交 `d4ac78c0503ae636097a01c6b3a5114a0b26052d`（子仓 main，`feat(nano-flow): 调度模式按会话隔离`，仅本次审过的 15 文件；提交后子仓 clean，未 push、安装或发布）。`schedulingMode` 移出全局设置，新增按 sessionId 存储的独立状态与 API；新代码忽略旧全局值，新会话默认关闭。
+- 最终 ponytail-review 发现 A→B→A 在途保存竞态；修复为切回等待同会话保存落定、保存不随离场中止、迟到响应不改写其他会话，3 红转绿后复审 Ship。全量测试 188 通过、2 条因 Windows 软链权限跳过，check、build、diff check 通过。
+- 实测证据：`.temp/verify-scheduling-rc4/result.json` 17/17、0 失败（真实 `dsh-system-prompt` 0.3.0-rc.4、cordis 4.2.1，4 个源文件哈希与提交内容一致），覆盖会话级注入、磁盘持久化、刷新/重载、fiber 清理与旧全局对象不参与；`.temp/verify-scheduling-browser/evidence.json` ok=true、22 步全过（Chrome 内真实 React 开关，模拟 fetch + 替代 Checkbox），覆盖独立选中、刷新回显与保存竞态，不等同于安装后 GUI 实测。
+- 交付状态：3080 仍运行旧 0.6.23，未安装、未重启，新代码的会话级语义未在 live 宿主加载；用户新增 commit & 本地安装，安装及生效待验，结果待通知后回填，禁止 push。note 002 复用同单元收口为 completed，Plan 保持 active；领域 CONTEXT 已同步会话级口径，GUIDE 只读未改（仍列旧 reference 路径，待 dream 维护）。
 
 ## 追踪 Note
 
