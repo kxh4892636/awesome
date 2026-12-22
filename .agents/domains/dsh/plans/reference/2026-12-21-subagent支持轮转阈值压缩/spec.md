@@ -1,0 +1,79 @@
+---
+name: "subagent支持轮转阈值压缩"
+description: "让 DSH 创建的 subagent 在 step 边界执行原生压力压缩，同时保持主会话原生自动压缩关闭与既有轮转不变。"
+status: completed
+---
+
+# subagent支持轮转阈值压缩
+
+## 目标
+
+让 DSH 创建的 subagent（含 spawn、fork 与嵌套委派）在 pre-step 安全边界执行原生压力压缩；主会话不启用原生自动压缩，既有 rotateAt 与 PRE/POST 轮转保持不变。
+
+## 方向与契约
+
+- 在现有 `applyNanoFlow` 内增加 subagent 专用 pre-step 监听器，不新增 preset、配置或宿主改动。
+- 只处理 `origin === "subagent"` 或 `delegationDepth > 0` 的会话；从该 agent 所属 preset generation 取得 `compaction` 服务并调用公开 `compactIfNeeded(agent, "pressure", signal)`。
+- 主会话不注册额外自动压缩行为，`rotate.ts` 与既有主会话轮转不变。
+- 在 preset 中把原生 `thresholdRatio` 静态设为 `0.4`，实际阈值仍受输出预留与 headroom 约束；保留比例和取消语义交给原生压缩器。本交付不承诺动态 rotateAt、PRE/POST、model-switch 或 overflow-retry。
+- 2026-12-22 用户已确认按上述调整后的范围开始执行，并完成审查、commit、本地安装和 push。
+
+## 进度与证据
+
+- 已确认现状：`rotate.ts` 在压力判断前显式跳过 subagent 与嵌套委派，且已有测试固定该旧行为。
+- 初版删除排除后定向测试 29/29、全量 172/172、check 与 build 通过；独立审查证明测试 stub 漏掉真实宿主约束，因此已撤回初版，不作为有效交付。
+- 真实 DSH 0.3.0-rc.4 的普通 `sessionController.prompt` 拒绝 subagent；可用 `SubagentRuntime.prompt` 替代投递，但公开契约没有阻止 `SubagentManager` 在空闲且 inbox 为空时自然结算的 hold/pin 能力，无法保证 PRE→compactNow→POST 完整执行。
+- 当前 `repos/dsh-toolkit` 已回到干净 HEAD，基线全量 166/166、check 与 build 通过。未 commit、未安装、未 push。
+- 追加调研排除“直接 compactNow”方案：运行中 agent 会同步报 busy，不能排队；等待空闲又会与自然 settlement 竞争，无法保证任务中途安全压缩。
+- 当前 nano-flow 预设共享 `compaction-basic auto: false`，主会话与继承预设的 subagent 都没有 pre-step 自动压缩。改为 `auto: true` 可让 subagent 在 step 边界安全压缩并兜住上下文溢出，但对整个预设生效，可能抢跑或重复主会话 0.55 轮转，且阈值不能动态跟随面板 `rotateAt`。
+- 新可行方向：在 `applyNanoFlow` 增加仅匹配 subagent / nested delegation 的 `agent/pre-step` 监听器，调用当前 generation 的公开 `compaction.compactIfNeeded(agent, 'pressure', signal)`。主会话直接跳过；无需第二 preset，可覆盖 spawn、fork 与嵌套委派，复用原生压力压缩的安全 step 边界。
+- 该监听器满足“主会话不开原生自动压缩、subagent 开启压力压缩”，但不是动态 `rotateAt` 与 PRE/POST 轮转；不自动获得 model-switch / overflow-retry 策略。专用 subagent preset 也可隔离配置，但注册、health 与可见 preset 成本更高，且主会话发起的 fork 不覆盖，因此不优先。
+- 用户已授权修复完成后的 commit、本地安装与安装后的 push；执行以有效实现和复审清零为前提。
+- 定向实现已落地 `plugin.ts`：真实 pre-step 事件下主会话不解析、不调用压缩，subagent / nested delegation 使用当前 generation 的 `compactIfNeeded`；`preset.ts auto:false` 与 `rotate.ts` 未改。定向 23/23、全量 175/175、build 通过，真实 Cordis + BasicCompactionEngine 冒烟为主会话 0 次、subagent 1 次调用。独立复审中。
+- 用户新增的原生 `thresholdRatio: 0.4` 已落地，独立 ponytail-review 最终为零有效发现、Verdict Ship。独立真实 compaction 冒烟中 subagent 与 depth=2 均从 6025 压到 3712 tokens，生产 0.4 配置用例从 45025 压到 27112 tokens；全量 180/180 与全仓 check 通过。
+- 下一步：独立复审清零后完成全仓门禁、commit、本地安装、生效核对与 push。
+
+## 并行交付：调度模式
+
+- 在本页输入框左下工具区、模型选择器左侧增加一个布尔复选控件，名称为“调度模式”。
+- 默认关闭；开启时注入 `repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md`，关闭时不注入。
+- 用户已把 `user.md` 的部分提示词移动到 `orchestration.md`，必须保留这些人工改动，不回移、不覆盖。
+- 状态沿用 nano-flow 现有设置持久化机制；开启/关闭都要做提示词语义验证，并在现有 GUI 做真实点击与刷新后的状态核对。
+- 在 `src/nano-flow/skills/kxh-kaizen/SKILL.md` 同步说明 `orchestration.md` 的用途、与“调度模式”开关的关系及开启后的注入行为，保持 skill 简洁、不复制整份提示词。
+- 调度实现与 kaizen 文档已完成：全量 180/180、86 个文件格式、52 个文件 lint/typecheck、build 和 diff check 通过；用户两份 prompt 正文保持不变，产物包含 orchestration 与 kaizen 新说明。安装前 GUI 实测待做，现进入独立审查。
+- 独立调度审查发现两项需修复：refreshContext 会重算 `nano-flow:input` 并覆盖已改写的 orchestration；加载/保存失败仅用 title 提示无法由键盘/读屏感知。其余无阻塞发现，方向改为新增无 provider 的 waterfall-only context，并用真实 refreshContext 测试；同时补可见失败反馈、非法 API 值测试与 README/CONTEXT 事实同步。
+- 两项返修后独立复审 Must/Should 均为零，Verdict Ship；真实 rc.4 refreshContext、fiber cleanup 和 aria-live 均核验。全量 179/179、86 fmt、52 lint/typecheck、build、diff check 通过。
+- 最终交付已按 workflow 升为 0.6.21 并本地提交 `eecabf7 feat(nano-flow): 子代理定向压缩与调度模式开关`，24 files，子仓 clean。`dsh plugin --profile web add` 已安装 `.temp/release-0.6.21/kxh4892636-dsh-toolkit-0.6.21.tgz`，安装 manifest 与 tarball 内代码、client、prompt、kaizen 文档哈希全部匹配。
+- 安装后真实 SystemPrompt/POST 和 BasicCompactionEngine 验收通过：调度开关各自 200、非法值 400、refresh 保留、warnings 0；主会话压缩服务 0 次、subagent/depth=2 均 45025→27112 tokens。
+- 用户重启后两项真实运行态验收通过：调度 GUI 点击/Space、API/磁盘一致、刷新保持，live prompt 仅在开启时注入且 5 steps 不重复；spawn 与 nested 均真实触发 0.4 压力压缩并正常完成，主会话无 compaction。
+- 完成 `git pull --ff-only`（Already up to date）与 push：`31d3df6..eecabf7 main -> main`，远端 main 与 HEAD 均为 `eecabf7f772f39af88ceb3565e85c672cf65f131`，子仓 clean，未推容器仓。证据在 `.temp/verify-0.6.21-live/`。
+
+## 交付结果
+
+- 两条 note 均已完成并推送 dsh-toolkit 0.6.21。
+- 未覆盖小项：加载失败仅有组件测试；fork 子代理真实启动完成但未单独推至 400k 触发压缩，spawn 与 nested 已有真实触发证据。
+
+## 追加迭代
+
+- 只评估不修改 DSH 宿主的实现路径；主会话 compactNow 目前内部固定 retainTokens=0，不能复用 preset 的 retainRatio。
+- 当前先落地 subagent 原生 retainRatio=0.13，auto=false 与 thresholdRatio=0.4 保持不变；主会话保留参数路径先给方案，不擅自改轮转协议。
+- 用户实测反馈“调度模式”复选框黑色选中态与 DSH 整体视觉不一致；返工 note 002，仅做宿主 token/组件风格对齐与真实 GUI 复核，不改变开关语义。
+- 样式返工仅改 styles.ts 一行选中态 border/background，使用DSH原生复选框同源 `--dsw-alias-state-business-primary`，不写死颜色；浅/深对比4.23:1/8.12:1，179/179、check/build通过。after截图为浏览器候选样式原型，尚需安装后复核。
+- subagent retainRatio=0.13 已落地，定向23/23、全量179/179、check/build/diff check通过；真实200k窗口引擎验证保留5条/30040 tokens，0.16对照6条/36048，主compactNow仍固定保留1条6008。
+- 仅改 toolkit 且保持 PRE→turn end→idle compactNow→POST 的现协议时，没有小而安全的主会话自定义retainTokens路径：公开接口无参数，原生选区与idle事务不支持工具包直接控制；替代需重设计pre-step/共享配置或fork约400+行事务，均不建议为单一参数采用。
+- subagent retainRatio=0.13 经独立审查零发现并本地提交 `8bef48be48b519d5cf69c19c4b9980f526ee6470`（未安装/未push）。用户随后允许评估 compactIfNeeded 链路重构，但明确要求行为结果不变；先核对 rotateAt、PRE/POST、idle 持久化、独立主从保留配置和错误/去重语义是否可满足兼容性门槛，不直接改写协议。
+- 用户明确主会话与 subagent 可共用 `retainRatio: 0.13`，解除分开保留配置的限制；主会话保留量可因此从原硬编码0变为共享0.13，其余触发和PRE/POST/持久化行为仍按兼容性门槛核对。
+- 兼容性核查结论：即使共享0.13，pre-step compactIfNeeded 仍不能保证其他行为结果不变。动态rotateAt与原生0.4压力口径、PRE/POST顺序、turn:null/selected-span/flush与turn内whole-surface事务、queue/latch/错误恢复时序均会改变；未改产品代码，需要用户明确放宽协议或允许上游增加compactNow保留参数。
+- 用户最终选择保持当前 `compactNow`，不再研究或实施 compactIfNeeded 主会话重构。主会话保留与轮转协议不变；本次仅保留已审查并提交的 subagent `retainRatio:0.13` 调整。
+- 用户已明确指令本地安装下一交付：复跑门禁、按workflow升级patch版本并本地提交、tgz安装到web profile，核对subagent0.13与调度新语义色；不push，不擅自重启宿主。
+- 本地安装已完成：门禁179/179、86fmt/52check/build通过，版本提交 `c32929e chore(release): 0.6.22`，tgz安装到web profile且585/585文件哈希匹配。main领先origin三个提交，未push。
+- 0.6.22安装dist的0.13真实引擎验收通过：200k窗口保留5条/30040，主会话pre-step0调用、compactNow仍仅留1条6008，warnings0。宿主内存仍为0.6.21服务端模块，0.13 live待用户重启。
+- 调度样式已通过页面刷新真实生效：浅蓝#4176e6、深#7aaaff，check对比4.23:1/8.12:1，focus、保存disabled=0.5、错误aria-live与无横滚均实测；主题与schedulingMode=true均已恢复证据初值。
+- 调度选中色修复经独立审查零发现并本地提交 `947c62d86c30351026270120e5ebfe4c525bd332`。当前 main 比 origin 多两个本地提交（0.13与样式）；尚未安装或push，GUI仍加载0.6.21旧包。
+
+## 追踪 Note
+
+<!-- 由 nano_flow_check 生成，请勿手改 -->
+
+| Name | Description | Status | Reason | Next Step | Related Note |
+| --- | --- | --- | --- | --- | --- |

@@ -61,7 +61,7 @@ _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
 
-`prompts/` 只有 [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md) 与 [user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，没有 reference 子文档。0.5.97 把 user 的团队协作段改为：主会话只拆分、发消息、汇总与验收，发起 subagent 后立即结束本回合（结果由它完成时的新一轮带回），转向用 `send_message`，不用 `wait_agent`；发布到宿主并重启才生效。[装配](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
+`prompts/` 含 [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md)、[user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 与 [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，orchestration 承载主会话调度、委派与回传规则并作为其单一事实源，没有 reference 子文档。输入框工具栏“调度模式”开关默认关闭，开启时把 orchestration 作为独立运行时上下文加入 user prompt 组装，关闭时不注入。0.5.97 把 user 的团队协作段改为：主会话只拆分、发消息、汇总与验收，发起 subagent 后立即结束本回合（结果由它完成时的新一轮带回），转向用 `send_message`，不用 `wait_agent`（该段后移入 orchestration.md）；发布到宿主并重启才生效。[装配](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
@@ -106,6 +106,8 @@ _Avoid_：魔法数字、硬编码阈值
 
 保持同一会话和活体 agent，经[压力监听与 controller 包装](../../../repos/dsh-toolkit/src/nano-flow/rotate.ts)自动轮转：订阅 `sessionProjections.onChanged` 的 `contextPressure`，挂载时扫描一次 live sessions，设置面板更新（订阅设置存储）时复查全部 live sessions；只处理主会话（非 subagent、delegationDepth 为 0）、实际组合预设为 `nano-flow`、有活体 agent 且能取到 `compaction.compactNow` 的会话，按 `projectedTokens ?? pressureTokens >= contextWindow * rotateAt` 判越线。agent 或预设暂不匹配不写锁存，后续高压事件可重试；缺压缩服务按高压期去重 warn 一次。越线确认目标后登记 pending 并按存活会话对象写入高水位锁存（WeakSet，不设淘汰容量），不强杀正在执行的工具或流式输出：若 `agent.status === "running"` 且宿主 `inbox.nextTurn` 为空，直接以 `mode: "steer"` 注入前置检查点（告知即将执行轮转，暂停进行中任务、更新 `spec.md` 与 note 后结束本轮），在下一 step 边界介入并等当前 turn 正常 `turn/end`（若 `steer` 落盘前原 turn 已结束则改等新 turn）；空闲、未暴露 `status` 或 `inbox.nextTurn` 已有预存消息时先等 `agent.whenIdle`（10 分钟超时）再以 `mode: "queue"` 注入检查点。检查点拒绝、异常结束（`aborted`/`error`/`blocked`）或超时只 warn、按 `rpcId` 清理 `inbox` 中未消费的残留检查点消息并中止本次轮转（不压缩、不误发后置恢复）；正常结束后等空闲调 `compactNow`（失败只 warn），再以 `mode: "queue"` 注入后置恢复（告知轮转已结束，读 `spec.md` 与 `notes_index.md`、执行 `nano_flow_check`，有未完成任务则继续执行），宿主 `accepted` 即收尾放行。后置恢复开头固定一行 `/kxh-flow`，宿主把该恢复消息记为 `source.kind === "user"`，恢复轮即按技能手势注入 kxh-flow 技能正文（[question 019](questions/019-轮转后输入里的skill手势还触发吗.md)）。登记起同会话新到的 queue 请求延后确认并保留各自 `AbortSignal`：入队前已中止直接拒绝，等待中取消移出 FIFO 并拒绝原 Promise 且不再投递；收尾用各调用者原 receiver 与原信号调用真实 `prompt` 准入并结算原 Promise（排在后置恢复之后）。steer 与其他会话不截。压缩后记录是否降压（`lowered`），收尾若未降压且仍高则保持锁存，已降压则清锁存，若放行期续跑已再次越线则立即补触发二次轮转。关闭开关中止后续注入并按序结算暂存请求。轮转不换会话，子 agent 与后台 job 原样存活。
 _Avoid_：建新会话、归档、删除会话日志、改 `session.v4.jsonl.zstd`
+
+subagent 与嵌套委派不走上述 PRE/POST 轮转：0.6.21 起由 [预设插件](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts) 的 `agent/pre-step` 监听器过滤 `origin === "subagent"` 或 `delegationDepth > 0`，从当前 preset generation 取 `compaction` 并调用原生 `compactIfNeeded` 压力压缩；覆盖 spawn、fork 与嵌套委派，主会话继续跳过。共享压缩服务的 `auto` 仍为 false，`thresholdRatio` 静态为 0.4，实际阈值同时受输出预留与 headroom 约束；不承诺动态跟随 rotateAt。
 
 **恢复只读**：
 用户说“恢复”“继续”且会话还没加载 Plan 时先调用 `nano_flow_bind` 绑定目标 Plan，再只读加载：读 `spec.md` 与 `notes_index.md`，报告进度与可推进队列；除 bind 的会话绑定外不写文件、不执行 note。恢复报告之后的第一条用户消息才放行。
