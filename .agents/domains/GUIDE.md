@@ -14,8 +14,8 @@
 - **DSH**（`dsh`）：`@kxh4892636/dsh-toolkit` 工具集与 DSH 版 Agent 预设（宿主侧完整形态）；手调 `pretty-doc` 产出飞书文档（[adr 017](dsh/adr/017-pretty-doc产出飞书文档并走svg画板.md)）；同域另有独立仓 `dsh-infinite-story`（长篇写作状态机插件，不属 toolkit）。词表见 [dsh/CONTEXT.md](dsh/CONTEXT.md)。
 - **nano-flow**：`nnf` CLI 只剩 `anki` / `self` / `fixture`；`workspace` 命令组与文档流程 skill 已于 2026-11-09 下线，流程改由 dsh 的 nano-flow 实现提供。词表见 [nano-flow/CONTEXT.md](nano-flow/CONTEXT.md)。
 - **common**：跨域共享约定（工作区形态、容器仓与子仓、受管 skill、执行模态、发布包依赖、Vite+ 工具链）。词表见 [common/CONTEXT.md](common/CONTEXT.md)。
-- **wiki**（`wiki`）：`repos/wiki` 是 Docusaurus 个人知识站，栏目 = `docs/` 一级编号目录，每级目录自带 `README.md` 落地页；知识笔记在 `020-计算机`，二级目录编号对齐 `090-归档`（[adr 008](wiki/adr/008-知识笔记目录对齐归档编号.md)），其中 `030-工程化` 与 `040-系统设计` 已平铺成一层（后者 45 篇，2026-11-24）；`020-八股文梳理` 只剩算法、非技术两个 tag 文件。**mindmap 插件已撤、改用 mermaid 主题**，`<Mindmap>` 只剩插件仓 0.1.0 与历史 note（[adr 007](wiki/adr/007-导图退出站点改用mermaid主题.md)）。知识笔记一篇一卡、牌组跟目录走，增删改名后照 [003](wiki/workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md) 对齐。词表见 [wiki/CONTEXT.md](wiki/CONTEXT.md)。
-- **etf**（`etf`）：`repos/etf` 是单应用行情产品（client / server / shared），看板 = 摘要 + K 线/虚拟均线 + 估值双面板（四格读数单选一格决定下方分位折线）；证券目录五个指数，目录顺序即列表顺序与默认标的；数据落本机 SQLite 的 `daily_bars` 与 `security_valuation`，按需刷新、历史缺段走 `sync:market` / `sync:valuation`，加证券走 [003](etf/workflows/003-新增证券接入/003-新增证券接入.md)；线上跑在 ali 的 `http://123.57.92.26/etf/`（子路径 + systemd + nginx，HTTP 裸 IP），部署、备份与回滚见 [004](etf/workflows/004-部署etf到服务器/004-部署etf到服务器.md)。词表见 [etf/CONTEXT.md](etf/CONTEXT.md)。
+- **wiki**（`wiki`）是 Docusaurus 个人知识站。新增知识笔记查 `repos/wiki/docs/020-知识`，选材与编号见 [learning 计划 003–004](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/spec.md)，一篇一卡与回读见 [005](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/005-自动制卡与回读.md)。[词表](wiki/CONTEXT.md)和[同步工作流](wiki/workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md)中的 `020-计算机` 指旧栏目，操作前核对目标目录和牌组。导图用 [Mermaid](wiki/adr/007-导图退出站点改用mermaid主题.md)。
+- **etf** 的行情看板包含摘要、K 线与最新一期均线、估值读数和分位折线。查[读数口径](etf/CONTEXT.md)、[新增证券](etf/workflows/003-新增证券接入/003-新增证券接入.md)或[部署、验收与回滚](etf/workflows/004-部署etf到服务器/004-部署etf到服务器.md)。
 - music / video 各自是产品域。全部入口见 [CONTEXT-MAP.md](CONTEXT-MAP.md)。
 
 ## 不可违反的约定
@@ -26,7 +26,7 @@
 - 每轮最多两次批量写（轮首记方向、轮末补进度与证据），每批之后跑一次 `nano_flow_check`；面板与索引一轮之内允许滞后。
 - 恢复已有 Plan 时先 `nano_flow_bind`，再只读汇报，等用户第一条后续消息放行；用户已在恢复消息里给出具体任务时直接执行该任务。
 - Plan 绑定只由 `nano_flow_bind` 与轮转过继写（[009](dsh/adr/009-Plan绑定只经bind工具.md)、[013](dsh/adr/013-轮转把Plan绑定过继给新会话.md)）；过继只按「目录存在」判断，Plan 迁 reference 后的空壳目录照样被继承（[014](dsh/questions/014-轮转为何绑定到已归档Plan.md)）。`GUIDE.md` 正文只由 dream 重写。
-- 上下文续接：DSH 侧在同会话内通过 `rotate.ts` 协调上下文重置（原历史新会话轮转已废弃）；每轮结束前仍需把检查点写回 spec 与 note。
+- 主会话在同一会话内轮转，每轮结束前将检查点写回 spec 与 note。子代理在步骤开始前按独立阈值压缩，设置生效时机见 [DSH 词表](dsh/CONTEXT.md)。
 - 领域文档的校验规则由 `repos/dsh-toolkit/src/nano-flow/documents/rules.ts` 与 `validate.ts` 执行（YAML 头 + 小写 `questions/` + 三位编号，上限数值以面板为准，见 [dsh 生效上限](dsh/CONTEXT.md)）。随包旧 skill 的布局（`story.md`、`QUESTIONS.md`、四位编号）不适用于本工作区。
 
 ## 记忆维护
@@ -40,11 +40,8 @@
 
 ## 热点入口
 
-- 最近迁到 `reference` 的 Plan：wiki [2026-12-15-计算机网络知识笔记补充与简化](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)（12 条 note 全 completed，2026-12-22 补充示例与图解）、dsh [2026-12-21-subagent支持轮转阈值压缩](dsh/plans/reference/2026-12-21-subagent支持轮转阈值压缩/spec.md)（2 条全 completed）、[2026-12-10-浏览器Figma-D2C技能](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md)。
-- 进行中（`active`）：dsh [2026-12-21-kaizen迭代个人指令与技能](dsh/plans/active/2026-12-21-kaizen迭代个人指令与技能/spec.md)（4 条 note 全 completed，等用户确认迁 `reference`）；其余域为空。
-- 本工作区形态的来源：[common 2026-11-14-拆分单仓为多仓库](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)（9 条 note 全 completed，拆出独立子仓并推到 public，容器仓改名 awesome）。
-- 更早的 `reference` Plan 按域目录查；已归档的例子：dsh [2026-11-13-nano-flow功能与链路梳理](dsh/plans/archived/2026-11-13-nano-flow功能与链路梳理/spec.md)（0.5.50 时的模块地图，结论已由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接；原 012 已被 020 取代）、etf [2026-11-16-证券估值看板](etf/plans/archived/2026-11-16-证券估值看板/spec.md)（结论收口在 [etf 002](etf/workflows/002-估值数据接入/002-估值数据接入.md) 与 [adr 006](etf/adr/006-估值曲线统一以成立以来分位为纵轴.md)、[009](etf/adr/009-估值指标单选用可点选读数面板.md)）、dsh [2026-12-07-dsh-toolkit代码清理](dsh/plans/archived/2026-12-07-dsh-toolkit代码清理/spec.md)（结论由 [adr 020](dsh/adr/020-源码与校验扁平化重写.md) 与 CONTEXT 承接）、wiki [2026-12-07-按常见问题更新知识笔记](wiki/plans/archived/2026-12-07-按常见问题更新知识笔记/spec.md)（现行形态见 [wiki/CONTEXT.md](wiki/CONTEXT.md)，同步口径见 [workflow 003](wiki/workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md)）。
-- 更早的 dsh Plan：[2026-11-09-nano-flow优化迭代](dsh/plans/reference/2026-11-09-nano-flow优化迭代/spec.md)（16 条，收口在 [源码按能力分层](dsh/adr/012-源码按能力分层.md)）。
+- `active` 计划的进度以各自的追踪表为准，迁入 `reference` 需用户确认。DSH 有 [kaizen 个人指令与技能](dsh/plans/active/2026-12-21-kaizen迭代个人指令与技能/spec.md)、[子代理压缩、并行调度与面板标题](dsh/plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/spec.md)、[learning 与知识笔记](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/spec.md)。ETF 有 [K 线最新均线读数](etf/plans/active/2026-12-22-K线看板展示最新均线值/spec.md)。
+- `reference` 中可查 [Wiki 网络笔记与图解](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)、[浏览器 Figma D2C](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md) 和 [拆分独立仓](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)。
 - 源码：dsh 侧 `repos/dsh-toolkit/src/` 按宿主面分 `host` / `client` / `nested-skill` / `shared`，`nano-flow/` 内按能力分 `documents` / `dream` / `planning` / `prompts` / `skills`（1.0.0 重写后的布局，[020](dsh/adr/020-源码与校验扁平化重写.md)）；预设挂 `tool-registry-ptc`（[011](dsh/adr/011-预设挂PTC执行器.md)）。
 - 交付工作流：[dsh 001 发布并真机验收](dsh/workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md)（含 nano-flow 侧走查清单）、[etf 002 估值数据接入](etf/workflows/002-估值数据接入/002-估值数据接入.md)、[music 001 部署曲库与站点](music/workflows/001-部署曲库与站点到服务器/001-部署曲库与站点到服务器.md)、[common 001 Vite+ 大版本升级](common/workflows/001-vite-plus大版本升级/001-vite-plus大版本升级.md)、[common 002 拆分单仓为多个独立仓](common/workflows/002-拆分单仓为多个独立仓/002-拆分单仓为多个独立仓.md)。
 - 常见坑：各域问题索引——[dsh](dsh/questions/index.md)（恢复只读、预设缺工具、悬浮提示锚点、Windows 假红）、[etf](etf/questions/index.md)（上游 `count` 截断、Windows 监听临时目录、E2E 连带假红）、[wiki](wiki/questions/index.md)（MDX 吃 `doc:` 后缀、本地只监听 `::1`、导图样式副本）、[common](common/questions/index.md)（私有仓制品装不上、bsk 操作 GitHub、发布包依赖、覆盖率门槛、没有 `bash` 怎么切片轨迹）、[music](music/questions/index.md)（音频 e2e 墙钟、zustand 持久化断言）、[nano-flow](nano-flow/questions/index.md)（受管 skill 不更新、`nnf` 找不到）。
