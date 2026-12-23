@@ -21,6 +21,6 @@
 | [015-轮转不扣用户promptRPC](015-轮转不扣用户promptRPC.md) | 轮转命中后立即回 accepted，四步在后台跑，避免客户端断连丢消息与输入框残留。 | — |
 | [016-note状态推进以提示词为主](016-note状态推进以提示词为主.md) | 开工即 in_progress 靠固定提示词落地；check 只对 active+pending 且有未提交改动的 note 报警，不改状态、不派生。 | accepted |
 | [017-pretty-doc产出飞书文档并走svg画板](017-pretty-doc产出飞书文档并走svg画板.md) | 手调 pretty-doc 只产出飞书文档：DocxXML 承载版式，画板用 diagram-design 模板出 SVG、皮肤按元素属性写；配色走 Lark 色板。 | accepted |
-| [018-cheatsheet用html分栏经chrome出png](018-cheatsheet用html分栏经chrome出png.md) | cheatsheet 用 Markdown 作源、HTML/CSS 分栏、Chrome headless 截 300dpi PNG；随包 marked 解析富文本与 mermaid，固定 4 栏。 | accepted |
+| [018-cheatsheet用html分栏经chrome出png](018-cheatsheet用html分栏经chrome出png.md) | 历史方案。learning 已移除用 HTML 分栏和 Chrome 截图生成 PNG 速查卡的路由。 | deprecated |
 | [019-Plan-note超限先保鲜](019-Plan-note超限先保鲜.md) | 单个 active Plan 的 note 默认上限 89，超过时 check 报错并要求先合并或删除 note。 | accepted |
 | [020-源码与校验扁平化重写](020-源码与校验扁平化重写.md) | dsh-toolkit 1.0.0 起源码按宿主面加能力扁平分层，校验与轨迹扫描改为进程内 TS，撤销六目录能力分层与独立 .mjs 脚本。 | accepted |

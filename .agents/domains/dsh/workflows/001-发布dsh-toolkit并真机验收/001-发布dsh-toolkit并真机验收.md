@@ -52,6 +52,11 @@ bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘�
 
 Nano Flow重点：create/check/bind/dream 四工具仍以PTC呈现；check 一次调用即修复并重建索引（没有 apply 开关）；技能目录有 writing-for-agents/compress-notes，没有 to-skill/AP/AD；dream 用 scan/mark 的 v2 游标（`$DSH_HOME/toolkit/nano-flow-dream.json`）；绑定表是 `nano-flow-plan-bindings.json`，轨迹是 Plan 目录下的 `log.jsonl`。验证使用隔离fixture，不能为验收自动迁移历史Plan或消费真实轨迹。
 
+按改动范围核对运行态。
+
+- 随包手调技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、`modelInvocable=false`、入口路径与技能文件哈希。注册通过后另记是否实测模型生成（002-试写验收与本地安装）。
+- 子代理压缩阈值在预设注册时读取。若设置文件晚于进程启动，面板、GET 与磁盘三方一致仍无法证明该进程采用了新值。记录保存和重启顺序，区分设置回读、注册参数和实际触发（004-面板配置子代理压缩阈值）。
+
 完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 
 ## 相关

@@ -1,10 +1,12 @@
 ---
 name: "018-cheatsheet用html分栏经chrome出png"
-description: "cheatsheet 用 Markdown 作源、HTML/CSS 分栏、Chrome headless 截 300dpi PNG；随包 marked 解析富文本与 mermaid，固定 4 栏。"
-status: accepted
+description: "历史方案。learning 已移除用 HTML 分栏和 Chrome 截图生成 PNG 速查卡的路由。"
+status: deprecated
 ---
 
 # 018-cheatsheet 用 HTML 分栏经 Chrome 出 PNG
+
+> 纠正（2026-12-23，001-重写知识笔记生成规则与示例、002-试写验收与本地安装，toolkit `65ccb41`）：learning 已移除速查卡路由和渲染资源。以下仅记录原设计。
 
 ## 背景
 
@@ -43,5 +45,5 @@ status: accepted
 
 ## 相关
 
-- [../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/NOTE.md](../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/NOTE.md) — 速查卡正文所在（NOTE.md「速查卡」一节）
+- [learning 手调入口](../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 核对现行的知识笔记与制卡路由。
 - [017-pretty-doc产出飞书文档并走svg画板](017-pretty-doc产出飞书文档并走svg画板.md) — 另一条产出链，对比见决策
