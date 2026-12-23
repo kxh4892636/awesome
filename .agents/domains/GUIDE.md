@@ -1,47 +1,15 @@
 # GUIDE
 
-`awesome` 工作区的会话启动快照（本地目录仍叫 `kxh-kit`）。这里只放索引与指针：结论在下列文档里，需要细节就点进去，不要在这里复述。
+- **跨仓交付要能独立安装。** 容器仓看不到子仓改动，进各自仓库核对差异。同级路径只供本地联调。正式依赖用提供方仓内带版本号的 `.tgz` 包和公共 raw 地址。在干净的隔离环境中只检出消费方，确认能匿名取得指定版本、安装并构建。分发受限时，先查共享域的依赖约定。
 
-## 工作区形态
+- **迁移前先分清原件和可重建的副本。** 本机私有文件可能从未入库，批量操作也可能改到子项或用户历史。涉及级联或覆盖时，先查该域的影响范围和保留规则。按稳定标识比对操作前后，既核对目标，也核对需保留的内容和状态。私有文件搬迁后还要确认仍被忽略。
 
-- 容器仓 `kxh4892636/awesome` 只做工作区与仓库管理：根上只有 `.agents/`、`scripts/`、`workspace.yaml`、说明文件与运行目录，**没有 `package.json` / 锁文件 / `node_modules`**（[common ADR 002](common/adr/002-容器仓只做工作区管理.md)）。
-- 八个包各是一个独立仓，平铺在 `repos/<名>`，各自带 `.git`、`pnpm-lock.yaml` 与工具链；清单是根 `workspace.yaml`（name / url / branch / path）。改代码要进对应子仓，容器仓 `git status` 看不到子仓改动。
-- 跨仓依赖只走「仓内 `release/*.tgz` + public raw URL」：不发 npm、不用 Release 资产、不用 git 源码（[common ADR 003](common/adr/003-跨仓制品走仓内tgz与raw链接.md)）。
-- 只存在于磁盘的私有内容（如 `repos/wiki/docs/010-记录`）不进任何 git；搬目录必须整目录搬移，验收与踩坑见 [common 002 工作流](common/workflows/002-拆分单仓为多个独立仓/002-拆分单仓为多个独立仓.md)。
+- **旧记录与现场冲突时，分开查意图和现状。** 从当前任务和领域决策确认应当做什么，到目标环境查实际使用的配置与数据。新旧目录或同名对象并存时，按标识和引用确认目标，避免把历史清单套到当前对象上。
 
-## 领域
+- **比较读数前先查统计口径。** 到所属域核对统计对象、时间范围和缺失值规则。最新日期相同，历史覆盖仍可能不同，要查是否被截断，比较起止点和条数。需要复现过去的判断时，先确认历史值是否随新数据重算。会重算就用当时的快照。
 
-- **DSH**（`dsh`）：`@kxh4892636/dsh-toolkit` 工具集与 DSH 版 Agent 预设（宿主侧完整形态）；手调 `pretty-doc` 产出飞书文档（[adr 017](dsh/adr/017-pretty-doc产出飞书文档并走svg画板.md)）；同域另有独立仓 `dsh-infinite-story`（长篇写作状态机插件，不属 toolkit）。词表见 [dsh/CONTEXT.md](dsh/CONTEXT.md)。
-- **nano-flow**：`nnf` CLI 只剩 `anki` / `self` / `fixture`；`workspace` 命令组与文档流程 skill 已于 2026-11-09 下线，流程改由 dsh 的 nano-flow 实现提供。词表见 [nano-flow/CONTEXT.md](nano-flow/CONTEXT.md)。
-- **common**：跨域共享约定（工作区形态、容器仓与子仓、受管 skill、执行模态、发布包依赖、Vite+ 工具链）。词表见 [common/CONTEXT.md](common/CONTEXT.md)。
-- **wiki**（`wiki`）是 Docusaurus 个人知识站。新增知识笔记查 `repos/wiki/docs/020-知识`，选材与编号见 [learning 计划 003–004](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/spec.md)，一篇一卡与回读见 [005](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/005-自动制卡与回读.md)。[词表](wiki/CONTEXT.md)和[同步工作流](wiki/workflows/003-同步知识笔记的Anki卡片/003-同步知识笔记的Anki卡片.md)中的 `020-计算机` 指旧栏目，操作前核对目标目录和牌组。导图用 [Mermaid](wiki/adr/007-导图退出站点改用mermaid主题.md)。
-- **etf** 的行情看板包含摘要、K 线与最新一期均线、估值读数和分位折线。查[读数口径](etf/CONTEXT.md)、[新增证券](etf/workflows/003-新增证券接入/003-新增证券接入.md)或[部署、验收与回滚](etf/workflows/004-部署etf到服务器/004-部署etf到服务器.md)。
-- music / video 各自是产品域。全部入口见 [CONTEXT-MAP.md](CONTEXT-MAP.md)。
+- **按用户实际使用的入口验收。** 写入后从目标系统回读，交付功能时从实际入口验证行为。安装成功后进程仍可能使用旧版本。遇到缓存或延迟生效，查该域的加载时机和验证方法。只能验证到中间步骤时，说明已证实的结果和仍待验证的行为。
 
-## 不可违反的约定
+- **多处接连失败时，先排查共同依赖。** 若用例共用服务、时钟或状态，单独复现最早的异常，检查它是否改变了后续用例的运行条件。涉及平台事件时，查领域文档确认真实触发条件，只模拟需要控制的输入。恢复依赖后重跑整组，再分别排查仍然失败的用例。
 
-- 生成物只由 `nano_flow_check` 写：`CONTEXT-MAP.md`、各 `index.md`、`notes_index.md`、spec 的 `## 追踪 Note`。它还就地修「由既有事实唯一确定」的问题并报「已自动修复 N 项」，再跑一次为 0 才收敛（[dsh 文档校验](dsh/CONTEXT.md)）。
-- Plan 是唯一权威状态；note 四态 `pending / in_progress / blocked / completed`，`blocked` 必带 `reason` 写清在等什么（[006](dsh/adr/006-note阻塞态以reason表达.md)）；开工即 `in_progress`，check 只对 `active` 下 `pending` 且有未提交改动告警（[016](dsh/adr/016-note状态推进以提示词为主.md)）。
-- 一条 note = 一个可独立验收的交付单元，同单元返工并入、不新开（[010](dsh/adr/010-note按交付单元划分.md)）。
-- 每轮最多两次批量写（轮首记方向、轮末补进度与证据），每批之后跑一次 `nano_flow_check`；面板与索引一轮之内允许滞后。
-- 恢复已有 Plan 时先 `nano_flow_bind`，再只读汇报，等用户第一条后续消息放行；用户已在恢复消息里给出具体任务时直接执行该任务。
-- Plan 绑定只由 `nano_flow_bind` 与轮转过继写（[009](dsh/adr/009-Plan绑定只经bind工具.md)、[013](dsh/adr/013-轮转把Plan绑定过继给新会话.md)）；过继只按「目录存在」判断，Plan 迁 reference 后的空壳目录照样被继承（[014](dsh/questions/014-轮转为何绑定到已归档Plan.md)）。`GUIDE.md` 正文只由 dream 重写。
-- 主会话在同一会话内轮转，每轮结束前将检查点写回 spec 与 note。子代理在步骤开始前按独立阈值压缩，设置生效时机见 [DSH 词表](dsh/CONTEXT.md)。
-- 领域文档的校验规则由 `repos/dsh-toolkit/src/nano-flow/documents/rules.ts` 与 `validate.ts` 执行（YAML 头 + 小写 `questions/` + 三位编号，上限数值以面板为准，见 [dsh 生效上限](dsh/CONTEXT.md)）。随包旧 skill 的布局（`story.md`、`QUESTIONS.md`、四位编号）不适用于本工作区。
-
-## 记忆维护
-
-- 触发：DSH 每日 09:00 定时投递 `/dream …`；消息源不是 user、手势不注入，靠模型按路径读 `repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/SKILL.md`（注册名 `dream`）（[dsh 017](dsh/questions/017-定时投递的dream取不到技能.md)、[dsh 007](dsh/adr/007-dream由宿主定时任务投递新会话.md)）。人工 `/dream` 最稳。
-- 游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`，只在 commit 成功后推进；PTC 会话里 `run_code` 的 `process.env` 为空，不传 `statePath` 就报「找不到游标路径」（[dsh 011](dsh/questions/011-dream找不到游标路径.md)）。游标按「Plan 路径 + 会话」记 `lastTurn`，Plan 迁 `reference` / `archived` 后旧条目不再命中，scan 会把该 Plan 整批 turn 重报——比对旧 turn 上界确认无增量，再按当前路径 mark 收口。
-- 五个 pass：纠错 → 提炼 → 建链 → 晋升 → 剪枝；只写本轮范围内的域与 `common`（新证据域 + 落后域），其他域只读；收尾跑 `nano_flow_check` 并 `git commit`（`docs(dream): …`），工作区不干净就拒绝。
-- 同步领域 skill：`.agents/domains/` 每个业务域一个 `.agents/skills/domain-{domain}/SKILL.md`，缺则建、与域文档漂移则改、域删则删。
-- 分层：L0 `<plan>/log.jsonl` 轨迹、L1 note、L2 领域文档 + `## 相关`、L3 本文件。读轨迹用 pwsh + `python3` 切片，别用 `read`（撞 50 KB 上限，[common 008](common/questions/008-本机没有bash怎么切片轨迹.md)）；`log.jsonl` 已是 v2，`turn` 是整数游标，旧 v1 记录被 scan 跳过（[dsh 012](dsh/questions/012-dream扫描提示跳过的记录.md)）。
-- 篇幅上限以面板设置为准（toolkit「Nano Flow 设置」，`nano_flow_check` 按它校验）；数值不在本文件抄第二份，默认值与复位入口见 [dsh 生效上限](dsh/CONTEXT.md)。
-
-## 热点入口
-
-- `active` 计划的进度以各自的追踪表为准，迁入 `reference` 需用户确认。DSH 有 [kaizen 个人指令与技能](dsh/plans/active/2026-12-21-kaizen迭代个人指令与技能/spec.md)、[子代理压缩、并行调度与面板标题](dsh/plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/spec.md)、[learning 与知识笔记](dsh/plans/active/2026-12-23-以判断力为核心重写learning技能/spec.md)。ETF 有 [K 线最新均线读数](etf/plans/active/2026-12-22-K线看板展示最新均线值/spec.md)。
-- `reference` 中可查 [Wiki 网络笔记与图解](wiki/plans/reference/2026-12-15-计算机网络知识笔记补充与简化/spec.md)、[浏览器 Figma D2C](dsh/plans/reference/2026-12-10-浏览器Figma-D2C技能/spec.md) 和 [拆分独立仓](common/plans/reference/2026-11-14-拆分单仓为多仓库/spec.md)。
-- 源码：dsh 侧 `repos/dsh-toolkit/src/` 按宿主面分 `host` / `client` / `nested-skill` / `shared`，`nano-flow/` 内按能力分 `documents` / `dream` / `planning` / `prompts` / `skills`（1.0.0 重写后的布局，[020](dsh/adr/020-源码与校验扁平化重写.md)）；预设挂 `tool-registry-ptc`（[011](dsh/adr/011-预设挂PTC执行器.md)）。
-- 交付工作流：[dsh 001 发布并真机验收](dsh/workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md)（含 nano-flow 侧走查清单）、[etf 002 估值数据接入](etf/workflows/002-估值数据接入/002-估值数据接入.md)、[music 001 部署曲库与站点](music/workflows/001-部署曲库与站点到服务器/001-部署曲库与站点到服务器.md)、[common 001 Vite+ 大版本升级](common/workflows/001-vite-plus大版本升级/001-vite-plus大版本升级.md)、[common 002 拆分单仓为多个独立仓](common/workflows/002-拆分单仓为多个独立仓/002-拆分单仓为多个独立仓.md)。
-- 常见坑：各域问题索引——[dsh](dsh/questions/index.md)（恢复只读、预设缺工具、悬浮提示锚点、Windows 假红）、[etf](etf/questions/index.md)（上游 `count` 截断、Windows 监听临时目录、E2E 连带假红）、[wiki](wiki/questions/index.md)（MDX 吃 `doc:` 后缀、本地只监听 `::1`、导图样式副本）、[common](common/questions/index.md)（私有仓制品装不上、bsk 操作 GitHub、发布包依赖、覆盖率门槛、没有 `bash` 怎么切片轨迹）、[music](music/questions/index.md)（音频 e2e 墙钟、zustand 持久化断言）、[nano-flow](nano-flow/questions/index.md)（受管 skill 不更新、`nnf` 找不到）。
+- **同类错误反复出现时，判断能否自动拦截。** 输入足以判定对错时，用真实反例验证检查会拦截、正常样本能通过，再删掉重复提醒。若还要判断用户意图或业务取舍，查领域决策，把条件和例外写在做选择的地方，自动检查只提示疑点。
