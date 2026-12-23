@@ -56,14 +56,16 @@ _Avoid_：dsh-toolkit 的一个工具、story 插件
 
 **nano-flow 预设**：
 
-本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（[ADR 011](adr/011-预设挂PTC执行器.md)），文件工具含 `apply_patch`（0.6.1 起）。1.0.0 起源码按 KISS 重写为 30 个文件 / 4.3k 行，`src/nano-flow/` 只留 `documents/`、`dream/`、`planning/`、`prompts/`、`skills/` 五个能力目录加根层单文件，校验与扫描改为进程内 TS（[ADR 020](adr/020-源码与校验扁平化重写.md)）。0.6.0 随宿主 DSH 0.3.0-rc.1 迁移，版本号从 1.0.5 折回 0.6.x，别按 semver 推断新旧。0.5.x 版本账：0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。0.5.94 删除 backup-plan（Plan 归档不再由它推进），原样导入设计技能 hallmark：固定 Nutlope/hallmark 提交 04977e1（MIT），只去掉 5 个只认 `node --test` 的用例，夹具留给 refcheck；该目录不按本仓 lint/fmt 规则改写，包体因此从 0.93 MB 涨到 6.1 MB（主题预览图占 5.5 MB）。0.5.95 曾加手调技能 code-implement（正文固定一句「遵循 code-spec 与 ponytail 实现，再调 ponytail-review 复查修复后 commit」，只可人工点名），1.0.4 起由手调技能 [kxh-flow](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-flow/SKILL.md) 取代，剧本分在 `playbooks/`。0.5.96 统一 workflow 目录口径：入口 `<名>/<名>.md` 之外可放 `reference/`、`scripts/` 与静态文件，提示词与超限提示都指向下沉细节，dream 每次先加载 `writing-for-agents`。0.5.99 新增手调技能 [show-me](../../../repos/dsh-toolkit/src/nano-flow/skills/show-me/SKILL.md)（原样导入 humanlayer/skills 提交 4d69d20，MIT），并把 ponytail / ponytail-audit / ponytail-review 同步到上游 ebd8654（三目录补 SOURCE.md 与 LICENSE，正文逐字，只去掉宿主不识别的 `argument-hint` 与 `license`，audit 另保留 `disable-model-invocation` 手动调用开关）。0.5.100 原样导入上游 `cathrynlavery/diagram-design`（`bba73a8`，MIT，带 `LICENSE` / `THIRD_PARTY_LICENSES.md` / `SOURCE.md`）为随包 skill，`pretty-doc` 改为复制它的模板出图，并撤掉 `scripts/larkify_svg.py` 与 `assets/lark-palette.json`（随包 skill 13 个）；0.5.101 给 dream 加 `domain-*` 领域 skill 同步；0.5.102 GUIDE 出厂上限降到 21 KB；0.5.103 重排 system / user 提示词，`## 运行时规则` 改为只在推进 Plan/note 或改领域文档时执行。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。手调 pretty-doc 的飞书文档链路见 ADR 017。
+本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（[ADR 011](adr/011-预设挂PTC执行器.md)），文件工具含 `apply_patch`（0.6.1 起）。1.0.0 起源码按 KISS 重写为 30 个文件 / 4.3k 行，`src/nano-flow/` 只留 `documents/`、`dream/`、`planning/`、`prompts/`、`skills/` 五个能力目录加根层单文件，校验与扫描改为进程内 TS（[ADR 020](adr/020-源码与校验扁平化重写.md)）。0.6.0 随宿主 DSH 0.3.0-rc.1 迁移，版本号从 1.0.5 折回 0.6.x，别按 semver 推断新旧。0.5.x 版本账：0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。0.5.94 删除 backup-plan（Plan 归档不再由它推进），原样导入设计技能 hallmark：固定 Nutlope/hallmark 提交 04977e1（MIT），只去掉 5 个只认 `node --test` 的用例，夹具留给 refcheck；该目录不按本仓 lint/fmt 规则改写，包体因此从 0.93 MB 涨到 6.1 MB（主题预览图占 5.5 MB）。0.5.95 曾加手调技能 code-implement（正文固定一句「遵循 code-spec 与 ponytail 实现，再调 ponytail-review 复查修复后 commit」，只可人工点名），1.0.4 起由随包技能 [kxh-flow](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-flow/SKILL.md) 取代，剧本分在 `playbooks/`。0.5.96 统一 workflow 目录口径：入口 `<名>/<名>.md` 之外可放 `reference/`、`scripts/` 与静态文件，提示词与超限提示都指向下沉细节，dream 每次先加载 `writing-for-agents`。0.5.99 新增手调技能 [show-me](../../../repos/dsh-toolkit/src/nano-flow/skills/show-me/SKILL.md)（原样导入 humanlayer/skills 提交 4d69d20，MIT），并把 ponytail / ponytail-audit / ponytail-review 同步到上游 ebd8654（三目录补 SOURCE.md 与 LICENSE，正文逐字，只去掉宿主不识别的 `argument-hint` 与 `license`，audit 另保留 `disable-model-invocation` 手动调用开关）。0.5.100 原样导入上游 `cathrynlavery/diagram-design`（`bba73a8`，MIT，带 `LICENSE` / `THIRD_PARTY_LICENSES.md` / `SOURCE.md`）为随包 skill，`pretty-doc` 改为复制它的模板出图，并撤掉 `scripts/larkify_svg.py` 与 `assets/lark-palette.json`（随包 skill 13 个）；0.5.101 给 dream 加 `domain-*` 领域 skill 同步；0.5.102 GUIDE 出厂上限降到 21 KB；0.5.103 重排 system / user 提示词，`## 运行时规则` 改为只在推进 Plan/note 或改领域文档时执行。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 的飞书文档链路见 ADR 017。
 _Avoid_：流程开关、nano-flow 命令行
 
 > 纠正（2026-12-22，wiki 011-更新 learning 笔记示例图解规范并本地安装）：版本按仓内与目标 profile 的 `package.json` 分别核实。`code-implement` 的替代技能名为 `kxh-flow`。
 
+随包技能 `code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 均支持用户手动调用和模型按需调用。加载技能不扩大任务授权范围。
+
 **learning**：
 
-DSH toolkit 随包手调技能 `kxh-learning`，注册名 `learning`。Markdown 知识笔记读 `NOTE.md`，制卡读 `ANKI.md`，两者都要时先写笔记再制卡。站点目录、短链和牌组映射归 wiki。
+DSH toolkit 随包技能 `kxh-learning`，注册名 `learning`。Markdown 知识笔记读 `NOTE.md`，制卡读 `ANKI.md`，两者都要时先写笔记再制卡。站点目录、短链和牌组映射归 wiki。
 
 - 内容验收先分清综述和定向问题。综述保留核心分支，机制写到足以解释代价和适用条件。用相邻场景、条件变化和一条易误信的 AI 建议自测判断依据。
 - 在技能目录运行 `python3 scripts/note-metrics.py <文件或目录> --check`。逐篇检查整份 Markdown ≤ 377 行和七项分布上限，按未取整值判定。该行数只约束知识笔记。Plan 的 note 数量与字节上限见「生效上限」。
@@ -147,15 +149,15 @@ _Avoid_：会话转录、原始事件日志、audit log
 
 **记忆分层**：
 
-L0 是本机轨迹及原事件指针，L1 是 spec/note 工作结论，L2 是领域知识与相关互链，L3 是 GUIDE 启动指针。工作状态不从摘要或游标派生；dream 只写 L2/L3（归档时 `git mv` Plan 目录并修正指向它的链接），Plan 正文与原始轨迹不改写。GUIDE 正文只由 dream 维护；索引与面板是 check / 客户端的派生视图。
+L0 是本机轨迹及原事件指针，L1 是 spec/note 工作结论，L2 是领域知识与相关互链，L3 是会话启动时注入的 GUIDE，从不同领域的实践中提炼可复用的判断原则，说明适用条件、选择依据和何时查阅 L2。工作状态不从摘要或游标派生；dream 只写 L2/L3（归档时 `git mv` Plan 目录并修正指向它的链接），Plan 正文与原始轨迹不改写。GUIDE 正文只由 dream 维护；索引与面板是 check / 客户端的派生视图。
 _Avoid_：记忆库、知识图谱、第五层
 
 **dream**：
 
-[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/SKILL.md)一次运行 = 一次维护循环：`nano_flow_dream` scan 取新证据 / 存量 Plan / 领域文档盘点，定范围，按五个 pass（纠错、提炼、建链、晋升、剪枝）维护，归档无用的 reference Plan，跑 `nano_flow_check`，一次 `git commit`（`docs(dream): …`），成功后 mark 推进游标。无增量轮次做复核 pass，不为跑 pass 制造改动。只写领域文档、GUIDE 与 `.agents/skills/domain-*`（与业务域目录一一对应：缺则建、与域文档漂移则改、域删则删）；spec/note/生成物只读；`reference` 三条同时成立才迁 `archived`（单次最多 3 个），`active` 迁 `reference` 等用户确认。
+[技能入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/SKILL.md)的常规维护流程先用 `nano_flow_dream` scan 取新证据 / 存量 Plan / 领域文档盘点，定范围，按五个 pass（纠错、提炼、建链、晋升、剪枝）维护，归档无用的 reference Plan，跑 `nano_flow_check`，一次 `git commit`（`docs(dream): …`），成功后 mark 推进游标。无增量轮次做复核 pass，不为跑 pass 制造改动。只写领域文档、GUIDE 与 `.agents/skills/domain-*`（与业务域目录一一对应：缺则建、与域文档漂移则改、域删则删）；spec/note/生成物只读；`reference` 三条同时成立才迁 `archived`（单次最多 3 个），`active` 迁 `reference` 等用户确认。
 _Avoid_：自动复盘、kaizen、离线批处理
 
-> 纠正（2026-11-19，[001-新增backup-plan手工技能](plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)、[004-单测与发布验收](plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md)）：原写「只能人工或定时任务点名调用」——定时那条不成立。投递消息 `source.kind` 是 `schedule`，技能手势扫描只认 `user`，`skill` 工具又拒 `disable-model-invocation`，所以定时轮取不到技能，只有人工 `/dream` 生效（[question 017](questions/017-定时投递的dream取不到技能.md)）。2026-12-03 复核：随包 SKILL.md 仍带 `disable-model-invocation: true`，dsh-toolkit 历史里没有去掉它的提交，定时轮仍只能按路径读文件、不在技能目录里。
+> 用户可手动输入 `/dream`。定时消息（`source.kind === "schedule"`）不触发用户手势，模型可按注册名 `dream` 加载技能。执行记忆维护仍需用户或定时任务授权。旧版禁用模型调用时的限制见 [question 017](questions/017-定时投递的dream取不到技能.md)。
 
 **dream 游标**：
 
@@ -176,7 +178,7 @@ _Avoid_：skills 根、扫描目录
 
 ## 相关
 
-- [learning 手调入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 查笔记与制卡的规则分工。
+- [learning 入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 查笔记与制卡的规则分工。
 - [018-cheatsheet用html分栏经chrome出png](adr/018-cheatsheet用html分栏经chrome出png.md) — 查询已移除的速查卡方案。
 - [017-pretty-doc产出飞书文档并走svg画板](adr/017-pretty-doc产出飞书文档并走svg画板.md) — 飞书文档仍由独立技能产出。
 - [005-Note面板显示绑定Plan标题](plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/005-Note面板显示绑定Plan标题.md) — 核对标题来源、回退、收展与 ETag 验收。
