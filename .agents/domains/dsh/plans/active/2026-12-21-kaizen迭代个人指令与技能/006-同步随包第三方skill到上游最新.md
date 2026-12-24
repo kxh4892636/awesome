@@ -20,3 +20,8 @@ next_step: "完成"
 - `diff -r` 与上游目标提交一致（仅 SOURCE.md 及根许可文件除外）。
 - `pnpm check`、`pnpm test`（17 文件 200 用例）、`pnpm build` 全绿。
 - dsh-toolkit 提交 `ac9f11f chore(skills): sync diagram-design and ponytail-review to upstream`；未 push。
+## 发布与安装
+
+- 版本 0.6.28 → 0.6.29，提交 `707254d chore(release): 0.6.29`，已 push 到 `origin/main`。
+- tgz：`.temp/release-0.6.29/kxh4892636-dsh-toolkit-0.6.29.tgz`，sha256 `7fb74427…aacc1`。
+- 已安装到 web profile，安装版本 0.6.29，dist 与安装副本一致；当前 `dsh web` 进程启动于安装前，需重启后生效。
