@@ -19,10 +19,16 @@ next_step: ''
 ## 验收证据
 
 - 聚焦测试：4 个相关测试文件 39 项通过。
-- 全量 `pnpm test`：18 个测试文件、211 项通过（最终收尾复跑）。
+- 本次门禁 `pnpm test`：18 个测试文件、211 项通过；`pnpm run build`、`pnpm run check` 成功。
 - `pnpm run check`：89 个文件格式通过、55 个文件无 warning/lint/type error。
-- `pnpm run build`：生成 `dist/client.js`、`dist/index.mjs`、`dist/index.d.mts`，退出码 0。
 - `git diff --check`：退出码 0。
+
+## 本地安装核对
+
+- 安装包：`/data00/home/kongxiaohan.xiaoyu/projects/awesome/.temp/release-0.6.29-397ce63/kxh4892636-dsh-toolkit-0.6.29.tgz`，sha256 `2c2c5aa3e1363703f87216db1d0e1c0b978f95300e35d3c2ab12750def98c7da`。
+- 已通过 `dsh plugin --profile web add` 安装到 `/data00/home/kongxiaohan.xiaoyu/.dsh/profiles/web/node_modules/@kxh4892636/dsh-toolkit`，版本 0.6.29；安装产物 598/598 文件与包内逐项 hash 一致。
+- 安装产物中调度默认 `true` 已核对进入。
+- 未重启宿主，需重启后才运行新代码；未做真实界面运行态验收。
 
 ## 审查修复项
 
@@ -30,4 +36,4 @@ next_step: ''
 
 ## 残余验收边界
 
-- 未在已运行宿主进程重启后做真实界面验收（未发布、未安装到真实 profile），仅以单测、check 与构建验证。
+- 未重启宿主、未做真实界面运行态验收；GUI 尚未验证生效。
