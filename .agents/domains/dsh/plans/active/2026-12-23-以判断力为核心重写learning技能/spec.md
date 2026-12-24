@@ -1,6 +1,6 @@
 ---
 name: "以判断力为核心重写learning技能"
-description: "以 reframe 判断力重写 learning 笔记规则并本地安装核对；实机以新版生成 wiki 020-知识 核心知识笔记并完成全站构建终验与 Anki 制卡回读。001–005 均已完成，含编号返工，Plan 保持 active。"
+description: "以 reframe 判断力重写 learning 笔记规则并本地安装核对；实机以新版生成 wiki 020-知识 核心知识笔记并完成全站构建终验与 Anki 制卡回读。001–008 已完成，Plan 保留在 active。"
 status: completed
 ---
 
@@ -24,6 +24,10 @@ status: completed
 - `090-归档` 与 `020-计算机` 原样保留、不改写；`docs/020-八股文梳理` 三文件的删除是用户改动，不碰。lead 已新增根 `_category_.json` 与 `docs/README.md` 一行修复，当时未提交、未发布。
 
 ## 交付单元
+
+006、007 已完成。`020-知识` 的 713 篇笔记分属 8 个分类、26 个领域。`090-归档/020-计算机` 已改名为 `020-计算机知识笔记`，14 组 ID 冲突消除。类型检查、构建和独立审查通过，生成 4496 个 HTML 文件，无新增警告。
+
+008 已按用户确认的 A 方案完成本机迁移。预览后用户自行删除旧 `020-计算机` 的 126 张卡并明确确认，未恢复。迁移前后均为 713 张卡，全部牌组从 29 个变为 37 个。知识根组下有 8 个分类和 26 个叶组。逐卡核对通过，原 26 个空叶组已清理。本次未云同步、提交、推送或部署。
 
 - [001-重写知识笔记生成规则与示例](001-重写知识笔记生成规则与示例.md)：**completed**。重写规则示例，扩展逐篇硬限制校验与回归。
 - [002-试写验收与本地安装](002-试写验收与本地安装.md)：**completed**。试写验收、本地安装与重启后运行时注册核对。
@@ -70,6 +74,10 @@ status: completed
 - **写入后逐项回读**：`final-verification/post-apply-readback.json`（04:12:49 +08）`verdict=PASS`。Anki 总牌组 **43**（新增根 `kxh::020-知识` + 26 个叶子，共 27；`addedDecksExactlyExpected=true`、`removedDecks=[]`、`oldDecksAllPreserved=true`）；总笔记 **839** / 总卡 **839** = 旧 126 + 新 713；unique UUID 839、UUID 与正面重复组均 0；`notes.verifiedNewNotes=713`、`anomalies=[]`、`allNewHaveOneCard=true`、旧笔记仍在且精确 126；每篇正反面字段、牌组、模型、noteId/cardId 一一核对。
 - **旧进度不变**：`learning-state-before.json` 与 `learning-state-after-old.json` 对照，旧 126 卡原始学习字段 `rawLearningStateDeepEqual=true`，规范化状态 SHA-256 均 `293e93a239bc5a25b1c1ed82c1c8da2a0295234fdac68548833ec6f538351ba2`、`oldNormalizedStateEqual=true`。
 - **只读复扫**：`final-verification/post-apply-preview.json` 对应快照 `preview-20261222T201129152Z-8dcaaf00a755`（04:11:29 生成、04:12:53 读取，fingerprint `8dcaaf00a7557a36687cd329057017561429af4d9097f27d14d758d2bac60bf8`）：`scanned=713`、`synced=713`、`ready=0`、`conflict=0`、`excluded=0`、`invalid=0`；后端只读，现有 kxh 笔记 839、牌组 43。该复扫快照仅作证据，不授权再次写入。
+
+### 009 全栈转型 Anki 学习进度表（已完成）
+
+已回读 `repos/wiki/docs/全栈转型学习进度表.md`，26 个领域清单齐全，七阶段依次为后端开发、基础与语言、系统架构、前端深化、AI 应用、AI 深化、通用，共 713 张。通用卡按最后学习估算。未操作 Anki，未提交。已学进度未知，从头估算 713 张新卡。周一开始，通常周一至周五每天 13 张，周末不排进度，每周最多 65 张，假日或少学则顺延。七阶段预计在第 10、25、33、41、51、54、55 个学习日完成，最后一天为第 11 周周五。
 
 ## 残余边界与未做事项
 
