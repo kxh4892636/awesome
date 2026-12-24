@@ -46,6 +46,10 @@ _Avoid_：配置项、feature flag
 把宿主机内置的 office 技能从技能注册表读取面（`list` / `snapshot` / `get`）过滤掉的开关效果；不注销 provider、不改技能文件，关闭即还原。
 _Avoid_：删除 office 技能、卸载 office 插件
 
+**模型响应超时**：
+工具集里默认关闭的 `model-timeout` 工具：启用后通过宿主 `settings` 服务把各命名空间的 `streamIdleTimeoutMs` 写成设定值（默认 60 秒，按正整数秒配置），持续无数据达到超时由宿主主动中断并复用宿主重试；关闭时恢复用户原值或取消该字段。
+_Avoid_：自建重试循环、总超时、改宿主仓库
+
 ### 无限故事
 
 **无限故事插件**：
@@ -63,7 +67,7 @@ _Avoid_：流程开关、nano-flow 命令行
 
 **固定提示词**：
 
-`prompts/` 含 [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md)、[user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 与 [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，orchestration 承载主会话调度、委派与回传规则并作为其单一事实源，没有 reference 子文档。输入框工具栏“调度模式”开关按会话隔离、新会话默认关闭：仅对应会话开启时把 orchestration 作为独立运行时上下文加入该会话的 user prompt 组装，关闭时不注入；选中状态按 sessionId 持久化到 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，不影响其他会话或全局设置，旧全局 `schedulingMode` 值不参与。0.5.97 把 user 的团队协作段改为：主会话只拆分、发消息、汇总与验收，发起 subagent 后立即结束本回合（结果由它完成时的新一轮带回），转向用 `send_message`，不用 `wait_agent`（该段后移入 orchestration.md）；发布到宿主并重启才生效。[装配](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
+`prompts/` 含 [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md)、[user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 与 [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md)：system 写领域文档规则、维护循环与条件入口，user 是每轮追加的短提醒，orchestration 承载主会话调度、委派与回传规则并作为其单一事实源，没有 reference 子文档。输入框工具栏“调度模式”开关按会话隔离、新会话默认开启：仅对应会话开启时把 orchestration 作为独立运行时上下文加入该会话的 user prompt 组装，关闭时不注入；显式关闭以 `false` 持久化，已有条目优先，选中状态按 sessionId 持久化到 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，不影响其他会话或全局设置，旧全局 `schedulingMode` 值不参与。0.5.97 把 user 的团队协作段改为：主会话只拆分、发消息、汇总与验收，发起 subagent 后立即结束本回合（结果由它完成时的新一轮带回），转向用 `send_message`，不用 `wait_agent`（该段后移入 orchestration.md）；发布到宿主并重启才生效。[装配](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)把 system 与工作区 `GUIDE.md` 拼成一次注入（GUIDE 只读）。`contextMaxBytes`（默认 89 KB）是 CONTEXT.md 的校验上限，不是请求预算。改源码、安装磁盘、已有宿主进程生效是三个状态。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
