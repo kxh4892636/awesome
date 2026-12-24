@@ -13,9 +13,17 @@ status: completed
 
 ## 完成情况
 
-- 两个目标均已完成实现、独立审查与测试，两条 note 均 `completed`。
+- 两个目标均已完成实现、独立审查、测试与本地安装核对；两条 note 均 `completed`。
 - 001：`createSessionSchedulingStore` 缺省开启、显式关闭持久化为 `false`、已有条目优先。
 - 002：新增 `model-timeout` 工具（默认关），通过宿主 `settings` 写入 `streamIdleTimeoutMs`，默认 60 秒按正整数秒配置，复用宿主重试，关闭恢复原值。
+
+## 本地安装验收
+
+- 本次门禁：`pnpm test` 18 个测试文件、211 项通过；`pnpm run build` 与 `pnpm run check` 成功。
+- 打包产物：`/data00/home/kongxiaohan.xiaoyu/projects/awesome/.temp/release-0.6.29-397ce63/kxh4892636-dsh-toolkit-0.6.29.tgz`，sha256 `2c2c5aa3e1363703f87216db1d0e1c0b978f95300e35d3c2ab12750def98c7da`。
+- 安装：已通过 `dsh plugin --profile web add` 安装到 `/data00/home/kongxiaohan.xiaoyu/.dsh/profiles/web/node_modules/@kxh4892636/dsh-toolkit`，版本 0.6.29；安装产物 598/598 文件与包内逐项 hash 一致。
+- 安装产物核对：调度默认 `true` 与 `model-timeout`/默认 60 秒均已进入安装产物。
+- 未重启宿主、未做真实断流：需重启宿主才会运行新代码；peer check 的 5 个 SDK 缺失为既有现象。
 
 ## 验收证据
 
@@ -26,11 +34,11 @@ status: completed
 
 ## 残余边界
 
-- 未做真实模型故障注入（未让真实请求持续无数据 60 秒触发中断与重试）；未发布、未安装到真实 profile。
+- 未重启宿主，未做真实断流/真实模型故障注入；GUI 尚未验证生效。
 
 ## 下一步
 
-- 本地 commit `repos/dsh-toolkit` 现有改动（等待用户/lead 执行）；不自动 push、不安装。
+- 用户重启宿主后可做运行态验收（新会话调度默认开启、模型响应超时工具与秒数配置）。
 
 ## 追踪 Note
 
