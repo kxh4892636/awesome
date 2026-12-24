@@ -46,6 +46,10 @@ _Avoid_：配置项、feature flag
 把宿主机内置的 office 技能从技能注册表读取面（`list` / `snapshot` / `get`）过滤掉的开关效果；不注销 provider、不改技能文件，关闭即还原。
 _Avoid_：删除 office 技能、卸载 office 插件
 
+**模型响应超时**：
+工具集里默认关闭的 `model-timeout` 工具：启用后通过宿主 `settings` 服务把各命名空间的 `streamIdleTimeoutMs` 写成设定值（默认 60 秒，按正整数秒配置），持续无数据达到超时由宿主主动中断并复用宿主重试；关闭时恢复用户原值或取消该字段。
+_Avoid_：自建重试循环、总超时、改宿主仓库
+
 ### 无限故事
 
 **无限故事插件**：
@@ -75,8 +79,8 @@ DSH toolkit 随包技能 `kxh-learning`，注册名 `learning`。Markdown 知识
 **固定提示词**：
 
 - [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md) 与工作区 `GUIDE.md` 由[预设插件](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)组装。`contextMaxBytes` 只限制 CONTEXT.md 的篇幅。
-- [user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 每轮追加。创建子代理显式传 `provider`、`model`、`reasoning_effort`。查找提取用 `low`，整理比较用 `medium`，复杂权衡用 `high`。不支持时选最接近且不高于 `high` 的档位（005-按判断深度选择子代理思考强度）。
-- [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md) 只在当前会话开启调度模式时注入。开关按 `sessionId` 存在 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，新会话默认关，忽略旧全局 `schedulingMode`。主会话划清依赖和写入边界，同轮派出独立任务后结束回合。子代理实际执行，按需直接交换信息，最终结果自动回传。转向用 `send_message`，不用 `wait_agent`（002-增加调度模式开关与提示注入、003-子Agent并行调度提示词优化）。
+- [user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 每轮追加。创建子代理显式传 `provider`、`model`、`reasoning_effort`。查找提取用 `low`，整理比较用 `medium`，复杂权衡用 `high`，极复杂任务用 `max`。不支持时选最接近且不超过目标的档位。
+- [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md) 只在当前会话开启调度模式时注入。开关按 `sessionId` 存在 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，新会话默认开启，显式关闭保存为 `false`，已有设置优先，忽略旧全局 `schedulingMode`。主会话划清依赖和写入边界，同轮派出独立任务后结束回合。子代理实际执行，按需直接交换信息，最终结果自动回传。转向用 `send_message`，不用 `wait_agent`（002-增加调度模式开关与提示注入、003-子Agent并行调度提示词优化）。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
