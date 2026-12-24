@@ -50,16 +50,26 @@ desktop需使用桌面程序实际CLI，不盲装两个profile。先确保旧fil
 
 bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘版本、动态skill可读、已有进程已加载模块是不同证据；不因刷新页面或新文件出现就宣称全链生效。需要重启时明确报告待重启，获授权后再执行；无dev watcher时不承诺client自动更新，也不启动替代服务器冒充当前GUI更新。
 
-Nano Flow重点：create/check/bind/dream 四工具仍以PTC呈现；check 一次调用即修复并重建索引（没有 apply 开关）；技能目录有 writing-for-agents/compress-notes，没有 to-skill/AP/AD；dream 用 scan/mark 的 v2 游标（`$DSH_HOME/toolkit/nano-flow-dream.json`）；绑定表是 `nano-flow-plan-bindings.json`，轨迹是 Plan 目录下的 `log.jsonl`。验证使用隔离fixture，不能为验收自动迁移历史Plan或消费真实轨迹。
+Nano Flow 验收使用隔离工作区。核对 create、check、bind、dream 四个工具通过 PTC 呈现。check 会修复确定性问题并重建索引。核对绑定表、Plan 轨迹与游标时使用测试数据，保留真实 Plan 和游标原状。
+
+> 纠正（2026-12-24，002-适配dream游标扫描与技能文档为纯v2）：轨迹格式为 v2，游标文件版本为 v3。用两个会话的同号 turn 验证推进其中一个后，另一个仍能被扫描到。
 
 按改动范围核对运行态。
 
-- 随包技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、入口路径与技能文件哈希。`code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 应为 `modelInvocable=true`，仅手动调用的 `in-your-own-words`、`ponytail-audit`、`reframe`、`sharpen`、`show-me` 应为 `modelInvocable=false`。两组均须 `userInvocable=true`。注册通过后另记是否实测模型生成（002-试写验收与本地安装）。
+- 同一版本重新打包时，按提交、包的 SHA-256 和逐文件比对结果辨认安装件。比较数量前注明统计的是整个包还是 `dist`。合并版 0.6.29 的 594 个包文件中有 591 个属于 `dist`。
+- 提示词更新后，分别核对源码、目标 profile 的安装文件与宿主实际注入的文字。例如新增 `max` 档时，记录新会话收到的最高档及回退规则。当前会话仍按收到的提示执行。
+- 调度开关要分别验证无配置的新会话和显式关闭后重新加载的会话，后者应保持关闭。模型超时工具要检查新增 provider 的同步和关闭时各字段的恢复。设置回读与实际断流重试分开记录。
+
+- 随包技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、入口路径与技能文件哈希。`code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 应为 `modelInvocable=true`，仅手动调用的 `in-your-own-words`、`ponytail-audit`、`reframe`、`sharpen`、`show-me` 应为 `modelInvocable=false`。两组均须 `userInvocable=true`。注册通过后另记是否实测模型生成（006-七个随包技能允许模型调用）。
 - 子代理压缩阈值在预设注册时读取。若设置文件晚于进程启动，面板、GET 与磁盘三方一致仍无法证明该进程采用了新值。记录保存和重启顺序，区分设置回读、注册参数和实际触发（004-面板配置子代理压缩阈值）。
 
 完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 
 ## 相关
+
+- [合并版安装](../../plans/active/2026-12-24-nano-flow默认调度与模型响应超时重试/004-同步工作区并安装合并版.md) — 核对同版本构建的包哈希和文件统计范围。
+- [四档思考强度](../../plans/active/2026-12-24-nano-flow默认调度与模型响应超时重试/003-补充四档思考强度论述.md) — 区分提示词落盘和运行态注入。
+- [随包技能调用](../../plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/006-七个随包技能允许模型调用.md) — 区分技能可发现、可读取与模型自主选择。
 
 - [002-PATH上的dsh不能装desktop插件](../../questions/002-PATH上的dsh不能装desktop插件.md) — CLI发现根决定可操作profile。
 - [004-插件被判定incompatible](../../questions/004-插件被判定incompatible.md) — 安装前核宿主与包的版本声明。

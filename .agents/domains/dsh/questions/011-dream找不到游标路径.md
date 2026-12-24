@@ -1,38 +1,21 @@
 ---
 name: '011-dream找不到游标路径'
-description: '在 PTC 会话里调 nano_flow_dream 报找不到游标路径：默认走 $DSH_HOME，工具进程没有该变量时改传 statePath。'
+description: 'dream 报找不到游标或重复读到已处理回合时，核对扫描与推进是否指向同一份游标。'
 ---
 
 # 011-dream找不到游标路径
 
-## 现象
+先看 `scan` 报告开头的「工作区」和「游标」。默认位置为 `$DSH_HOME/toolkit/nano-flow-dream.json`。宿主未设置 `DSH_HOME` 时回落到 `~/.dsh` 下的同一相对路径。
 
-nano-flow 会话按提示词调 `nano_flow_dream({ action: "scan" })` 直接失败：
+> 纠正（2026-12-24，004-同步工作区并安装合并版、本轮 scan）：`defaultStatePath()` 调用宿主的 `resolveDshHome()`。本轮未传 `statePath` 也返回了正确路径。仅凭 PTC 程序里的环境变量为空，无法判定工具缺少路径。
 
-```text
-找不到游标路径：设置 DSH_HOME 或传 --state
-```
+## 排查
 
-同时 `bash` 里 `echo $DSH_HOME` 明明有值，容易判成「路径配错了」。
-
-## 原因
-
-游标默认路径是 `$DSH_HOME/toolkit/nano-flow-dream.json`，由扫描模块的 `defaultStatePath()`（现行 `repos/dsh-toolkit/src/nano-flow/dream/scan.ts`）读 `process.env.DSH_HOME` 得到。PTC 会话里工具绑定在 `run_code` 的程序进程内执行，那里 `process.env` 是空的；`bash` 是另一个进程，环境变量照常继承。所以同一个会话里「bash 有、工具没有」。
-
-## 解决
-
-1. 用能继承环境变量的 shell 确认宿主 home：本机是 pwsh，读 `$env:DSH_HOME`（`C:\Users\kxh\.dsh`）；本机 PATH 上没有 `bash`，`echo $DSH_HOME` 那条抄不动。
-2. `scan` 与 `mark` 都显式传绝对路径：`statePath: "<home>/.dsh/toolkit/nano-flow-dream.json"`。
-3. 不要在提示词里写死 profile 路径——工具参数化就是为此。
-
-> 纠正（2026-12-22，dream 复核，ADR 020）：1.0.0 起源码与校验扁平化重写后，扫描已从 `dream/scan.mjs` 搬进 `dream/scan.ts`，`defaultStatePath()` 仍读 `DSH_HOME`，现象与解法不变。
-
-## 验证
-
-- 传 `statePath` 后 `scan` 报告首行会带「游标：<path>」；同样参数调 `mark` 回「已推进游标：<path>」。
-- 不传仍报同一句，即证明是环境变量问题，不是工作区或 Plan 路径问题。
+1. 对照运行宿主的用户目录和配置，确认报告指向预期文件。若 `scan` 报错，停止本次维护并报告错误。
+2. 若需要指定其他位置，在重新执行时给 `scan` 和 `mark` 传入相同的绝对 `statePath`。校验和提交成功后才能执行 `mark`。
+3. 路径一致但历史回合重新出现时，核对游标版本、Plan 相对路径和会话 ID。游标缺失或版本不匹配会从头扫描，Plan 移动后路径也会改变。
 
 ## 相关
 
-- [dream 游标](../CONTEXT.md) — 游标格式（按 Plan + 会话记 seq 上界）与只前进语义。
-- [008-dream输入扫描改为脚本](../plans/reference/2026-11-13-dsh与pi对齐/008-dream输入扫描改为脚本.md) — 游标路径与 seq 口径的来源。
+- [dream 游标](../CONTEXT.md) — 核对游标版本、turn 上界和推进条件。
+- [008-dream输入扫描改为脚本](../plans/reference/2026-11-13-dsh与pi对齐/008-dream输入扫描改为脚本.md) — 追溯旧版路径报错的背景。

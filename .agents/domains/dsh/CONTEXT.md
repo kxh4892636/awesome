@@ -29,7 +29,7 @@ _Avoid_：顶层 skill、直接子级 skill
 _Avoid_：命名空间名、前缀名
 
 **声明优先**：
-同来源内同名师冲突时内建一层形态胜过嵌套 skill 的取胜规则；显式声明者胜。跨来源仍按上游来源序（project > custom > user > bundled）。
+同来源内同名技能冲突时内建一层形态胜过嵌套 skill 的取胜规则；显式声明者胜。跨来源仍按上游来源序（project > custom > user > bundled）。
 _Avoid_：嵌套优先、注册顺序优先
 
 ### 工具集
@@ -47,7 +47,9 @@ _Avoid_：配置项、feature flag
 _Avoid_：删除 office 技能、卸载 office 插件
 
 **模型响应超时**：
-工具集里默认关闭的 `model-timeout` 工具：启用后通过宿主 `settings` 服务把各命名空间的 `streamIdleTimeoutMs` 写成设定值（默认 60 秒，按正整数秒配置），持续无数据达到超时由宿主主动中断并复用宿主重试；关闭时恢复用户原值或取消该字段。
+`model-timeout` 默认关闭。启用后，插件通过宿主 `settings` 将根级和各 provider 的 `streamIdleTimeoutMs` 设为同一时长。按正整数秒设置，默认 60 秒。宿主在连续无数据达到阈值时中断请求，按自身策略重试。只要持续有数据，请求总时长可以超过阈值。
+
+插件在覆盖前分别记下原值，配置更新时也会处理新增的 provider。关闭后恢复各自的原值，原先没有该字段的就移除。恢复失败时工具标记为 `failed`，保留原值供重试（002-模型响应超时主动中断并重试）。
 _Avoid_：自建重试循环、总超时、改宿主仓库
 
 ### 无限故事
@@ -60,7 +62,11 @@ _Avoid_：dsh-toolkit 的一个工具、story 插件
 
 **nano-flow 预设**：
 
-本插件声明的 Agent 预设，挂固定提示词、领域启动快照、动态上限、create/check/bind/dream 四工具及随包技能；工具由 PTC 执行器呈现（[ADR 011](adr/011-预设挂PTC执行器.md)），文件工具含 `apply_patch`（0.6.1 起）。1.0.0 起源码按 KISS 重写为 30 个文件 / 4.3k 行，`src/nano-flow/` 只留 `documents/`、`dream/`、`planning/`、`prompts/`、`skills/` 五个能力目录加根层单文件，校验与扫描改为进程内 TS（[ADR 020](adr/020-源码与校验扁平化重写.md)）。0.6.0 随宿主 DSH 0.3.0-rc.1 迁移，版本号从 1.0.5 折回 0.6.x，别按 semver 推断新旧。0.5.x 版本账：0.5.91 源码已提交：上限调整（删除篇幅限制注入、GUIDE 34 KB、Plan note 89 条）；0.5.92 用原样导入的 writing-for-agents 替换 to-skill，新增 compress-notes；0.5.90 已移除 ap/ad；调研/执行是自然任务分支，通用规则按需引用。writing-for-agents 固定 Matt Pocock skills 提交 255351f，含 MIT 许可和[SOURCE](../../../repos/dsh-toolkit/src/nano-flow/skills/writing-for-agents/SOURCE.md)。0.5.94 删除 backup-plan（Plan 归档不再由它推进），原样导入设计技能 hallmark：固定 Nutlope/hallmark 提交 04977e1（MIT），只去掉 5 个只认 `node --test` 的用例，夹具留给 refcheck；该目录不按本仓 lint/fmt 规则改写，包体因此从 0.93 MB 涨到 6.1 MB（主题预览图占 5.5 MB）。0.5.95 曾加手调技能 code-implement（正文固定一句「遵循 code-spec 与 ponytail 实现，再调 ponytail-review 复查修复后 commit」，只可人工点名），1.0.4 起由随包技能 [kxh-flow](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-flow/SKILL.md) 取代，剧本分在 `playbooks/`。0.5.96 统一 workflow 目录口径：入口 `<名>/<名>.md` 之外可放 `reference/`、`scripts/` 与静态文件，提示词与超限提示都指向下沉细节，dream 每次先加载 `writing-for-agents`。0.5.99 新增手调技能 [show-me](../../../repos/dsh-toolkit/src/nano-flow/skills/show-me/SKILL.md)（原样导入 humanlayer/skills 提交 4d69d20，MIT），并把 ponytail / ponytail-audit / ponytail-review 同步到上游 ebd8654（三目录补 SOURCE.md 与 LICENSE，正文逐字，只去掉宿主不识别的 `argument-hint` 与 `license`，audit 另保留 `disable-model-invocation` 手动调用开关）。0.5.100 原样导入上游 `cathrynlavery/diagram-design`（`bba73a8`，MIT，带 `LICENSE` / `THIRD_PARTY_LICENSES.md` / `SOURCE.md`）为随包 skill，`pretty-doc` 改为复制它的模板出图，并撤掉 `scripts/larkify_svg.py` 与 `assets/lark-palette.json`（随包 skill 13 个）；0.5.101 给 dream 加 `domain-*` 领域 skill 同步；0.5.102 GUIDE 出厂上限降到 21 KB；0.5.103 重排 system / user 提示词，`## 运行时规则` 改为只在推进 Plan/note 或改领域文档时执行。实际技能目录与 provider 为清单权威，旧 Plan 内的列表仅是历史。pretty-doc 的飞书文档链路见 ADR 017。
+本插件声明的 Agent 预设。它装配固定提示词、领域启动快照和随包技能，通过 PTC 提供 create、check、bind、dream 四个工具。校验和扫描在进程内执行。工具呈现和源码分层的依据见 ADR 011、020。
+
+版本曾从 1.0.5 回到 0.6.x，同一版本号也有不同构建。查能力时核对源码提交、安装件和实际会话。随包技能以当前目录和 provider 注册表为准，第三方技能的来源与本地差异查各自的 `SOURCE.md`。
+
+> 纠正（2026-12-24，006-七个随包技能允许模型调用、004-同步工作区并安装合并版）：两个 0.6.29 安装包分别核对了 581 和 594 个文件。版本号无法唯一标识制品。
 _Avoid_：流程开关、nano-flow 命令行
 
 > 纠正（2026-12-22，wiki 011-更新 learning 笔记示例图解规范并本地安装）：版本按仓内与目标 profile 的 `package.json` 分别核实。`code-implement` 的替代技能名为 `kxh-flow`。
@@ -80,13 +86,13 @@ DSH toolkit 随包技能 `kxh-learning`，注册名 `learning`。Markdown 知识
 
 - [system](../../../repos/dsh-toolkit/src/nano-flow/prompts/system.md) 与工作区 `GUIDE.md` 由[预设插件](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts)组装。`contextMaxBytes` 只限制 CONTEXT.md 的篇幅。
 - [user](../../../repos/dsh-toolkit/src/nano-flow/prompts/user.md) 每轮追加。创建子代理显式传 `provider`、`model`、`reasoning_effort`。查找提取用 `low`，整理比较用 `medium`，复杂权衡用 `high`，极复杂任务用 `max`。不支持时选最接近且不超过目标的档位。
-- [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md) 只在当前会话开启调度模式时注入。开关按 `sessionId` 存在 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，新会话默认开启，显式关闭保存为 `false`，已有设置优先，忽略旧全局 `schedulingMode`。主会话划清依赖和写入边界，同轮派出独立任务后结束回合。子代理实际执行，按需直接交换信息，最终结果自动回传。转向用 `send_message`，不用 `wait_agent`（002-增加调度模式开关与提示注入、003-子Agent并行调度提示词优化）。
+- [orchestration](../../../repos/dsh-toolkit/src/nano-flow/prompts/orchestration.md) 只在当前会话开启调度模式时注入。开关按 `sessionId` 存在 `$DSH_HOME/toolkit/nano-flow-scheduling.json`，新会话默认开启，显式关闭保存为 `false`，已有设置优先，忽略旧全局 `schedulingMode`。主会话划清依赖和写入边界，同轮派出独立任务后结束回合。子代理实际执行，按需直接交换信息，最终结果自动回传。转向用 `send_message`，不用 `wait_agent`（001-默认开启 Nano Flow 调度模式、003-子Agent并行调度提示词优化）。
 _Avoid_：persona、系统提示
 
 > 纠正（2026-11-08，note 006）：本节原写 `prompts/agents.md`；该文件已改名为 `prompts/system.md`，注入段名 `nano-flow:system`（原名会被当作 `AGENTS.md` 自动注入）。
 
 **领域文档**：
-`.agents/domains/{domain}/` 下的 CONTEXT、questions、adr、workflows 与 plans；文档以 YAML 头声明 `name` / `description`，索引由 `nano_flow_check` 生成，模型不改生成物。workflow 是目录，入口 `<名>/<名>.md` 是唯一被校验的文档，同级可带 `reference/` 细节文档、`scripts/` 脚本与静态文件，由入口用相对路径引用。
+`.agents/domains/{domain}/` 下的 CONTEXT、questions、adr、workflows 与 plans；文档以 YAML 头声明 `name` / `description`，索引由 `nano_flow_check` 生成，模型不改生成物。workflow 是目录，入口 `<名>/<名>.md` 是唯一被校验的文档，细节、脚本和资源按业务功能放在同一子目录，由入口用相对路径引用。
 _Avoid_：wiki、知识库、notes.json
 
 **文档校验**：
@@ -163,9 +169,13 @@ _Avoid_：自动复盘、kaizen、离线批处理
 
 > 用户可手动输入 `/dream`。定时消息（`source.kind === "schedule"`）不触发用户手势，模型可按注册名 `dream` 加载技能。执行记忆维护仍需用户或定时任务授权。旧版禁用模型调用时的限制见 [question 017](questions/017-定时投递的dream取不到技能.md)。
 
+> 纠正（2026-12-24，007-GUIDE 提炼跨领域判断原则）：用户明确要求单独维护 GUIDE 时，只检查目标文件的改动和并发变化。专项只改 GUIDE，由交付方统一校验，按用户授权单独提交。专项不读轨迹、不调用扫描或推进游标。
+
 **dream 游标**：
 
-`nano_flow_dream` 有 scan / mark 两个动作，返回文本。游标在 `$DSH_HOME/toolkit/nano-flow-dream.json`（v3：`plans[planPath].sessions[sessionId].lastTurn`，按「Plan + 会话」记已读到的整数 turn 上界）；scan 只把 turn 大于游标的记录当新证据，mark 在 `nano_flow_check` 与 `git commit` 成功后按 `turn` 推进，只前进不后退。游标缺失、旧版本或 v1/v2 一律当空游标全量重扫（产物幂等）。PTC 会话里 `process.env` 为空，不传 `statePath` 会报找不到路径（[question 011](questions/011-dream找不到游标路径.md)）。接口见[tool](../../../repos/dsh-toolkit/src/nano-flow/dream/tool.ts)与[扫描](../../../repos/dsh-toolkit/src/nano-flow/dream/scan.ts)。
+`scan` 读取 v2 轨迹。v3 游标按 `plans[planPath].sessions[sessionId].lastTurn` 保存已处理的 turn 上界。游标缺失或版本不符时，从头扫描。`nano_flow_check` 和提交均成功后，`mark` 只推进已处理会话的上界。
+
+> 纠正（2026-12-24，002-适配dream游标扫描与技能文档为纯v2、本轮 scan）：默认路径由宿主解析。先核对扫描报告中的路径，定位异常时再查问题 011。
 
 > 纠正（2026-12-03，源码与安装 dist 0.5.96）：本小节及上文「固定提示词 / 文档校验 / Plan / 会话↔Plan 绑定 / note 面板 / Plan 轨迹日志 / 记忆分层 / dream」中来自已废弃「NanoFlow 破坏性重构」Plan（2026-11-27，目录已删）的设计描述已按实际实现改回——check 没有 apply 两态，轨迹是 `log.jsonl`，绑定表不带 `.v2`，代码与 dist 里没有 `nanoFlow.id`、`workspace.json`、`closeOutcome`、`dream-consumption.json`、`log.v2.jsonl`；dream 先加载 writing-for-agents 是 0.5.96 起的真实要求（SKILL.md 正文），不属于上述废弃设计。
 _Avoid_：进度条、checkpoint
@@ -181,6 +191,15 @@ _Avoid_：上游补丁、改动 DSH 仓库
 _Avoid_：skills 根、扫描目录
 
 ## 相关
+
+- [011-预设挂PTC执行器](adr/011-预设挂PTC执行器.md) — 核对工具呈现方式。
+- [020-源码与校验扁平化重写](adr/020-源码与校验扁平化重写.md) — 核对能力目录与进程内校验的边界。
+- [011-dream找不到游标路径](questions/011-dream找不到游标路径.md) — 确认扫描与提交后推进使用同一游标。
+- [012-dream扫描提示跳过的记录](questions/012-dream扫描提示跳过的记录.md) — 判读历史格式和异常计数。
+- [GUIDE 专项维护](plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/007-GUIDE%20提炼跨领域判断原则.md) — 核对单文件维护的授权边界和七条原则的出处。
+- [模型超时与恢复](plans/active/2026-12-24-nano-flow默认调度与模型响应超时重试/002-模型响应超时主动中断并重试.md) — 核对新增 provider、恢复失败与重试的测试。
+- [知识栏目分层](plans/active/2026-12-23-以判断力为核心重写learning技能/006-按知识领域分层组织知识栏目.md) — 从 learning 进入 Wiki 时，核对分类、叶领域与保留 UUID 的验收。
+- [分类后的 Anki 牌组映射](plans/active/2026-12-23-以判断力为核心重写learning技能/008-按知识分类迁移%20Anki%20牌组.md) — 同步前查迁移后的目录映射，避免沿用旧的 020-计算机 根组。
 
 - [learning 入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 查笔记与制卡的规则分工。
 - [018-cheatsheet用html分栏经chrome出png](adr/018-cheatsheet用html分栏经chrome出png.md) — 查询已移除的速查卡方案。
