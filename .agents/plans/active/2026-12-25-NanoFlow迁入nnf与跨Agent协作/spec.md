@@ -39,15 +39,15 @@ status: completed
 
 ## 依赖与进度
 
-- 9 个 note 均已完成；本 Plan 留在 active。
+- 9 个 note 均已完成；008 保持 `completed`；本 Plan 留在 active。
 - 实际迁移、旧日志清理、回滚保护与最终安装已验证；未发布推送；当前进程重启后才加载新版；收尾文档随本次提交。
 - 依赖顺序：001 盘点 → 002 文档命令 → 003 绑定与索引 → 004/005 知识与指令技能 → 006 调度 → 007 dream → 008 DSH 切换与存量验收；009 全局自动压缩阈值与保留比例与 008 独立。
 - 基线（建本计划前）：7 个域、64 份完整 Plan（active 5 / reference 20 / archived 39），另有 wiki 仅日志目录；本 Plan 新增后需重盘。
 
 ## 验收
 
-- 9 个 note 的验收项已达成，无模板残留。
-- `nnf check` 限域限 Plan 0 错误、0 变化；`awesome` 总体只读检查因预先存在的未追踪 domain-common workflow 出现 2 错误 / 1 警告 / 1 待更新索引（非本 Plan，未改动、未写入）；`kxh-workspace` 0 错误 / 1 同值旧 id 警告 / 0 变化。
+- 9 个 note 的验收项已达成并保留，无模板残留。
+- `nnf check` 限域限 Plan 0 错误、0 变化；`awesome` 全量只读检查 0 错误 / 0 警告 / 0 变化（历史：曾因未追踪 domain-common workflow 出现 2 错误 / 1 警告 / 1 待更新索引，已在本轮修复并刷新）；`kxh-workspace` 0 错误 / 1 同值旧 id 警告 / 0 变化。
 - 安装后全局生效、所有工作区适用，无需逐仓 init/opt-in；工作区标识可定位嵌套仓根目录且缺失不禁用。
 - Plan 稳定标识在目录、名称、生命周期变化后保持不变；存量迁移分配幂等且能检测重复。
 - `log.md` 与 Dream 进度本机私有、不入 Git、不泄露；Dream 不修改全局受管内容。
@@ -74,13 +74,14 @@ status: completed
 
 - 两处 `.agents` 正式迁移完成：`awesome` 7 域、65 计划（6/20/39）、30 附件，17 份旧 Plan `log.jsonl`（含仅日志目录 1 份）已删除；`kxh-workspace` 6 域、32 计划（3/5/24）、110 附件哈希一致，19 份旧 Plan `log.jsonl` 已删除。
 - 绑定与 Dream：`awesome` 旧绑定 38 个中 30 个匹配（补 17），其余 8 个无证据；`kxh-workspace` 59 个绑定均匹配（补 18）；旧 Dream 15 计划 37 会话有据（补 7 计划 9 会话）。
-- 校验：本 Plan 限域限 Plan `nnf check` 0 错误 / 0 变化；`awesome` 总体只读检查因预先存在的未追踪 domain-common workflow 出现 2 错误 / 1 警告 / 1 待更新索引（非本 Plan，未改动、未写入）；`kxh-workspace` 0 错误 / 1 同值旧 id 警告 / 0 变化；两根均有私有备份、无新增断链、原生会话未动；`kxh-workspace` 手改和并发写保留、不提交。
+- 校验：本 Plan 限域限 Plan `nnf check` 0 错误 / 0 变化；`awesome` 全量只读检查 0 错误 / 0 警告 / 0 变化（历史：曾因未追踪 domain-common workflow 出现 2 错误 / 1 警告 / 1 待更新索引，已修复该 workflow 的 `## 相关` 外链位置并刷新索引）；`kxh-workspace` 0 错误 / 1 同值旧 id 警告 / 0 变化；两根均有私有备份、无新增断链、原生会话未动；`kxh-workspace` 手改和并发写保留、不提交。
 - 旧日志清理后普通 rollback 会保护性拒绝；恢复使用非日志备份并先核查并发更改。
+- 发布前最小文档修复：根仓公开仓；将 `domain-common` workflow 003 的 `## 相关` 飞书参考链接原样移到正文 `## 参考文档`，保留本地 `CONTEXT.md` 链接；链接为普通文档路径，无查询参数或访问凭据。`check --domain common --fix` 仅刷新该 `workflows/index.md`；全量只读检查 0 错误 / 0 警告 / 0 变化；本轮未暂存、未提交、未推送。
 - 路径核对：两根 `.agents/domains` 均不存在；`.agents` 下无 `CONTEXT-MAP.md`；`.agents/plans` 下无 `log.jsonl`。
 - 设计落地：唯一提示词源文件为 `prompts/nano-flow.md`；Plan 稳定标识使用 UUID；`.agents/nano-flow.json` 为 `schemaVersion` 1；旧 `nano_flow_create`/`check` 不再用于写源布局。
 - nnf `7e623a6`：1144/1144、distribution 4/4、CLI 隔离 37+38，最终包入口 `268f7398…`；dsh-toolkit `2cf64ce` 0.6.30：99/99。
 - 安装：现有 Web profile 真实安装完成，0.6.30 唯一且启用，匹配验收包；nnf 0.0.1 同 profile 普通依赖，默认解析通过。两份发行包在同一隔离 Web profile 安装专项 11/11、宿主 17/17；两份未手改旧布局样本通过，0 新断链，无总图。
-- 提交与保护：`awesome` 迁移提交 `3be5060`；`kxh-workspace` 未提交，保护并发编辑；收尾文档随本次提交。
+- 提交与保护：`awesome` 迁移提交 `3be5060`；`kxh-workspace` 未提交，保护并发编辑；收尾文档随本次提交，本轮未暂存、未提交、未推送。
 - 重启边界：官方插件入口返回 `restart-required`，当前进程仍为 0.6.29，未重启，不能宣称当前 GUI 已加载。
 - 历史：建本计划前基线 7 域、64 份完整 Plan（active 5 / reference 20 / archived 39），另有 wiki 仅日志目录。
 
@@ -89,6 +90,14 @@ status: completed
 - 008 最终交付已完成：现有 Web profile 已安装 0.6.30 且唯一启用，nnf 0.0.1 同 profile 普通依赖，默认解析通过；未改全局 PATH、全局指令、个人技能，未发布推送。
 - nnf `7e623a6` 已通过 1144/1144 与 distribution 4/4；收尾文档随本次提交。
 - 重启后才生效：官方插件入口返回 `restart-required`，当前进程仍为 0.6.29，未重启，不能宣称当前 GUI 已加载；重启后确认加载 0.6.30 并复验面板/压缩。
+
+## 只读咨询记录
+
+- 用户问：现在 nano-flow 的 check 对于领域文档的限制是什么？是硬编码吗。
+- 已核实：`rules.ts:48-58` 的 `DEFAULT_CHECK_LIMITS` 为硬编码默认值：spec 34KiB、note 13KiB、note description 144 字符、Plan 最多 89 note、context 89KiB、question 13KiB、adr 8KiB、workflow 入口 34KiB、guide 21KiB。
+- CLI 边界：`nnf check --help` 仅开放 `--dry-run`、`--compact`、`--debug`、`--workspace`、`--plan`、`--domain`、`--fix`，没有 limits 参数，也未发现环境或配置覆盖；内部 `runCheck` 支持 limits。
+- 链接规则：`render.ts:57-87` 要求只允许一个 `## 相关` 且为最后一个章节、不能为空；条目为 `- [标题](相对.md) — 原因`，链接只允许存在的本地 `.md`，原因不能为空；外部 URL 放正文。
+- 004 的只读咨询已完成，不改校验代码；原重构、安装与 008 交付结论保留。
 
 ## 追踪 Note
 
