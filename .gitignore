@@ -55,3 +55,6 @@ coverage
 
 # Sub-repos (each is its own git repository)
 repos/
+/.agents/.local/
+/.agents/plans/**/log.md
+/.agents/plans/**/log.jsonl
