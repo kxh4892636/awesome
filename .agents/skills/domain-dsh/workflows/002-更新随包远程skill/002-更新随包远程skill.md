@@ -14,7 +14,7 @@ description: '检查并同步 dsh-toolkit 随包远程 skill（含 SOURCE.md 的
 在容器仓根目录运行检查脚本，按各目录 `SOURCE.md` 对比上游 `HEAD`：
 
 ```sh
-node .agents/domains/dsh/workflows/002-更新随包远程skill/scripts/check-remote-skills.mjs
+node .agents/skills/domain-dsh/workflows/002-更新随包远程skill/scripts/check-remote-skills.mjs
 ```
 
 只检查指定 skill 时加 `--skill <name>`（支持逗号分隔）；仅盘点本地固定提交时加 `--offline`；需要机器解析输出时加 `--json`。

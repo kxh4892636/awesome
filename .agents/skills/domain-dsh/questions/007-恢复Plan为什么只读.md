@@ -23,7 +23,7 @@ description: '恢复已有 Plan 时模型直接开工，未经确认就改文件
 
 ## 验证
 
-规则成文在 `prompts/system.md` 的「恢复已有 Plan」与 `GUIDE.md` 的恢复只读条；`/do` skill 已删除。
+恢复只读规则见预设的 `prompts/system.md`。主会话自动轮转后的恢复提示另有明确的续跑指令，按该指令处理未完成任务。
 
 ## 来源
 

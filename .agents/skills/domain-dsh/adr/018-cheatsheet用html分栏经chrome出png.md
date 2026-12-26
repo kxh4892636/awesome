@@ -45,5 +45,5 @@ status: deprecated
 
 ## 相关
 
-- [learning 手调入口](../../../../repos/nano-flow/skills/learning/SKILL.md) — 核对现行的知识笔记与制卡路由。
+- [learning 手调入口](../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 核对现行的知识笔记与制卡路由。
 - [017-pretty-doc产出飞书文档并走svg画板](017-pretty-doc产出飞书文档并走svg画板.md) — 另一条产出链，对比见决策

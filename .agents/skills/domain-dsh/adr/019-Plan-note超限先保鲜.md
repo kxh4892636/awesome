@@ -10,8 +10,8 @@ status: accepted
 
 ## 决策
 
-- 默认 89，面板「Plan note 数（条）」可调；checker 通过 `--limits` 取值，不写死。
-- 只查 `active` Plan。`reference` 与 `archived` 内容冻结，不为数量上限改历史。
+- 默认 89，面板「Plan note 数（条）」可调，`nano_flow_check` 从设置读取上限。
+- 只查 `active` Plan。`reference` 与 `backup` 内容冻结，不为数量上限改历史。
 - 超限是 error，不是 warning；错误信息写明当前条数、上限和「保鲜」。
 - **保鲜**：在同一 Plan 内合并同一交付单元的 note、删除已被证据覆盖或结论已上浮的 note，把细节写回 spec 或领域文档；不改变已完成 note 的验收事实，不迁生命周期。
 - 只数 Plan 根目录的 `NNN-*.md`，不含 `spec.md` 与 `notes_index.md`。
@@ -25,7 +25,7 @@ status: accepted
 ## Consequences
 
 - 触顶的 Plan 必须先做一次收敛，才能继续通过 check；按随包 [kxh-compress-notes](../../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能压缩，目标是证据允许的最小条数，不贴着上限停。
-- 90 条 note 的 active Plan 在 check 中失败；同规模 reference / archived Plan 不受影响。
+- 90 条 note 的 active Plan 在 check 中失败；同规模 reference / backup Plan 不受影响。
 - 数量上限与单条 note 的 13 KB 上限互补：一个防条数膨胀，一个防单条膨胀。
 
 ## 相关

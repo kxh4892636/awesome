@@ -5,7 +5,7 @@ description: '区分 dream 扫描报告中的坏行、非 v2 或未知记录、�
 
 # 012-dream扫描提示跳过的记录
 
-以下记录适用于 0.6.29 及更早版本的 DSH 内置扫描器。0.6.30 起由 `nnf` 读取原生会话。
+`nano_flow_dream({ action: "scan" })` 读取 `active` 和 `reference` 下各 Plan 的 `log.jsonl`。
 
 `scan` 的「需要留意」按 Plan 列出读取错误和跳过计数。先看受影响的 Plan 和计数类别。
 

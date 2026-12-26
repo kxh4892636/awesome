@@ -50,9 +50,12 @@ desktop需使用桌面程序实际CLI，不盲装两个profile。先确保旧fil
 
 bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘版本、动态skill可读、已有进程已加载模块是不同证据；不因刷新页面或新文件出现就宣称全链生效。需要重启时明确报告待重启，获授权后再执行；无dev watcher时不承诺client自动更新，也不启动替代服务器冒充当前GUI更新。
 
-0.6.30 起使用隔离工作区核对 `plan_bind`、`nnf plan bound`、`nnf plan status` 与 NOTE 面板。确认插件能解析当前 profile 配置的 nnf，按计划 ID 核对笔记。
+在隔离工作区用测试数据核对 PTC 中的四个工具。保持真实 Plan、绑定表、轨迹与游标原状。
 
-旧版验收适用于 0.6.29 及以前。Nano Flow 验收使用隔离工作区。核对 create、check、bind、dream 四个工具通过 PTC 呈现。check 会修复确定性问题并重建索引。核对绑定表、Plan 轨迹与游标时使用测试数据，保留真实 Plan 和游标原状。
+1. 用 `nano_flow_create` 创建领域、独立 Plan 和 note。检查 `.agents/skills/domain-<slug>/` 与 `.agents/plans/active/`，记录 `spec.md` 的 UUID。
+2. 用 `nano_flow_bind` 分别按 UUID 和目录名绑定，核对 NOTE 面板与当前 Plan 的 `log.jsonl`。
+3. 用 `nano_flow_check` 分别检查单域、单 Plan 和整个工作区，确认自动修复与索引更新后重跑无报错、无修复。
+4. 用 `nano_flow_dream` 执行 `scan` 和 `mark`，验证同一 UUID 的 Plan 移入 `reference` 后仍沿用原游标。
 
 > 纠正（2026-12-24，002-适配dream游标扫描与技能文档为纯v2）：轨迹格式为 v2，游标文件版本为 v3。用两个会话的同号 turn 验证推进其中一个后，另一个仍能被扫描到。
 
@@ -63,7 +66,7 @@ bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘�
 - 调度开关要分别验证无配置的新会话和显式关闭后重新加载的会话，后者应保持关闭。模型超时工具要检查新增 provider 的同步和关闭时各字段的恢复。设置回读与实际断流重试分开记录。
 
 - 随包技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、入口路径与技能文件哈希。`code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 应为 `modelInvocable=true`，仅手动调用的 `in-your-own-words`、`ponytail-audit`、`reframe`、`sharpen`、`show-me` 应为 `modelInvocable=false`。两组均须 `userInvocable=true`。注册通过后另记是否实测模型生成（006-七个随包技能允许模型调用）。
-- 子代理压缩阈值在预设注册时读取。若设置文件晚于进程启动，面板、GET 与磁盘三方一致仍无法证明该进程采用了新值。记录保存和重启顺序，区分设置回读、注册参数和实际触发（004-面板配置子代理压缩阈值）。
+- 主会话达到 `rotateAt` 时，核对检查点、同一会话内的压缩与恢复。子代理独立压缩，阈值 `subagentThresholdRatio` 在预设注册时读取。若设置文件晚于进程启动，面板、GET 与磁盘三方一致仍无法证明该进程采用了新值。记录保存和重启顺序，区分设置回读、注册参数和实际触发（004-面板配置子代理压缩阈值）。
 
 完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 

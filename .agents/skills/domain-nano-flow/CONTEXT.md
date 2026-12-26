@@ -17,7 +17,7 @@ relations:
 ### Plan 与 note
 
 **Plan**：
-承载一次工作的文档集合，由 spec 与 notes 组成，位于 `.agents/domains/{domain}/plans/{active|reference|archived}/`；生命周期表达工作阶段，note 状态表达子任务进度。本域不再定义这套模型，只沿用 dsh 域 nano-flow 的实现。
+承载一次工作的文档集合，由 spec 与 notes 组成。Plan 独立存放在 `.agents/plans/{active,reference,backup}/<目录名>/`，以 `spec.md` 头字段 `id` 的 UUID 标识。迁移目录时保留 UUID。创建、绑定和校验见 [DSH 的 Nano Flow 预设](../domain-dsh/CONTEXT.md)。
 _Avoid_：flow、工作流实例、issue 图
 
 **note**：

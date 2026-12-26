@@ -6,6 +6,8 @@ status: accepted
 
 # 014-dream按存量与盘点维护而不只吃增量
 
+> 现行实现：`nano_flow_dream` 分别盘点工作区 `active`、`reference` 下的 Plan 和 `.agents/skills/domain-<slug>/` 下的领域知识。按 Plan UUID 与会话的 `lastTurn` 读取新证据。按内容判断归属，不用全局 Plan 时间推断某个领域是否落后。归档目标为 `backup`，工作区通用经验写入 `AGENTS.md` 的 DREAM 块。下文保留原方案。
+
 ## 背景
 
 `nano_flow_dream` 的 scan 原本只输出游标之后的新 turn，Plan 的发现标准是 `log.jsonl` 存在，三个生命周期全扫。没有新 turn 时输出「没有新增 turn。」，存量 Plan 只在「无新增（只读）」段留每域一个计数——连路径都不给。于是没有新 turn 的轮次，dream 拿不到任何可处理对象，只能空转；领域文档的维护全靠提示词自觉。
