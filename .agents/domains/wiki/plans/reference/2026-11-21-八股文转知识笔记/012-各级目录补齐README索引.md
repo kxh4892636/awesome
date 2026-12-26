@@ -27,3 +27,11 @@ related_noted: []
 - 每个目录下的子目录与 `.md` 都被对应 README 列出（自查脚本逐目录比对）；
 - `docs/README.md` 不含被忽略的四个目录；
 - `pnpm build` 通过。
+
+## 2026-12-25 首页索引返工
+
+`f1e7ba4` 删除 `docs/perf.md` 后，首页仍指向该文件。Wiki 远端 `main` 提交 `918cbc8a9ad51b0f5219b3dd81461c09ed9b5a43` 仅删除 `docs/README.md` 中的 perf 链接，保留三个入口和 `onBrokenLinks: throw`。
+
+- 独立复审、冻结锁文件安装、`typecheck`、生产构建和 `git diff --check` 均通过。
+- Vercel 部署耗时 172 秒，状态为 `READY`。`https://wiki.kongxiaohan.cn/docs/` 及知识、计算机知识笔记、归档三个入口均返回 HTTP 200，正文核对通过。
+- 知识页首次等待 `load` 超过 30 秒。改等 `DOMContentLoaded` 后正文可读，直接请求也成功。
