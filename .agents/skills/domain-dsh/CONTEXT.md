@@ -200,13 +200,13 @@ _Avoid_：skills 根、扫描目录
 - [020-源码与校验扁平化重写](adr/020-源码与校验扁平化重写.md) — 核对能力目录与进程内校验的边界。
 - [011-dream找不到游标路径](questions/011-dream找不到游标路径.md) — 确认扫描与提交后推进使用同一游标。
 - [012-dream扫描提示跳过的记录](questions/012-dream扫描提示跳过的记录.md) — 判读历史格式和异常计数。
-- [GUIDE 专项维护](../../plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/007-GUIDE%20提炼跨领域判断原则.md) — 核对单文件维护的授权边界和七条原则的出处。
-- [模型超时与恢复](../../plans/active/2026-12-24-nano-flow默认调度与模型响应超时重试/002-模型响应超时主动中断并重试.md) — 核对新增 provider、恢复失败与重试的测试。
+- [GUIDE 专项维护](../../plans/reference/2026-12-21-subagent轮转阈值压缩与并行调度/007-GUIDE%20提炼跨领域判断原则.md) — 核对单文件维护的授权边界和七条原则的出处。
+- [模型超时与恢复](../../plans/reference/2026-12-24-nano-flow默认调度与模型响应超时重试/002-模型响应超时主动中断并重试.md) — 核对新增 provider、恢复失败与重试的测试。
 - [知识栏目分层](../../plans/active/2026-12-23-以判断力为核心重写learning技能/006-按知识领域分层组织知识栏目.md) — 从 learning 进入 Wiki 时，核对分类、叶领域与保留 UUID 的验收。
 - [分类后的 Anki 牌组映射](../../plans/active/2026-12-23-以判断力为核心重写learning技能/008-按知识分类迁移%20Anki%20牌组.md) — 同步前查迁移后的目录映射，避免沿用旧的 020-计算机 根组。
 - [learning 入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 查笔记与制卡的规则分工。
 - [018-cheatsheet用html分栏经chrome出png](adr/018-cheatsheet用html分栏经chrome出png.md) — 查询已移除的速查卡方案。
 - [017-pretty-doc产出飞书文档并走svg画板](adr/017-pretty-doc产出飞书文档并走svg画板.md) — 飞书文档仍由独立技能产出。
-- [005-Note面板显示绑定Plan标题](../../plans/active/2026-12-21-subagent轮转阈值压缩与并行调度/005-Note面板显示绑定Plan标题.md) — 核对标题来源、回退、收展与 ETag 验收。
+- [005-Note面板显示绑定Plan标题](../../plans/reference/2026-12-21-subagent轮转阈值压缩与并行调度/005-Note面板显示绑定Plan标题.md) — 核对标题来源、回退、收展与 ETag 验收。
 - [001-发布dsh-toolkit并真机验收](workflows/001-发布dsh-toolkit并真机验收/001-发布dsh-toolkit并真机验收.md) — 区分源码、tarball、磁盘安装与宿主进程生效。
 - [002-更新随包远程skill](workflows/002-更新随包远程skill/002-更新随包远程skill.md) — 按 SOURCE.md 检查并同步随包第三方远程 skill 到上游新提交。
