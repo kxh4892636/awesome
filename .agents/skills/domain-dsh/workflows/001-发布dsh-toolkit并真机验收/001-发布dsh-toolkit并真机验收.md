@@ -66,7 +66,7 @@ bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘�
 - 调度开关要分别验证无配置的新会话和显式关闭后重新加载的会话，后者应保持关闭。模型超时工具要检查新增 provider 的同步和关闭时各字段的恢复。设置回读与实际断流重试分开记录。
 
 - 随包技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、入口路径与技能文件哈希。`code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 应为 `modelInvocable=true`，仅手动调用的 `in-your-own-words`、`ponytail-audit`、`reframe`、`sharpen`、`show-me` 应为 `modelInvocable=false`。两组均须 `userInvocable=true`。注册通过后另记是否实测模型生成（006-七个随包技能允许模型调用）。
-- 核对原生压缩与 `/compact`：预设仅声明式保留 `dsh-compaction-basic`（无自定义 config，使用官方全部默认，含默认 `auto: true`）与 `dsh-command-compact`（提供 `/compact`）；工具包不管理任何压缩策略或阈值，也不保存压缩阈值。主会话与子代理都使用同一套原生自动压缩。触发 `/compact` 或自然达到宿主默认压缩条件后，确认会话 id 不变，日志出现 `compaction/start|summary|end` 与 `compact-checkpoint`，Plan `log.jsonl` 记录 compaction 事件；区分源码、安装件与宿主进程生效。
+- 核对原生压缩与 `/compact`：预设保留 `dsh-compaction-basic` 并把 Nano Flow 设置中的 `subagentThresholdRatio`（默认 0.4，合法范围 `(0, 1]`，持久化在 `$DSH_HOME/toolkit/nano-flow.json`）作为 `thresholdRatio` 传入，其余配置沿用官方默认（含默认 `auto: true`）；同组挂载 `dsh-command-compact`（提供 `/compact`）。主会话与子代理共用这套原生自动压缩；修改阈值后预设会用新值重新注册，新会话生效，已有会话及其子代理保持旧值，不需要重启 DSH。触发 `/compact` 或自然达到配置的压缩阈值后，确认会话 id 不变，日志出现 `compaction/start|summary|end` 与 `compact-checkpoint`，Plan `log.jsonl` 记录 compaction 事件；区分源码、安装件与宿主进程生效。
 
 完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
 

@@ -124,23 +124,23 @@ _Avoid_：状态先行、实时逐条写
 _Avoid_：当前 Plan、任务上下文
 
 **生效上限**：
-toolkit 面板「Nano Flow 设置」只维护 9 项文档上限（另有独立「模型响应超时设置」维护 `modelIdleTimeoutSec`），数值持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
+toolkit 面板「Nano Flow 设置」维护 10 项：9 项文档上限与 `subagentThresholdRatio` 压缩阈值（另有独立「模型响应超时设置」维护 `modelIdleTimeoutSec`），数值持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
 
-面板的整组恢复默认与单字段复位只改表单草稿，保存后写入磁盘。`contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS` 定义文档出厂值。spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / DREAM 块 21 KiB。工具包不管理任何压缩策略或阈值，`$DSH_HOME/toolkit/nano-flow.json` 不保存压缩阈值；压缩完全由宿主原生压缩的默认行为决定。
+面板的整组恢复默认与单字段复位只改表单草稿，保存后写入磁盘。`contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS` 定义出厂值。spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / DREAM 块 21 KiB；`subagentThresholdRatio` 默认 0.4，合法范围 `(0, 1]`。它传给 `nano-flow` 预设的 `compaction-basic` 的 `thresholdRatio`，保存时会注销旧预设并用新阈值重新注册：新会话生效，已有会话及其子代理保持旧阈值；不需要重启 DSH。
 
 note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
 _Avoid_：魔法数字、硬编码阈值
 
 **上下文重置**：
 
-主会话与子代理都直接使用预设声明式保留的 `@deepseek-ai/dsh-compaction-basic` 原生自动压缩：不传 config，沿用官方全部默认（包括默认 `auto: true`），不单独设置 `retainRatio` 或阈值；同组挂载 `@deepseek-ai/dsh-command-compact`，恢复 `/compact` 命令。压缩沿用同一会话和活体 agent，由原生引擎写入 `compaction/start|summary|end` 与 `compact-checkpoint` 替换消息。插件不再监听压力、不再手写 `agent/pre-step` 的 `compactIfNeeded`，`rotate.ts` 轮转及检查点/恢复/暂存队列流程已删除；工具包不管理任何压缩策略或阈值。Plan `log.jsonl` 仍把 `compaction/end` / `compaction/summary` 记为 `kind: "compaction"` 事件。
+主会话与子代理都直接使用预设声明式保留的 `@deepseek-ai/dsh-compaction-basic` 原生自动压缩：预设把 Nano Flow 设置中的 `subagentThresholdRatio`（默认 0.4，合法范围 `(0, 1]`）作为 `thresholdRatio` 传入，不单独设置 `retainRatio`，其余沿用官方默认（包括默认 `auto: true`）；同组挂载 `@deepseek-ai/dsh-command-compact`，恢复 `/compact` 命令。压缩沿用同一会话和活体 agent，由原生引擎写入 `compaction/start|summary|end` 与 `compact-checkpoint` 替换消息。插件不监听压力，也不手写 `agent/pre-step` 的 `compactIfNeeded`，`rotate.ts` 轮转及检查点/恢复/暂存队列流程已删除；修改阈值会重新注册预设，新会话生效，已有会话及其子代理保持旧阈值。Plan `log.jsonl` 仍把 `compaction/end` / `compaction/summary` 记为 `kind: "compaction"` 事件。
 _Avoid_：建新会话、归档、删除会话日志、改 `session.v4.jsonl.zstd`
 
 **子代理压力压缩**：
 
-子代理与主会话共用上述 `dsh-compaction-basic` 原生自动压缩（无自定义 config，官方默认含 `auto: true`），不再由插件在 `agent/pre-step` 手写 `compactIfNeeded`，也没有独立子代理阈值或自定义 `retainRatio`；工具包不管理任何压缩策略或阈值。
+子代理与主会话共用上述 `dsh-compaction-basic` 原生自动压缩（`thresholdRatio` 来自 Nano Flow 设置，其余配置沿用官方默认且含 `auto: true`），不再由插件在 `agent/pre-step` 手写 `compactIfNeeded`，也没有独立子代理阈值或自定义 `retainRatio`。
 
-> 纠正（2026-12-28，压缩完全交给原生）：删除主会话 `rotate.ts` 轮转和插件手写 `pre-step compactIfNeeded`；main/sub 都使用 `dsh-compaction-basic` 原生自动压缩，预设仅声明式保留 `compaction-basic`（无 config，使用官方默认）与 `command-compact`；工具包不管理任何压缩策略或阈值，也不保存压缩阈值；Plan compaction 事件日志保留。
+> 纠正（2026-12-28，压缩完全交给原生）：删除主会话 `rotate.ts` 轮转和插件手写 `pre-step compactIfNeeded`；main/sub 都使用 `dsh-compaction-basic` 原生自动压缩，预设保留 `compaction-basic`（接收 `thresholdRatio`，默认 0.4，来自 Nano Flow 设置）与 `command-compact`；`subagentThresholdRatio` 持久化在 `$DSH_HOME/toolkit/nano-flow.json`，保存后重新注册预设、新会话生效；Plan compaction 事件日志保留。
 
 **恢复只读**：
 用户说“恢复”“继续”且会话还没加载 Plan 时先调用 `nano_flow_bind` 绑定目标 Plan，再只读加载：读 `spec.md` 与 `notes_index.md`，报告进度与可推进队列；除 bind 的会话绑定外不写文件、不执行 note。恢复报告之后的第一条用户消息才放行；用户已在恢复消息里给出具体任务时不等待这条放行，bind 后直接执行该任务。
