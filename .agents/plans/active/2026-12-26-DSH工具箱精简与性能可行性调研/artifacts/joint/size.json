@@ -1,0 +1,13 @@
+{"commit":"198167d361ca2f416f6845819e350d5f81b44518","node":"v24.21.0","ts":"6.0.3","files":34,"changed":[{"path":"src/host/model-timeout.ts","physical":[224,196],
+"sloc":[209,183]},
+{"path":"src/host/store.ts","physical":[187,188],
+"sloc":[181,182]},
+{"path":"src/nano-flow/dream/scan.ts","physical":[579,580],
+"sloc":[572,573]}],
+"scopes":[{"name":"plugin","physical":[6282,6256],
+"sloc":[6057,6033]},
+{"name":"authored","physical":[6683,6657],
+"sloc":[6401,6377]},
+{"name":"shippedScriptsAndPlugin","physical":[29332,29306],
+"sloc":[26590,26566]}],
+"coverage" :{"lines" :{"total":3200,"covered":3161,"skipped":0,"pct":98.78},"statements" :{"total":3870,"covered":3760,"skipped":0,"pct":97.15},"functions" :{"total":790,"covered":770,"skipped":0,"pct":97.46},"branches" :{"total":2896,"covered":2670,"skipped":0,"pct":92.19},"branchesTrue" :{"total":0,"covered":0,"skipped":0,"pct":100}}}

@@ -1,0 +1,190 @@
+diff --git a/src/host/model-timeout.ts b/src/host/model-timeout.ts
+index 2c24b791..682c0f4c 100644
+--- a/src/host/model-timeout.ts
++++ b/src/host/model-timeout.ts
+@@ -21,70 +21,57 @@ export type HostSettings = {
+   mutate(ns: string, ops: readonly SettingsPathOp[], expectedRevision?: number): Promise<void>;
+ };
+ 
+-export type ModelTimeoutTarget = {
++export type ModelTimeoutRestore = {
+   readonly ns: string;
+   readonly path: readonly string[];
+-  readonly current: number;
+   readonly userValue?: number;
++};
++export type ModelTimeoutTarget = ModelTimeoutRestore & {
++  readonly current: number;
+   readonly revision: number;
+ };
+ 
+-export type ModelTimeoutRestore = {
+-  readonly ns: string;
+-  readonly path: readonly string[];
+-  readonly userValue?: number;
++const timeoutAt = (value: unknown, path: readonly string[]): number | undefined => {
++  const n = path.reduce<unknown>(
++    (v: unknown, k: string): unknown => (isRecord(v) ? v[k] : undefined),
++    value,
++  );
++  return typeof n === "number" && Number.isFinite(n) ? n : undefined;
+ };
+ 
+-const readAt = (value: unknown, path: readonly string[]): unknown =>
+-  path.reduce<unknown>((node, key) => (isRecord(node) ? node[key] : undefined), value);
+-
+-const readNumber = (value: unknown): number | undefined =>
+-  typeof value === "number" && Number.isFinite(value) ? value : undefined;
+-
+ export const findModelTimeoutTargets = (
+   descriptors: readonly HostSettingsDescriptor[],
+ ): ModelTimeoutTarget[] => {
+   const targets: ModelTimeoutTarget[] = [];
+-  for (const descriptor of descriptors) {
++  for (const { ns, revision, value, user } of descriptors) {
+     const add = (path: readonly string[]): void => {
+-      const current = readNumber(readAt(descriptor.value, path));
++      const current = timeoutAt(value, path);
+       if (current === undefined) return;
+-      const userValue = readNumber(readAt(descriptor.user, path));
+-      targets.push({
+-        ns: descriptor.ns,
+-        path,
+-        current,
+-        revision: descriptor.revision,
+-        ...(userValue === undefined ? {} : { userValue }),
+-      });
++      const userValue = timeoutAt(user, path);
++      targets.push({ ns, path, current, revision, ...(userValue !== undefined && { userValue }) });
+     };
+     add(["streamIdleTimeoutMs"]);
+-    const providers = isRecord(descriptor.value) ? descriptor.value["providers"] : undefined;
+-    if (isRecord(providers)) {
+-      for (const provider of Object.keys(providers)) {
+-        add(["providers", provider, "streamIdleTimeoutMs"]);
+-      }
+-    }
++    const providers = isRecord(value) && value["providers"];
++    if (isRecord(providers))
++      for (const key of Object.keys(providers)) add(["providers", key, "streamIdleTimeoutMs"]);
+   }
+   return targets;
+ };
+ 
+-const restoreKey = (ns: string, path: readonly string[]): string =>
++const restoreKey = ({ ns, path }: ModelTimeoutRestore): string =>
+   `${ns}\u0000${path.join("\u0000")}`;
+ 
+ export const captureModelTimeoutRestore = (
+   settings: HostSettings,
+   existing: readonly ModelTimeoutRestore[] = [],
+ ): ModelTimeoutRestore[] => {
+-  const seen = new Set(existing.map((entry) => restoreKey(entry.ns, entry.path)));
+-  const added = findModelTimeoutTargets(settings.describe())
+-    .filter((target) => !seen.has(restoreKey(target.ns, target.path)))
+-    .map(({ ns, path, userValue }) => ({
+-      ns,
+-      path,
+-      ...(userValue === undefined ? {} : { userValue }),
+-    }));
+-  return [...existing, ...added];
++  const seen = new Set(existing.map(restoreKey));
++  const out = [...existing];
++  for (const { current: _current, revision: _revision, ...entry } of findModelTimeoutTargets(
++    settings.describe(),
++  ))
++    if (!seen.has(restoreKey(entry))) out.push(entry);
++  return out;
+ };
+ 
+ const validateSeconds = (seconds: number): number => {
+@@ -98,61 +85,46 @@ const isConflict = (error: unknown): boolean =>
+   isRecord(error) &&
+   (error["code"] === "SETTINGS_CONFLICT" || error["name"] === "SettingsConflictError");
+ 
+-export const syncModelIdleTimeout = async (
++const writeTimeout = async (
+   settings: HostSettings,
+-  seconds: number,
++  request: { seconds: number } | { restore: readonly ModelTimeoutRestore[] },
+ ): Promise<void> => {
+-  const ms = validateSeconds(seconds);
+-  let attempt = 0;
+-  while (true) {
+-    const targets = findModelTimeoutTargets(settings.describe());
+-    const groups = new Map<string, { revision: number; ops: SettingsPathOp[] }>();
+-    for (const target of targets) {
+-      if (target.current === ms) continue;
+-      const group = groups.get(target.ns) ?? { revision: target.revision, ops: [] };
+-      group.ops.push({ op: "set", path: target.path, value: ms });
+-      groups.set(target.ns, group);
++  const change = "seconds" in request ? validateSeconds(request.seconds) : request.restore;
++  if (typeof change !== "number" && !change.length) return;
++  for (let attempt = 0; ; attempt++) {
++    const docs = settings.describe();
++    const groups = new Map<string, SettingsPathOp[]>();
++    const revisions = new Map<string, number>();
++    const add = (ns: string, path: readonly string[], value?: number): void => {
++      const ops = groups.get(ns) ?? [];
++      ops.push(value === undefined ? { op: "unset", path } : { op: "set", path, value });
++      groups.set(ns, ops);
++    };
++    if (typeof change === "number") {
++      for (const { ns, path, current, revision } of findModelTimeoutTargets(docs)) {
++        if (current === change) continue;
++        if (!groups.has(ns)) revisions.set(ns, revision);
++        add(ns, path, change);
++      }
++    } else {
++      for (const { ns, revision } of docs) revisions.set(ns, revision);
++      for (const { ns, path, userValue } of change) if (revisions.has(ns)) add(ns, path, userValue);
+     }
+-    if (groups.size === 0) return;
+     try {
+-      for (const [ns, group] of groups) await settings.mutate(ns, group.ops, group.revision);
++      for (const [ns, ops] of groups) await settings.mutate(ns, ops, revisions.get(ns));
+       return;
+     } catch (error) {
+-      if (attempt++ === 0 && isConflict(error)) continue;
+-      throw error;
++      if (attempt || !isConflict(error)) throw error;
+     }
+   }
+ };
+ 
+-export const restoreModelIdleTimeout = async (
++export const syncModelIdleTimeout = (settings: HostSettings, seconds: number): Promise<void> =>
++  writeTimeout(settings, { seconds });
++export const restoreModelIdleTimeout = (
+   settings: HostSettings,
+   restore: readonly ModelTimeoutRestore[],
+-): Promise<void> => {
+-  if (restore.length === 0) return;
+-  let attempt = 0;
+-  while (true) {
+-    const revisions = new Map(settings.describe().map((d) => [d.ns, d.revision]));
+-    const groups = new Map<string, SettingsPathOp[]>();
+-    for (const entry of restore) {
+-      if (!revisions.has(entry.ns)) continue;
+-      const ops = groups.get(entry.ns) ?? [];
+-      ops.push(
+-        entry.userValue === undefined
+-          ? { op: "unset", path: entry.path }
+-          : { op: "set", path: entry.path, value: entry.userValue },
+-      );
+-      groups.set(entry.ns, ops);
+-    }
+-    if (groups.size === 0) return;
+-    try {
+-      for (const [ns, ops] of groups) await settings.mutate(ns, ops, revisions.get(ns));
+-      return;
+-    } catch (error) {
+-      if (attempt++ === 0 && isConflict(error)) continue;
+-      throw error;
+-    }
+-  }
+-};
++): Promise<void> => writeTimeout(settings, { restore });
+ 
+ export const createModelTimeoutTool = (options: {
+   readonly seconds: () => number;
