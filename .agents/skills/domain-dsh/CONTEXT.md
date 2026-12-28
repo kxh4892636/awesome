@@ -124,23 +124,23 @@ _Avoid_：状态先行、实时逐条写
 _Avoid_：当前 Plan、任务上下文
 
 **生效上限**：
-toolkit 面板「Nano Flow 设置」维护的数值来源，持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
+toolkit 面板「Nano Flow 设置」只维护 9 项文档上限（另有独立「模型响应超时设置」维护 `modelIdleTimeoutSec`），数值持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
 
-面板的整组恢复默认与单字段复位只改表单草稿，保存后写入磁盘。`contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS` 定义文档出厂值。spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / DREAM 块 21 KiB。两种压缩阈值的生效时机见「上下文重置」（004-面板配置子代理压缩阈值）。
+面板的整组恢复默认与单字段复位只改表单草稿，保存后写入磁盘。`contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS` 定义文档出厂值。spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / DREAM 块 21 KiB。工具包不管理任何压缩策略或阈值，`$DSH_HOME/toolkit/nano-flow.json` 不保存压缩阈值；压缩完全由宿主原生压缩的默认行为决定。
 
 note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
 _Avoid_：魔法数字、硬编码阈值
 
 **上下文重置**：
 
-保持同一会话和活体 agent，经[压力监听与 controller 包装](../../../repos/dsh-toolkit/src/nano-flow/rotate.ts)自动轮转：订阅 `sessionProjections.onChanged` 的 `contextPressure`，挂载时扫描一次 live sessions，设置面板更新（订阅设置存储）时复查全部 live sessions；只处理主会话（非 subagent、delegationDepth 为 0）、实际组合预设为 `nano-flow`、有活体 agent 且能取到 `compaction.compactNow` 的会话，按 `projectedTokens ?? pressureTokens >= contextWindow * rotateAt` 判越线。agent 或预设暂不匹配不写锁存，后续高压事件可重试；缺压缩服务按高压期去重 warn 一次。越线确认目标后登记 pending 并按存活会话对象写入高水位锁存（WeakSet，不设淘汰容量），不强杀正在执行的工具或流式输出：若 `agent.status === "running"` 且宿主 `inbox.nextTurn` 为空，直接以 `mode: "steer"` 注入前置检查点（告知即将执行轮转，暂停进行中任务、更新 `spec.md` 与 note 后结束本轮），在下一 step 边界介入并等当前 turn 正常 `turn/end`（若 `steer` 落盘前原 turn 已结束则改等新 turn）；空闲、未暴露 `status` 或 `inbox.nextTurn` 已有预存消息时先等 `agent.whenIdle`（10 分钟超时）再以 `mode: "queue"` 注入检查点。检查点拒绝、异常结束（`aborted`/`error`/`blocked`）或超时只 warn、按 `rpcId` 清理 `inbox` 中未消费的残留检查点消息并中止本次轮转（不压缩、不误发后置恢复）；正常结束后等空闲调 `compactNow`（失败只 warn），再以 `mode: "queue"` 注入后置恢复（告知轮转已结束，读 `spec.md` 与 `notes_index.md`、执行 `nano_flow_check`，有未完成任务则继续执行），宿主 `accepted` 即收尾放行。后置恢复开头固定一行 `/kxh-flow`，宿主把该恢复消息记为 `source.kind === "user"`，恢复轮即按技能手势注入 kxh-flow 技能正文（[question 019](questions/019-轮转后输入里的skill手势还触发吗.md)）。登记起同会话新到的 queue 请求延后确认并保留各自 `AbortSignal`：入队前已中止直接拒绝，等待中取消移出 FIFO 并拒绝原 Promise 且不再投递；收尾用各调用者原 receiver 与原信号调用真实 `prompt` 准入并结算原 Promise（排在后置恢复之后）。steer 与其他会话不截。压缩后记录是否降压（`lowered`），收尾若未降压且仍高则保持锁存，已降压则清锁存，若放行期续跑已再次越线则立即补触发二次轮转。关闭开关中止后续注入并按序结算暂存请求。轮转不换会话，子 agent 与后台 job 原样存活。
+主会话与子代理都直接使用预设声明式保留的 `@deepseek-ai/dsh-compaction-basic` 原生自动压缩：不传 config，沿用官方全部默认（包括默认 `auto: true`），不单独设置 `retainRatio` 或阈值；同组挂载 `@deepseek-ai/dsh-command-compact`，恢复 `/compact` 命令。压缩沿用同一会话和活体 agent，由原生引擎写入 `compaction/start|summary|end` 与 `compact-checkpoint` 替换消息。插件不再监听压力、不再手写 `agent/pre-step` 的 `compactIfNeeded`，`rotate.ts` 轮转及检查点/恢复/暂存队列流程已删除；工具包不管理任何压缩策略或阈值。Plan `log.jsonl` 仍把 `compaction/end` / `compaction/summary` 记为 `kind: "compaction"` 事件。
 _Avoid_：建新会话、归档、删除会话日志、改 `session.v4.jsonl.zstd`
 
 **子代理压力压缩**：
 
-[预设插件](../../../repos/dsh-toolkit/src/nano-flow/plugin.ts) 在 `agent/pre-step` 对 `origin === "subagent"` 或 `delegationDepth > 0` 的任务调用原生 `compactIfNeeded(agent, "pressure", signal)`，覆盖 spawn、fork 与嵌套委派。`auto: false`，`retainRatio` 为 0.13，实际触发点还受输出预留和 headroom 限制。主会话沿用检查点、空闲时 `compactNow`、后置恢复的流程，不能用 0.13 推算其保留量（001-subagent支持轮转阈值压缩）。
+子代理与主会话共用上述 `dsh-compaction-basic` 原生自动压缩（无自定义 config，官方默认含 `auto: true`），不再由插件在 `agent/pre-step` 手写 `compactIfNeeded`，也没有独立子代理阈值或自定义 `retainRatio`；工具包不管理任何压缩策略或阈值。
 
-> 纠正（2026-12-23，004-面板配置子代理压缩阈值）：主会话 `rotateAt` 默认 0.55，保存会复查活跃会话。子代理阈值 `subagentThresholdRatio` 可独立配置，范围 `(0.13, 1]`，默认及旧配置缺项时取 0.4。保存后重启 DSH，下次预设注册才读取。面板回显只能证明设置值。
+> 纠正（2026-12-28，压缩完全交给原生）：删除主会话 `rotate.ts` 轮转和插件手写 `pre-step compactIfNeeded`；main/sub 都使用 `dsh-compaction-basic` 原生自动压缩，预设仅声明式保留 `compaction-basic`（无 config，使用官方默认）与 `command-compact`；工具包不管理任何压缩策略或阈值，也不保存压缩阈值；Plan compaction 事件日志保留。
 
 **恢复只读**：
 用户说“恢复”“继续”且会话还没加载 Plan 时先调用 `nano_flow_bind` 绑定目标 Plan，再只读加载：读 `spec.md` 与 `notes_index.md`，报告进度与可推进队列；除 bind 的会话绑定外不写文件、不执行 note。恢复报告之后的第一条用户消息才放行；用户已在恢复消息里给出具体任务时不等待这条放行，bind 后直接执行该任务。
