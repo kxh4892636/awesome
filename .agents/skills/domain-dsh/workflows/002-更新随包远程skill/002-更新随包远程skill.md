@@ -45,12 +45,14 @@ node .agents/skills/domain-dsh/workflows/002-更新随包远程skill/scripts/che
 2. **清空再拷入**：保留目录内 `SOURCE.md`，删除该目录下其余旧文件后再从上游 `<路径>` 原样复制，避免上游已删文件残留；同时复制上游仓根 `LICENSE`（以及 `SOURCE.md` 声明的其他根许可文件）。
 3. **重放本地差异**：
    - 剔除会被本仓 `vp test src` 当作 Vitest 用例误扫的上游非 Vitest 测试文件（例如 `hallmark` 删 5 个 `node:test` 的 `*.test.mjs`，但保留 `refcheck.mjs` 依赖的 `scripts/fixtures/`）。
-   - 保留需要限手动调用的 frontmatter `disable-model-invocation: true`（DSH 只认 frontmatter，不读 `agents/openai.yaml`，见 [013-随包skill缺description被静默丢弃](../../questions/013-随包skill缺description被静默丢弃.md)）。
+   - 按 `SOURCE.md` 保留手动与模型调用的差异。
    - 重放 `SOURCE.md` 记录的其余差异；若上游已对齐且差异不再需要，移除差异并同步更新说明。
 4. **核对 DSH 解析与打包契约**：
-   - 核 `SKILL.md` frontmatter（按 `src/nested-skill/parse.ts`）：`name` 为 kebab-case 且等于目录名；`description` 为非空字符串；不含旧键 `disableModelInvocation` / `modelInvocable` / `userInvocable`。
-   - 核 `scripts/copy-nano-flow-assets.mjs` 的 `EXCLUDED_ASSET`（跳过 `*.test.*`、`*.d.m?ts`、`*test-support.*`），确认上游新增的运行时文件不会被打包过滤掉。
+   - 按问题 013 核对 `SKILL.md` 的注册名、描述和调用开关。
+   - 用 `scripts/copy-nano-flow-assets.mjs` 的 `shouldCopyAsset` 核对运行时依赖，确认新增文件不会被过滤。
 5. **更新 `SOURCE.md` 并清理临时目录**：把新提交的完整 40 位 SHA、提交日期与最新差异说明写回 `SOURCE.md`，删除 `.temp/` 下的克隆目录。
+
+> 纠正（2026-12-29，toolkit `fc70e71` 的 `skills.ts`、`nano-flow.test.ts` 与打包脚本）：随包注册名取自技能头。旧的 `assembly/runtime.test.ts` 和 `EXCLUDED_ASSET` 已不适用。
 
 完成条件：目标 skill 目录与上游目标提交逐字一致（仅含 `SOURCE.md` 声明的差异），`SOURCE.md` 已更新，`.temp/` 已清理。
 
@@ -58,7 +60,7 @@ node .agents/skills/domain-dsh/workflows/002-更新随包远程skill/scripts/che
 
 1. 核对 `repos/dsh-toolkit/vite.config.ts` 的 `lint.ignorePatterns` 与 `fmt.ignorePatterns` 覆盖目标目录（仅目录新增或改名时补充；若 `.prettierignore` 已有对应项一并对齐）。
 2. 检查仓内耦合点：
-   - `src/nano-flow/assembly/runtime.test.ts` 的随包技能清单与 `invocable(...)` 断言（仅在技能增删、改名或 `disable-model-invocation` 变化时同步）；
+   - `src/nano-flow/nano-flow.test.ts` 中 `skills.ts` 用例按注册名检查 `list` 和 `get`。核实目标技能是否在参数表内。表外技能单独验证两个入口的调用策略和正文。
    - 本仓其他 skill 对被更新 skill 的依赖契约（例如 `pretty-doc` 依赖 `diagram-design` 的输出或脚本约定）；
    - `repos/dsh-toolkit/README.md` 的随包 skill 清单（增删或改名时同步）。
 
@@ -74,7 +76,7 @@ pnpm test
 pnpm build
 ```
 
-1. 确认三条命令全部通过，且 `dist/nano-flow/skills/<name>/SKILL.md` 与变更资产已生成。
+1. 确认三条命令全部通过，且 `dist/nano-flow/skills/<目录>/SKILL.md` 与变更资产已生成。
 2. 审阅 `git status` 与 `git diff --stat`，确认只改了目标 skill 及必要的配套文件，无未清理的临时文件或被格式化改写的第三方原文。
 3. 按精确文件清单 `git add` 并提交（例如 `chore(skills): sync <name> to <short-sha>`）；只提交源码，不顺手升版、打包或安装。
 
@@ -83,9 +85,7 @@ pnpm build
 ## 已知坑
 
 - **`vp test src` 误扫上游测试**：Vitest 会收集 `src/` 下所有 `*.test.*`（含 `.test.mjs`），上游使用 `node:test` 等框架的测试文件必须剔除，否则测试失败。
-- **`description` 为空被静默丢弃**：YAML 中 `description:` 留空会解析为 `null`，包内 provider 直接跳过该目录且不报错，靠 `runtime.test.ts` 的清单断言拦住。
 - **多 skill 仓库的假更新**：`HEAD` 推进常来自同仓其他 skill，先看子路径 diff 再决定是否同步，避免只改提交号却无内容变化。
-- **只读 `agents/openai.yaml` 无效**：DSH 运行时不读取 `policy.allow_implicit_invocation`，限制手调必须写在 `SKILL.md` frontmatter 的 `disable-model-invocation: true`。
 
 ## 相关
 

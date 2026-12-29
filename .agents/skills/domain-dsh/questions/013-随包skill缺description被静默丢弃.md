@@ -5,28 +5,19 @@ description: 'SKILL.md 的 frontmatter 缺 description 或写成空值，包内 
 
 # 013-随包skill缺description被静默丢弃
 
-## 现象
+## 排查顺序
 
-在 `repos/dsh-toolkit/src/nano-flow/skills/<name>/SKILL.md` 新建了 skill，装包并刷新后斜杠菜单里没有它，日志与 `nano_flow_check` 也都不报错。
+1. 在目标 profile 的 `dist/nano-flow/skills/<目录>/SKILL.md` 核对 YAML 头。随包 provider 逐个读取技能目录，跳过文件缺失、不可读或解析失败的条目。`description:` 留空会解析成 `null`，因此注册表里没有该技能。
+2. 按 `name` 查注册表。名称只接受小写英文字母或数字组成的段，段间用单个短横线连接。`description` 必须是非空字符串。旧键 `disableModelInvocation`、`modelInvocable`、`userInvocable` 或无法解析的调用开关也会使整条失效。
+3. 已注册但某个入口不可用时，核对 `disable-model-invocation` 和 `user-invocable`。前者为 `true` 时禁止模型调用，后者为 `false` 时关闭手动入口。两者省略时均可调用。随包解析器只读 Markdown 头，不读 `agents/openai.yaml`。
 
-## 原因
+> 纠正（2026-12-29，006-七个随包技能允许模型调用、toolkit `src/nested-skill/parse.ts` 与 `src/nano-flow/skills.ts`）：注册名来自 `name`，无需与目录同名。例如 `kxh-learning` 注册为 `learning`。
 
-包内 provider 逐个目录读 `SKILL.md`，调用 `parseSkillText`（`src/nested-skill/parse.ts`）：`name` 与 `description` 必须都是**非空字符串**，任一缺失就返回 `undefined`，provider 随即 `continue`。
+## 修复后验证
 
-`description:` 后面留空时，YAML 解析出的是 `null` 而不是字符串，于是整个 skill 被当成「不是 skill」。校验器只管领域文档，不管包内 skill 的 frontmatter，所以全程静默。
+同一模块按技能根目录缓存非空清单和正文。若只漏了一项，修好文件后在原进程重建同路径 provider 仍可能读到旧清单。目录读取失败或整份清单为空时，下次查询会重试。
 
-## 处理
-
-- `description` 必填且非空，写清「什么时候用 + 做什么」。
-- 人手调的 skill 在 frontmatter 加 `disable-model-invocation: true`——DSH 只认这一处。宿主包里没有任何代码读 `agents/openai.yaml` 的 `policy.allow_implicit_invocation`（2026-11-19 全包 grep 零命中；`nested-skill/parse.ts` 与 `dsh-skill-filesystem` 都只看 frontmatter）。
-- 少这个字段不会让 skill 从目录里消失，只是它能被模型选中并加载；只有「缺 `description`」才是静默丢弃。
-- 目录名必须等于 frontmatter 的 `name`，且是 kebab-case。
-
-## 验证
-
-`node --input-type=module -e "import {parse as p} from 'yaml'; console.log(p('name: x\ndescription:\n').description)"` → `null` 即会被丢弃。
-
-装包后核对 `~/.dsh/profiles/<profile>/node_modules/@kxh4892636/dsh-toolkit/dist/nano-flow/skills/<name>/SKILL.md` 的 frontmatter 是否为非空 description。
+用新进程加载实际安装件，按注册名核对 `list` 返回的调用策略和 `get` 读取的正文。再从目标宿主核对注册路径。`nano_flow_check` 不检查随包技能。
 
 ## 相关
 

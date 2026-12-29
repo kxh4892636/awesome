@@ -9,7 +9,7 @@ description: '工作区统一工具链（vite-plus，内置 vite/vitest/tsdown�
 
 要把某个子仓的 `vite-plus`（连带 `vite` → `vite-plus-core`、`vitest`、`@vitest/*`、tsdown）跨大版本对齐时，例如 0.2.6 → 1.0.0（内置 Vitest 5、tsdown 0.23）。只动单个包的小版本调整不必走这套。
 
-> 纠正（2026-11-15，common/2026-11-14-拆分单仓为多仓库 seq 2214-2344）：2026-11-14 拆仓后容器仓不再有 `package.json` / `pnpm-workspace.yaml` / 锁文件，catalog 已固化成显式版本（[ADR 002](../../adr/002-容器仓只做工作区管理.md)）。本文按「工作区根」写的操作改成**逐 `repos/<名>` 执行**，`vp run -r` 改由各仓自己的脚本承担。
+> 纠正（2026-11-15，拆分单仓为多仓库 003-子仓独立化改造）：2026-11-14 拆仓后容器仓不再有 `package.json` / `pnpm-workspace.yaml` / 锁文件，catalog 已固化成显式版本（[ADR 002](../../adr/002-容器仓只做工作区管理.md)）。本文按「工作区根」写的操作改成**逐 `repos/<名>` 执行**，`vp run -r` 改由各仓自己的脚本承担。
 
 ## 步骤
 

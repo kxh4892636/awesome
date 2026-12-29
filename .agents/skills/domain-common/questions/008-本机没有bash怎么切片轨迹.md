@@ -1,49 +1,45 @@
 ---
 name: '008-本机没有bash怎么切片轨迹'
-description: '随包 dream 文档让人用 bash + python3 切片 log.jsonl，本机只有 pwsh；改走 here-string 管道喂 python3，dsh 轨迹的 seq 是区间二元组。'
+description: '在 PowerShell 中用 Python 3 按会话和轮次核对 dream 已扫描的 v2 对话，排查正文为空或串入子代理记录的原因。'
 ---
 
 # 008-本机没有bash怎么切片轨迹
 
-## 问题
+先读 Plan 和笔记。仅在获准复核且仍缺证据时，按 `dream` 的 `scan` 结果定位目标会话和轮次。无增量时用存量 Plan 复核。
 
-随包 dream 文档让人用 `bash` 切片轨迹：
+> 纠正（2026-12-29，通用日志格式 v2 重写 002）：主会话与子代理共用文件，轮次只在会话内唯一。旧脚本读顶层 `user`、`assistant` 会得到空正文。v2 对话正文在 `input.text`、`output.text`，按 `sessionId` 和 `turn` 定位。
 
-- dsh：`repos/dsh-toolkit/src/nano-flow/skills/kxh-dream/reference/轨迹.md`，给的是 `@bash … <<'PY'` 起手式。
+## PowerShell 示例
 
-本机（Windows）没有 `bash`：`Get-Command bash` 无结果，`@bash` 也不是本会话能用的工具。照抄示例会先卡在起手式，误判成「轨迹读不了」。
-
-## 答案
-
-`python3` 可用（`C:\Users\kxh\.local\bin\python3.exe`），shell 换成 pwsh，脚本走 here-string 管道喂给 `python3` 的 stdin：
+从工作区根目录执行。将 `$plan` 换成扫描列出的 Plan 相对路径，填入对应会话和扫描范围内的一轮。PowerShell 用单引号 here-string 把脚本传给 Python 3，结束标记必须顶格。
 
 ```powershell
-$p = '.agents/domains/dsh/plans/reference/<plan>/log.jsonl'
+$plan = '.agents/plans/active/<计划目录>'
+$session = '<扫描列出的会话>'
+$turn = 1
 @'
 import json, sys
-for line in open(sys.argv[1], encoding='utf-8'):
-    try: r = json.loads(line)
-    except Exception: continue
-    if r.get('type') != 'turn': continue
-    print('## turn', r.get('turn'), r.get('seq'))
-    print('USER:', (r.get('user') or '')[:2000])
-    print('ASSISTANT:', (r.get('assistant') or '')[:4000])
-'@ | python3 - $p
+path, session, turn = sys.argv[1:]
+turn = int(turn)
+with open(path, encoding="utf-8") as records:
+    for line in records:
+        if not line.strip():
+            continue
+        r = json.loads(line)
+        if not isinstance(r, dict) or r.get("v") != 2 or r.get("type") != "turn":
+            continue
+        if r.get("sessionId") == session and r.get("turn") == turn:
+            print("USER:", r["input"]["text"][:2000])
+            print("ASSISTANT:", r["output"]["text"][:4000])
+            break
+    else:
+        sys.exit("未找到指定会话和轮次")
+'@ | python -X utf8 - (Join-Path $plan 'log.jsonl') $session $turn
 ```
 
-要点：
-
-- pwsh 的 here-string `@'` … `'@` 必须顶格收尾，脚本里不要再带 `<<'PY'` 那套 bash 写法。
-- dsh 的 turn 记录里 `seq` 是**区间二元组** `[lo, hi]`（如 `[103, 139]`），与 scan 报的 `103..139` 对应；按 `turn` 过滤比按 `seq` 省事。
-- 若遇到非 `type: "turn"` 的记录，该脚本跳过属于正常行为（见 [dsh 012](../../domain-dsh/questions/012-dream扫描提示跳过的记录.md)）。
-
-## 验证
-
-```powershell
-Get-Command bash        # 无结果
-python3 --version       # 有输出
-```
+示例只打印该轮对话摘要。未命中时复核路径、会话和轮次。解析失败或字段缺失时按扫描报告核对异常，不能将该轮计为已处理。需要对照事件或工具调用时，按随包 `dream` 的轨迹说明查阅。
 
 ## 相关
 
-- [012-dream扫描提示跳过的记录](../../domain-dsh/questions/012-dream扫描提示跳过的记录.md) — 「非 turn 记录」被跳过的解析口径说明。
+- [002-适配dream游标扫描与技能文档为纯v2](../../../plans/backup/2026-12-11-通用日志格式v2重写/002-适配dream游标扫描与技能文档为纯v2.md) — 核对格式迁移与轮次口径。
+- [012-dream扫描提示跳过的记录](../../domain-dsh/questions/012-dream扫描提示跳过的记录.md) — 区分旧格式、坏行、无效轮次与正常的会话和事件记录。

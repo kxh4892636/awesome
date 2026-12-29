@@ -20,7 +20,7 @@
 | [014-轮转为何绑定到已归档Plan](014-轮转为何绑定到已归档Plan.md) | 迁移后看板或轨迹指向异常时按 UUID 核对工作区，区分旧版轮转继承路径的故障。 |
 | [015-Windows上单测假红的两处平台假设](015-Windows上单测假红的两处平台假设.md) | dsh-toolkit 在 Windows 上跑 test 假红：layering 用 URL.pathname 取源码目录得到 /C:/…，plan-log 用 POSIX 字面量做预期路径、与 join 结果不等；两处都改成平台无关写法。 |
 | [016-回合外墓碑会让会话日志加载失败](016-回合外墓碑会让会话日志加载失败.md) | 在 turn/end 之后追加空内容 system/message 墓碑，写入时能过、冷读时 v4 关系校验判整条历史损坏；修复要把它挪回所属回合最后一个 step 内并重排 seq。 |
-| [017-定时投递的dream取不到技能](017-定时投递的dream取不到技能.md) | 定时任务投递的消息 source.kind 是 schedule，技能手势只认 user、skill 工具又拒 disable-model-invocation，于是定时轮 dream 取不到技能、维护不跑。 |
+| [017-定时投递的dream取不到技能](017-定时投递的dream取不到技能.md) | 定时会话没有执行 dream 时，区分斜杠手势、模型加载权限与实际维护结果。 |
 | [018-dream扫描把单引号status漏计](018-dream扫描把单引号status漏计.md) | scan 只剥双引号，单引号 status（合法 YAML）与 completed 比不相等，盘点里记成 note 0/N、spec 状态带引号。 |
 | [019-轮转后输入里的skill手势还触发吗](019-轮转后输入里的skill手势还触发吗.md) | 区分旧版轮转的技能注入、命令标点与原生压缩后的上下文。 |
 | [020-飞书画板忽略svg类样式](020-飞书画板忽略svg类样式.md) | 飞书画板只读 presentation attributes，<style>/class 不生效；diagram-design 的类样式 SVG 会变黑块、文字消失，写图时就要落成元素属性。 |
