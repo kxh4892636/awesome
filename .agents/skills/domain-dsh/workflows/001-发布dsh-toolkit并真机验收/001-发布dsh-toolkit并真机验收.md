@@ -63,19 +63,23 @@ bundle与提示词作用域可能在宿主启动/预设挂载时缓存。磁盘�
 
 - 同一版本重新打包时，按提交、包的 SHA-256 和逐文件比对结果辨认安装件。比较数量前注明统计的是整个包还是 `dist`。合并版 0.6.29 的 594 个包文件中有 591 个属于 `dist`。
 - 提示词更新后，分别核对源码、目标 profile 的安装文件与宿主实际注入的文字。例如新增 `max` 档时，记录新会话收到的最高档及回退规则。当前会话仍按收到的提示执行。
-- 调度开关要分别验证无配置的新会话和显式关闭后重新加载的会话，后者应保持关闭。模型超时工具要检查新增 provider 的同步和关闭时各字段的恢复。设置回读与实际断流重试分开记录。
-
+- 调度开关分别验证无配置的新会话和显式关闭后重载的会话。核对保存结果、会话隔离与实际注入。
+- 调整校验、看板或扫描缓存时，按相关条目复测等长且同修改时间的改写、Git 短暂失败后恢复，以及部分推进后的再次扫描。
 - 随包技能更新后，核实新进程监听原端口、使用目标 profile。在已登录会话只读请求 `POST /api/skills/list`，核对唯一注册名、入口路径与技能文件哈希。`code-spec`、`compress-notes`、`dream`、`kxh-flow`、`kaizen`、`learning`、`pretty-doc` 应为 `modelInvocable=true`，仅手动调用的 `in-your-own-words`、`ponytail-audit`、`reframe`、`sharpen`、`show-me` 应为 `modelInvocable=false`。两组均须 `userInvocable=true`。注册通过后另记是否实测模型生成（006-七个随包技能允许模型调用）。
-- 核对原生压缩与 `/compact`：预设保留 `dsh-compaction-basic` 并把 Nano Flow 设置中的 `subagentThresholdRatio`（默认 0.4，合法范围 `(0, 1]`，持久化在 `$DSH_HOME/toolkit/nano-flow.json`）作为 `thresholdRatio` 传入，其余配置沿用官方默认（含默认 `auto: true`）；同组挂载 `dsh-command-compact`（提供 `/compact`）。主会话与子代理共用这套原生自动压缩；修改阈值后预设会用新值重新注册，新会话生效，已有会话及其子代理保持旧值，不需要重启 DSH。触发 `/compact` 或自然达到配置的压缩阈值后，确认会话 id 不变，日志出现 `compaction/start|summary|end` 与 `compact-checkpoint`，Plan `log.jsonl` 记录 compaction 事件；区分源码、安装件与宿主进程生效。
+- 将压缩阈值改为不同值，核对新会话用新值，存量会话及其子代理仍用旧值。自动压缩与 `/compact` 分开验。确认会话 id 和绑定不变，宿主出现 `compaction/start`、`compaction/summary`、`compaction/end` 和 `compact-checkpoint`，绑定 Plan 记录 summary 和 end 两类压缩事件。
 
-完成条件：各层证据分开、未验模型/GUI/skill及重启需求不隐瞒；用户验收后才关闭note，不自动迁reference。
+> 纠正（2026-12-29，toolkit `fc70e71`）：当前版已移除模型超时工具。旧版的超时设置恢复测试仅适用于保留该工具的构建。
+
+分层记录证据，明确未验证的模型、GUI、技能行为和待重启事项。按约定验收后关闭 note，迁入 reference 另需用户确认。
 
 ## 相关
 
 - [合并版安装](../../../../plans/reference/2026-12-24-nano-flow默认调度与模型响应超时重试/004-同步工作区并安装合并版.md) — 核对同版本构建的包哈希和文件统计范围。
 - [四档思考强度](../../../../plans/reference/2026-12-24-nano-flow默认调度与模型响应超时重试/003-补充四档思考强度论述.md) — 区分提示词落盘和运行态注入。
 - [随包技能调用](../../../../plans/reference/2026-12-21-subagent轮转阈值压缩与并行调度/006-七个随包技能允许模型调用.md) — 区分技能可发现、可读取与模型自主选择。
-
+- [面板读数](../../CONTEXT.md) — 检查 note 缓存与 HTTP 304 的边界。
+- [游标漏报](../../questions/012-dream扫描提示跳过的记录.md) — 验收部分推进后剩余会话可见。
+- [待办警告](../../adr/016-note状态推进以提示词为主.md) — 核对 Git 故障恢复后仍能发现未提交改动。
 - [002-PATH上的dsh不能装desktop插件](../../questions/002-PATH上的dsh不能装desktop插件.md) — CLI发现根决定可操作profile。
 - [004-插件被判定incompatible](../../questions/004-插件被判定incompatible.md) — 安装前核宿主与包的版本声明。
 - [001-desktop-dump-config报错](../../questions/001-desktop-dump-config报错.md) — 占用状态不明时不贸然重启。

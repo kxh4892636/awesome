@@ -39,18 +39,14 @@ _Avoid_：嵌套优先、注册顺序优先
 _Avoid_：插件集合、子插件
 
 **工具开关**：
-按工具 id 持久化的启用状态，宿主持有、面板可写；关闭即卸载该工具在宿主与界面的全部效果。
+面板按工具 id 保存启用意图，宿主先保存再挂载或卸载。读状态时同时核对 `enabled` 与 `status`。启用后可能仍在启动或已失败，同值保存不会重新挂载。
 _Avoid_：配置项、feature flag
 
 **office 屏蔽**：
 把宿主机内置的 office 技能从技能注册表读取面（`list` / `snapshot` / `get`）过滤掉的开关效果；不注销 provider、不改技能文件，关闭即还原。
 _Avoid_：删除 office 技能、卸载 office 插件
 
-**模型响应超时**：
-`model-timeout` 默认关闭。启用后，插件通过宿主 `settings` 将根级和各 provider 的 `streamIdleTimeoutMs` 设为同一时长。按正整数秒设置，默认 60 秒。宿主在连续无数据达到阈值时中断请求，按自身策略重试。只要持续有数据，请求总时长可以超过阈值。
-
-插件在覆盖前分别记下原值，配置更新时也会处理新增的 provider。关闭后恢复各自的原值，原先没有该字段的就移除。恢复失败时工具标记为 `failed`，保留原值供重试（002-模型响应超时主动中断并重试）。
-_Avoid_：自建重试循环、总超时、改宿主仓库
+> 纠正（2026-12-29，toolkit `fc70e71`）：源码已移除 `model-timeout` 开关和 `modelIdleTimeoutSec` 设置。旧版的 `streamIdleTimeoutMs` 限制连续无数据时长。排查旧配置时先确认实际安装件与宿主设置。
 
 ### 无限故事
 
@@ -75,7 +71,7 @@ _Avoid_：流程开关、nano-flow 命令行
 
 **learning**：
 
-DSH toolkit 随包技能 `kxh-learning`，注册名 `learning`。Markdown 知识笔记读 `NOTE.md`，制卡读 `ANKI.md`，两者都要时先写笔记再制卡。站点目录、短链和牌组映射归 wiki。
+DSH toolkit 随包技能 `kxh-learning`，注册名 `learning`。Markdown 知识笔记读 `NOTE.md`，制卡读 `ANKI.md`，两者都要时先写笔记再制卡。把 `/reframe` 输出转为通用笔记时先读 `REFRAME-TO-NOTES.md`（`0677ecb`）。站点目录、短链和牌组映射归 wiki。
 
 - 内容验收先分清综述和定向问题。综述保留核心分支，机制写到足以解释代价和适用条件。用相邻场景、条件变化和一条易误信的 AI 建议自测判断依据。
 - 在技能目录运行 `python3 scripts/note-metrics.py <文件或目录> --check`。逐篇检查整份 Markdown ≤ 377 行和七项分布上限，按未取整值判定。该行数只约束知识笔记。Plan 的 note 数量与字节上限见「生效上限」。
@@ -124,23 +120,16 @@ _Avoid_：状态先行、实时逐条写
 _Avoid_：当前 Plan、任务上下文
 
 **生效上限**：
-toolkit 面板「Nano Flow 设置」维护 10 项：9 项文档上限与 `subagentThresholdRatio` 压缩阈值（另有独立「模型响应超时设置」维护 `modelIdleTimeoutSec`），数值持久化在 `$DSH_HOME/toolkit/nano-flow.json`；上限只由面板与 `nano_flow_check` 生效，不再向提示词注入「篇幅限制」块，不把具体数字写死在提示词里。
-
-面板的整组恢复默认与单字段复位只改表单草稿，保存后写入磁盘。`contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS` 定义出厂值。spec 34 KB / note 13 KB / 描述 144 字 / 单个 active Plan 89 条 note / CONTEXT 89 KB / question 13 KB / ADR 8 KB / workflow 34 KB / DREAM 块 21 KiB；`subagentThresholdRatio` 默认 0.4，合法范围 `(0, 1]`。它传给 `nano-flow` 预设的 `compaction-basic` 的 `thresholdRatio`，保存时会注销旧预设并用新阈值重新注册：新会话生效，已有会话及其子代理保持旧阈值；不需要重启 DSH。
+面板「Nano Flow 设置」维护九项文档上限和压缩阈值，保存到 `$DSH_HOME/toolkit/nano-flow.json`。整组恢复默认或单项复位先改草稿，保存才生效。文档上限由 `nano_flow_check` 执行，出厂值查 `contract.ts` 的 `DEFAULT_NANO_FLOW_SETTINGS`。
 
 note 数超过 `planMaxNotes` 时，check 报错并指向随包 [compress-notes](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-compress-notes/SKILL.md) 技能；技能做盘点、合并、删除、重编号与复核，目标是证据允许的最小条数，不贴着上限停。
 _Avoid_：魔法数字、硬编码阈值
 
-**上下文重置**：
+**上下文压缩**：
 
-主会话与子代理都直接使用预设声明式保留的 `@deepseek-ai/dsh-compaction-basic` 原生自动压缩：预设把 Nano Flow 设置中的 `subagentThresholdRatio`（默认 0.4，合法范围 `(0, 1]`）作为 `thresholdRatio` 传入，不单独设置 `retainRatio`，其余沿用官方默认（包括默认 `auto: true`）；同组挂载 `@deepseek-ai/dsh-command-compact`，恢复 `/compact` 命令。压缩沿用同一会话和活体 agent，由原生引擎写入 `compaction/start|summary|end` 与 `compact-checkpoint` 替换消息。插件不监听压力，也不手写 `agent/pre-step` 的 `compactIfNeeded`，`rotate.ts` 轮转及检查点/恢复/暂存队列流程已删除；修改阈值会重新注册预设，新会话生效，已有会话及其子代理保持旧阈值。Plan `log.jsonl` 仍把 `compaction/end` / `compaction/summary` 记为 `kind: "compaction"` 事件。
-_Avoid_：建新会话、归档、删除会话日志、改 `session.v4.jsonl.zstd`
+主会话与子代理共用 `dsh-compaction-basic` 的自动压缩。设置 `subagentThresholdRatio`（默认 0.4，范围 `(0, 1]`）传给 `thresholdRatio`，其余用宿主默认值。保存不同阈值会重新注册预设，无需重启。新会话使用新值，已有会话及其子代理沿用旧值。`dsh-command-compact` 提供手动 `/compact`。
 
-**子代理压力压缩**：
-
-子代理与主会话共用上述 `dsh-compaction-basic` 原生自动压缩（`thresholdRatio` 来自 Nano Flow 设置，其余配置沿用官方默认且含 `auto: true`），不再由插件在 `agent/pre-step` 手写 `compactIfNeeded`，也没有独立子代理阈值或自定义 `retainRatio`。
-
-> 纠正（2026-12-28，压缩完全交给原生）：删除主会话 `rotate.ts` 轮转和插件手写 `pre-step compactIfNeeded`；main/sub 都使用 `dsh-compaction-basic` 原生自动压缩，预设保留 `compaction-basic`（接收 `thresholdRatio`，默认 0.4，来自 Nano Flow 设置）与 `command-compact`；`subagentThresholdRatio` 持久化在 `$DSH_HOME/toolkit/nano-flow.json`，保存后重新注册预设、新会话生效；Plan compaction 事件日志保留。
+> 纠正（2026-12-29，toolkit `91271cd`、`9b451fb`）：压缩保留原会话和绑定。插件已移除自定义轮转、恢复队列与子代理逐步压缩检查，仍将 `compaction/summary` 和 `compaction/end` 写为 Plan 的 `compaction` 事件。
 
 **恢复只读**：
 用户说“恢复”“继续”且会话还没加载 Plan 时先调用 `nano_flow_bind` 绑定目标 Plan，再只读加载：读 `spec.md` 与 `notes_index.md`，报告进度与可推进队列；除 bind 的会话绑定外不写文件、不执行 note。恢复报告之后的第一条用户消息才放行；用户已在恢复消息里给出具体任务时不等待这条放行，bind 后直接执行该任务。
@@ -148,15 +137,16 @@ _Avoid_：自动续跑、恢复即执行
 
 **note 面板**：
 
-nano-flow 输入框上方的只读面板，绑定有效时默认展开，未绑定时隐藏。可见页面按 `sessionId` 每 5 秒请求快照，标题、摘要与列表共用该快照。面板不初始化身份、不改日志。
+Nano Flow 输入框上方的只读面板。有绑定且取得快照时默认展开。可见页面每 5 秒按会话轮询，空快照最多先按 1 秒重试三次。页面隐藏时暂停。
 
 - 标题取当前绑定 `spec.md` 的 YAML `name`（`planTitle`），缺失或空白时回退到目录名（`planName`）。快照每次读取完整 spec，标题参与 ETag，改名时即使 mtime 未变也会刷新。
-- 列表直接读取编号 note 的前 4 KB，按修改时间和大小缓存，跳过 completed，坏头显示 blocked（005-Note面板显示绑定Plan标题）。
+- 列表读编号 note 的前 4 KiB，跳过 completed，坏头显示 blocked。服务端先取快照再判断是否返回 HTTP 304。304 省去响应正文，仍有绑定解析和文件读取成本。
+- 看板和校验都按文件大小、修改时间复用 note。等长改写并保留时间时，旧描述、原 ETag 和旧索引可能同时出现。先读磁盘原文，再在隔离副本用新进程对照，单靠刷新页面或重复热校验无法排除缓存。
 _Avoid_：待办面板、todo 面板、任务列表
 
 **Plan 轨迹日志**：
 
-预设主会话每个完整 turn 结束时，[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts) 按 [log-schema.ts](../../../repos/dsh-toolkit/src/nano-flow/log-schema.ts) 的契约向 Plan 目录下的 `log.jsonl`（与 spec.md 同级）追加 `v: 2` 的 `session` / `turn` / `event` 记录：turn 带 sessionId、整数 turn、输入输出与 tools 的 name/args/ok/result，全量落盘不截断；子代理沿 parentSession 写同一份日志。绑定切换后新轮次写入新 Plan 的日志。dream 用 `nano_flow_dream` 按「Plan + 会话」游标读它，不自己扫。运行态改写 v2 要宿主重启装载新版本，验收见 [note 004](../../plans/backup/2026-12-11-通用日志格式v2重写/004-ponytail-review审查修复与本地提交.md)。
+预设主会话每个完整 turn 结束时，[producer](../../../repos/dsh-toolkit/src/nano-flow/planning/plan-log.ts) 按 [log-schema.ts](../../../repos/dsh-toolkit/src/nano-flow/log-schema.ts) 的契约向 Plan 目录下的 `log.jsonl`（与 spec.md 同级）追加 `v: 2` 的 `session` / `turn` / `event` 记录：turn 带 sessionId、整数 turn、输入输出与 tools 的 name/args/ok/result，全量落盘不截断；子代理没有自身绑定时沿 `parentSession` 查找绑定。绑定切换后新轮次写入新 Plan 的日志。dream 用 `nano_flow_dream` 按「Plan + 会话」游标读它，不自己扫。运行态改写 v2 要宿主重启装载新版本，验收见 [note 004](../../plans/backup/2026-12-11-通用日志格式v2重写/004-ponytail-review审查修复与本地提交.md)。
 _Avoid_：会话转录、原始事件日志、audit log
 
 ### 记忆维护（dream）
@@ -177,7 +167,7 @@ _Avoid_：自动复盘、kaizen、离线批处理
 
 **dream 游标**：
 
-`scan` 读取 v2 轨迹。v3 游标按 `plans[UUID].sessions[sessionId].lastTurn` 保存已处理的 turn 上界。游标缺失或版本不符时，从头扫描。`nano_flow_check` 和提交均成功后，才用 `nano_flow_dream` 的 `action: "mark"` 推进已处理会话，`marks` 中每项传 `planPath`（优先用扫描返回的 UUID）、`sessionId` 和 `turn`（连续处理完的轮次上界）。
+`scan` 读取 v2 轨迹。v3 游标按 `plans[UUID].sessions[sessionId].lastTurn` 保存已处理的 turn 上界。游标读取异常及旧进度合并见问题 011。`nano_flow_check` 和提交均成功后，才用 `nano_flow_dream` 的 `action: "mark"` 推进已处理会话，`marks` 中每项传 `planPath`（优先用扫描返回的 UUID）、`sessionId` 和 `turn`（连续处理完的轮次上界）。
 
 > 纠正（2026-12-24，002-适配dream游标扫描与技能文档为纯v2、本轮 scan）：默认路径由宿主解析。先核对扫描报告中的路径，定位异常时再查问题 011。
 
@@ -197,11 +187,12 @@ _Avoid_：skills 根、扫描目录
 ## 相关
 
 - [011-预设挂PTC执行器](adr/011-预设挂PTC执行器.md) — 核对工具呈现方式。
-- [020-源码与校验扁平化重写](adr/020-源码与校验扁平化重写.md) — 核对能力目录与进程内校验的边界。
+- [020-源码与校验扁平化重写](adr/020-源码与校验扁平化重写.md) — 评估工具箱精简与性能时，核对基线、替代成本与实际负载。
 - [011-dream找不到游标路径](questions/011-dream找不到游标路径.md) — 确认扫描与提交后推进使用同一游标。
-- [012-dream扫描提示跳过的记录](questions/012-dream扫描提示跳过的记录.md) — 判读历史格式和异常计数。
+- [012-dream扫描提示跳过的记录](questions/012-dream扫描提示跳过的记录.md) — 区分异常计数与部分推进后的静默漏报。
+- [看板与校验缓存](../../plans/active/2026-12-26-DSH工具箱精简与性能可行性调研/artifacts/matrix.md) — 复核等长、同修改时间改写及 304 响应的对照条件。
 - [GUIDE 专项维护](../../plans/reference/2026-12-21-subagent轮转阈值压缩与并行调度/007-GUIDE%20提炼跨领域判断原则.md) — 核对单文件维护的授权边界和七条原则的出处。
-- [模型超时与恢复](../../plans/reference/2026-12-24-nano-flow默认调度与模型响应超时重试/002-模型响应超时主动中断并重试.md) — 核对新增 provider、恢复失败与重试的测试。
+- [旧版模型超时与恢复](../../plans/reference/2026-12-24-nano-flow默认调度与模型响应超时重试/002-模型响应超时主动中断并重试.md) — 排查移除前版本的覆盖与恢复行为。
 - [知识栏目分层](../../plans/active/2026-12-23-以判断力为核心重写learning技能/006-按知识领域分层组织知识栏目.md) — 从 learning 进入 Wiki 时，核对分类、叶领域与保留 UUID 的验收。
 - [分类后的 Anki 牌组映射](../../plans/active/2026-12-23-以判断力为核心重写learning技能/008-按知识分类迁移%20Anki%20牌组.md) — 同步前查迁移后的目录映射，避免沿用旧的 020-计算机 根组。
 - [learning 入口](../../../repos/dsh-toolkit/src/nano-flow/skills/kxh-learning/SKILL.md) — 查笔记与制卡的规则分工。

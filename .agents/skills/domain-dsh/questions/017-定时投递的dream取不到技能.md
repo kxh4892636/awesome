@@ -31,7 +31,7 @@ description: '定时任务投递的消息 source.kind 是 schedule，技能手�
 ## 验证
 
 - 源码两处判据见上（手势扫描的 `source.kind`、`skill` 工具的 `isModelInvocable` 拒绝）。
-- 真机：2026-11-19 turn 10 调 `skill("dream")` 得到上面那句报错（[004-单测与发布验收](../../../plans/reference/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md) 的「未闭合」一节）。
+- 真机：2026-11-19 turn 10 调 `skill("dream")` 得到上面那句报错（[004-单测与发布验收](../../../plans/backup/2026-11-19-dream维护纳入存量与盘点/004-单测与发布验收.md) 的「未闭合」一节）。
 - 任务现状：prompt 已换成 `/dream …`（[001-新增backup-plan手工技能](../../../plans/reference/2026-11-19-dream与backup技能化/001-新增backup-plan手工技能.md)）。
 
 ## 相关
