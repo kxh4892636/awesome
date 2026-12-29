@@ -127,7 +127,7 @@ _Avoid_：魔法数字、硬编码阈值
 
 **上下文压缩**：
 
-主会话与子代理共用 `dsh-compaction-basic` 的自动压缩。设置 `subagentThresholdRatio`（默认 0.4，范围 `(0, 1]`）传给 `thresholdRatio`，其余用宿主默认值。保存不同阈值会重新注册预设，无需重启。新会话使用新值，已有会话及其子代理沿用旧值。`dsh-command-compact` 提供手动 `/compact`。
+主会话与子代理共用 `dsh-compaction-basic` 的自动压缩。设置 `subagentThresholdRatio`（默认 0.4，范围 `(0, 1]`）传给 `thresholdRatio`，其余用宿主默认值。保存不同阈值会重新注册预设，无需重启。新会话使用新值，已有会话及其子代理沿用旧值。`dsh-command-compact` 提供手动 `/compact`。同组挂载 `dsh-compaction-tool-result-pruner`（`thresholdChars: 8192`、`headChars: 4096`、`tailChars: 1024`，隔离组同时声明 `toolResultPruner: true`），上下文溢出恢复时裁剪超长工具结果，完整原文仍保留在会话日志并记录 `compaction/prune` 事件。
 
 > 纠正（2026-12-29，toolkit `91271cd`、`9b451fb`）：压缩保留原会话和绑定。插件已移除自定义轮转、恢复队列与子代理逐步压缩检查，仍将 `compaction/summary` 和 `compaction/end` 写为 Plan 的 `compaction` 事件。
 
