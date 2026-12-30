@@ -1,6 +1,6 @@
 ---
 name: domain-common
-description: 处理跨仓工作区、受管 skill、CLI 执行模态、发布包依赖、Vite+ 工具链、PowerShell 轨迹切片或以本人身份发飞书消息时使用。
+description: 处理跨仓工作区、受管 skill、CLI 执行模态、发布包依赖、Vite+ 工具链或 PowerShell 轨迹切片时使用。
 ---
 
 # Common
